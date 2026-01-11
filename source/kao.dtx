@@ -769,6 +769,7 @@
 \newcounter{minipage}
 \newif\ifkao@captionused
 \newif\ifkao@captionabove
+\newif\ifkao@sidecaption
 \newif\if@kaominipage
 \NewDocumentEnvironment{kaominipage}{O{t} m}{%
 	\let\kao@orig@@caption\@caption%
@@ -776,6 +777,7 @@
 	\@kaominipagetrue%
 	\kao@captionusedfalse%
 	\kao@captionabovefalse%
+	\kao@sidecaptionfalse%
 	\setbox\kao@minipage@box=\vbox\bgroup%
 	\noindent\latexminipage[#1]{#2}%
 	\stepcounter{minipage}%
@@ -790,6 +792,9 @@
 		\xdef\kao@caption@type{##1}%
 		\protected@xdef\kao@caption@entry{##2}%
 		\protected@xdef\kao@caption@content{##3}%
+		\ifkaosidecaption% allows to turn off sidecaptions locally within the kaominipage
+			\global\kao@sidecaptiontrue%
+		\fi%
 		\if@captionabove%
 			\global\kao@captionabovetrue%
 		\fi%
@@ -802,7 +807,7 @@
 	\egroup%
 	\ifkao@captionused%
 		\def\@captype{\kao@caption@type}%
-		\ifkaosidecaption%
+		\ifkao@sidecaption%
 			\ifkao@captionabove%
 				\edef\kao@ht{\the\ht\kao@minipage@box}%
 				\noindent\latexminipage[#1]{#2}%
