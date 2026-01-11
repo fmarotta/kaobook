@@ -511,22 +511,30 @@
 	\@esphack%
 }
 
-\NewDocumentEnvironment{sidefigure}{b}{%
+\NewDocumentEnvironment{sidefigure}{O{0sp} b}{%
+	\@bsphack%
+	\setlength{\@tempdima}{\dimexpr\baselineskip+\parskip+#1}
+	\vspace{\@tempdima}%
 	\makenote*{%
-		\vspace{1em}%
-		\begin{latexminipage}{\marginparwidth}%
+		\begin{minipage}{\marginparwidth}%
+			\kaosidecaptionfalse%
 			\def\caption{%
 				\if@figurecaptionabove\expandafter\captionabove%
 				\else\expandafter\captionbelow\fi%
 			}%
 			\def\@captype{figure}%
 			\usekomafont{notecolumn.marginpar}%
-			#1%
-		\end{latexminipage}%
+			#2%
+		\end{minipage}%
 	}%
+	\vspace{-\@tempdima}%
+	\@esphack%
 }{}
 
-\NewDocumentEnvironment{sidetable}{b}{%
+\NewDocumentEnvironment{sidetable}{O{0sp} b}{%
+	\@bsphack%
+	\setlength{\@tempdima}{\dimexpr\baselineskip+\parskip+#1}
+	\vspace{\@tempdima}%
 	\makenote*{%
 		\begin{latexminipage}{\marginparwidth}%
 			\def\caption{%
@@ -538,6 +546,8 @@
 			#1%
 		\end{latexminipage}%
 	}%
+	\vspace{-\@tempdima}%
+	\@esphack%
 }{}
 
 %% FIXME: \captionbelowof{table} puts the caption above.
