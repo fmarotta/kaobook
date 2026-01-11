@@ -590,6 +590,10 @@
 	\end{sidepage}%
 }
 
+% Aliases for marginfigure and margintable for backwards-compatibility
+\let\marginfigure\sidefigure \let\endmarginfigure\endsidefigure
+\let\margintable\sidetable \let\endmargintable\endsidetable
+
 %% The problem with verbatim environment is they are difficult to tame.
 %% Putting them directly in a \makenote{} is not possible because they are intrinsically fragile and cannot be used as arguments to macro.
 %% Moreover, makenote does something to catcodes and \dospecials.
