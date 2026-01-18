@@ -40,57 +40,57 @@
   \immediate\closeout\csname tf@\knt@ext\endcsname
   \begingroup%
   \def\knt@note##1##2##3##4{%
+    % Create control sequence to hold the \knt@note entries for the current page, if not exists
     \ifcsname knt@page@##1\endcsname
     \else
-      \expandafter\xdef\csname knt@page@##1\endcsname{BAU}%
+      \expandafter\xdef\csname knt@page@##1\endcsname{}%
       \newcounter{knt@page@##1@counter}%
     \fi
+    % Append the \knt@note to the entries of the current page
     \expandafter\protected@xdef\csname knt@page@##1\endcsname{%
       \csname knt@page@##1\endcsname%
-      \protect\csname knt@note\number\value{knt@page@##1@counter}\noexpand\endcsname{\unexpanded{##1}}{\unexpanded{##2}}{\unexpanded{##3}}{\unexpanded{##4}}%
+      % We need to protect this macro to avoid its expansion. Later we define this macro so that it points to knt@sort
+      \protect\csname knt@page@##1@note@\number\value{knt@page@##1@counter}\noexpand\endcsname{\unexpanded{##1}}{\unexpanded{##2}}{\unexpanded{##3}}{\unexpanded{##4}}%
     }%
-    \expandafter\xdef\csname knt@note\number\value{knt@page@##1@counter}\endcsname{\noexpand\knt@sort{\number\value{knt@page@##1@counter}}}%
+    % Now each note in the page gets an incrementally numbered macro. such macros point to knt@sort
+    \expandafter\xdef\csname knt@page@##1@note@\number\value{knt@page@##1@counter}\endcsname{\noexpand\knt@sort{\number\value{knt@page@##1@counter}}}%
+    % This counter keeps track of the number of notes in the current page
     \stepcounter{knt@page@##1@counter}%
   }%
+  % When we read the file, the \knt@note will be executed as defined above. the \knt@page@<n> macros will be defined for each page with notes.
   \@input{\jobname.\knt@ext}%
   \endgroup%
 }
 
 \def\knt@page@sort#1{
+  % This macro takes knt@page@<n> and creates a macro \knt@sorted@<n> which contains the same macros but in sorted order
   \begingroup
   \expandafter\xdef\csname knt@sorted@#1\endcsname{}
-  \newcount\minpos
-  \def\mincs{\relax}
-  \def\mincontent{}
+  \newcount\maxpos% position of the max note (nearest to the top of the page)
+  \def\maxcs{\relax}% control sequence that should be eliminated (e.g. knt@page@2@note@1; this will be redefined from \knt@sort to \@gobblefour)
+  \def\maxcontent{}% content of the max note
+  % Each time we "read" the knt@page@<n> macro, the \knt@sort will extract the max note. the idea is that we set the corresponding note to point to "gobble" instead of knt@sort, so that next time it will not be considered.
   \def\knt@sort##1##2##3##4##5{%
-    \ifnum\minpos<##3
-      \typeout{\minpos < ##3 TEST TRUE}
-      \global\minpos=##3
-      \typeout{Setting \mincs to knt@note##1}
-      \gdef\mincs{knt@note##1}
-      \gdef\mincontent{\protect\knt@note{\unexpanded{##2}}{\unexpanded{##3}}{\unexpanded{##4}}{\unexpanded{##5}}}%
-    \else
-      \typeout{\minpos < ##3 TEST FALSE}
+    \ifnum\maxpos<##3
+      \global\maxpos=##3
+      \gdef\maxcs{knt@page@##2@note@##1}
+      \gdef\maxcontent{\protect\knt@note{\unexpanded{##2}}{\unexpanded{##3}}{\unexpanded{##4}}{\unexpanded{##5}}}%
     \fi
   }
+  % With our sorting algorithm, we need ro "read" the macro <m> times, one for each note that is on that page. Each time we extract the max note, put it in the sorted list, and remove it from the unsorted page list.
   \loop
     \addtocounter{knt@page@#1@counter}{\m@ne}
-    \typeout{Iteration \number\value{knt@page@#1@counter}}
-    % \expandafter\show\csname knt@page@#1\endcsname
-    % \expandafter\show\csname knt@note0\endcsname
-    % \expandafter\show\csname knt@note1\endcsname
-    \minpos=0
-    \csname knt@page@#1\endcsname
-    \typeout{The max is \mincs}
+    % \typeout{Iteration \number\value{knt@page@#1@counter}}
+    \maxpos=0
+    \csname knt@page@#1\endcsname% here we "read" the macro and execute the knt@page@2@note@1, which point to knt@sort, wich extracts the max note into \maxcontent and \maxcs.
     \expandafter\protected@xdef\csname knt@sorted@#1\endcsname{%
       \csname knt@sorted@#1\endcsname%
-      \mincontent%
+      \maxcontent%
     }%
-    \if\mincs\relax
+    % maxcs is set to gobble instead of knt@sort, so it's effectively removed from the list.
+    \if\maxcs\relax
     \else
-      % \expandafter\show\csname\mincs\endcsname
-      \global\expandafter\def\csname\mincs\endcsname{\@gobblefour}
-      % \expandafter\show\csname\mincs\endcsname
+      \global\expandafter\def\csname\maxcs\endcsname{\@gobblefour}
     \fi
   \ifnum\csname c@knt@page@#1@counter\endcsname>0
   \repeat
