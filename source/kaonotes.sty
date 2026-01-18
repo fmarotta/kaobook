@@ -1,0 +1,147 @@
+\NeedsTeXFormat{LaTeX2e}[1995/12/01]
+\ProvidesPackage{kaonotes}[%
+  2026/01/12 v0.3.4032-fork KOMA-Script 
+  package (modified end user interface for scrlayer)]
+
+\RequirePackage{scrlayer}
+\RequirePackage{scrlayer-scrpage}
+\RequirePackage{zref-savepos}
+\RequirePackage{zref-user}
+
+% Parameter for minimum spacing
+\newcommand*{\knt@minsep}{0.5\baselineskip}
+\KOMA@key{minsep}{%
+  \def\knt@minsep{#1}%
+  \FamilyKeyStateProcessed
+}
+\KOMAProcessOptions\relax
+
+\def\knt@ext{knt}
+
+\newlength{\kao@note@pos}
+\setlength{\kao@note@pos}{\dimexpr1in+\hoffset+\oddsidemargin+\textwidth+\marginparsep-\marginparsep}
+\DeclareLayer[%
+  foreground,%
+  align=tl,%
+  voffset=1in+\topmargin+\headheight+\headsep,%
+  height=\dimexpr\textheight+\knt@minsep,%
+  hoffset=\kao@note@pos,%
+  width=\marginparwidth,%
+  contents=\knt@process%
+]{kaonotecolumn}
+\AddLayersToPageStyle{@everystyle@}{kaonotecolumn}%
+
+\expandafter\newwrite\csname tf@\knt@ext\endcsname%
+\immediate\openout\csname tf@\knt@ext\endcsname=\jobname.\knt@ext\relax%
+
+% read the knt file only once at begin document, and define macros for every page. Might use a lot of memory but shouldn't be a problem in modern times. users shouldn't put several pages worth of content in the margin column anyway.
+% this macro also sorts the notes by page and position.
+\def\knt@read{%
+  \immediate\closeout\csname tf@\knt@ext\endcsname
+  \begingroup%
+  \def\knt@note##1##2##3##4{%
+    \ifcsname knt@page@##1\endcsname
+    \else
+      \expandafter\xdef\csname knt@page@##1\endcsname{BAU}%
+      \newcounter{knt@page@##1@counter}%
+    \fi
+    \expandafter\protected@xdef\csname knt@page@##1\endcsname{%
+      \csname knt@page@##1\endcsname%
+      \protect\csname knt@note\number\value{knt@page@##1@counter}\noexpand\endcsname{\unexpanded{##1}}{\unexpanded{##2}}{\unexpanded{##3}}{\unexpanded{##4}}%
+    }%
+    \expandafter\xdef\csname knt@note\number\value{knt@page@##1@counter}\endcsname{\noexpand\knt@sort{\number\value{knt@page@##1@counter}}}%
+    \stepcounter{knt@page@##1@counter}%
+  }%
+  \@input{\jobname.\knt@ext}%
+  \endgroup%
+}
+
+\def\knt@page@sort#1{
+  \begingroup
+  \expandafter\xdef\csname knt@sorted@#1\endcsname{}
+  \newcount\minpos
+  \def\mincs{\relax}
+  \def\mincontent{}
+  \def\knt@sort##1##2##3##4##5{%
+    \ifnum\minpos<##3
+      \typeout{\minpos < ##3 TEST TRUE}
+      \global\minpos=##3
+      \typeout{Setting \mincs to knt@note##1}
+      \gdef\mincs{knt@note##1}
+      \gdef\mincontent{\protect\knt@note{\unexpanded{##2}}{\unexpanded{##3}}{\unexpanded{##4}}{\unexpanded{##5}}}%
+    \else
+      \typeout{\minpos < ##3 TEST FALSE}
+    \fi
+  }
+  \loop
+    \addtocounter{knt@page@#1@counter}{\m@ne}
+    \typeout{Iteration \number\value{knt@page@#1@counter}}
+    % \expandafter\show\csname knt@page@#1\endcsname
+    % \expandafter\show\csname knt@note0\endcsname
+    % \expandafter\show\csname knt@note1\endcsname
+    \minpos=0
+    \csname knt@page@#1\endcsname
+    \typeout{The max is \mincs}
+    \expandafter\protected@xdef\csname knt@sorted@#1\endcsname{%
+      \csname knt@sorted@#1\endcsname%
+      \mincontent%
+    }%
+    \if\mincs\relax
+    \else
+      % \expandafter\show\csname\mincs\endcsname
+      \global\expandafter\def\csname\mincs\endcsname{\@gobblefour}
+      % \expandafter\show\csname\mincs\endcsname
+    \fi
+  \ifnum\csname c@knt@page@#1@counter\endcsname>0
+  \repeat
+  \endgroup
+}
+
+\newcounter{kao@note@counter}
+\newcommand\kaonote[1]{%
+  \@bsphack%
+  \zsavepos{kao@note@\thekao@note@counter}%
+  \protected@edef\reserved@a{#1}%
+  \expandafter\immediate\expandafter\write\csname tf@\knt@ext\endcsname{%
+    \string\knt@note{\number\value{kntpage}}%
+                    {\number\zposy{kao@note@\thekao@note@counter}}%
+                    {0}% whether the note is absolutely fixed
+                    {\reserved@a}%
+    \string\knt@note{\number\value{kntpage}}%
+                    {32782971}%
+                    {0}% whether the note is absolutely fixed
+                    {fuffa}%
+  }
+  \stepcounter{kao@note@counter}%
+  \@esphack%
+}
+
+
+\newcommand*\knt@processnotes{%
+  \def\knt@note##1##2##3##4{##2: ##4}%
+  \@input{scratch3.knt}
+  % \@nobreakfalse%
+  PRINTTTTT%
+}
+
+\newcounter{kntpage}
+\newcommand*\knt@process{%
+  \immediate\closeout\csname tf@\knt@ext\endcsname
+  \zsavepos{curry}
+  \newlength\curry
+  \curry=\number\zposy{curry}sp
+  MEOW%
+  \def\knt@note##1##2##3##4{%
+    \vskip\dimexpr\curry-##2sp-\baselineskip\relax
+    (\number\curry)
+    ##2: ##4%
+  }%
+  \makeatletter
+  \@input{\jobname.\knt@ext}%
+  % \@nobreakfalse%
+  \makeatother
+  WOEM%
+  \stepcounter{kntpage}% we step the counter here. notecolumn steps it with the backgrond of @everystyle@. XXX Possible problem: if the next \kaonote is called before the previous page has been processed, the note will appear as if it's on the previous page.
+}
+
+\endinput
