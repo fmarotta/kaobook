@@ -61,6 +61,7 @@
   \@input{\jobname.\knt@ext}%
   \endgroup%
 }
+% \AtBeginDocument{\knt@read}
 
 \def\knt@page@sort#1{
   % This macro takes knt@page@<n> and creates a macro \knt@sorted@<n> which contains the same macros but in sorted order
@@ -126,7 +127,6 @@
 
 \newcounter{kntpage}
 \newcommand*\knt@process{%
-  \immediate\closeout\csname tf@\knt@ext\endcsname
   \zsavepos{curry}
   \newlength\curry
   \curry=\number\zposy{curry}sp
@@ -137,8 +137,9 @@
     ##2: ##4%
   }%
   \makeatletter
-  \@input{\jobname.\knt@ext}%
-  % \@nobreakfalse%
+  \knt@read
+  \knt@page@sort{\number\value{kntpage}}
+  \csname knt@sorted@\number\value{kntpage}\endcsname
   \makeatother
   WOEM%
   \stepcounter{kntpage}% we step the counter here. notecolumn steps it with the backgrond of @everystyle@. XXX Possible problem: if the next \kaonote is called before the previous page has been processed, the note will appear as if it's on the previous page.
