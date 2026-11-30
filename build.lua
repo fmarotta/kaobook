@@ -7,7 +7,7 @@ docfiledir = "./doc"
 -- directory with source files
 sourcefiledir = "./source"
 -- source files that should be either unpacked or typeset
-sourcefiles = {"*.dtx", "*.ins", "*.tex", "*.sty"}
+sourcefiles = {"*.dtx", "*.ins", "*.tex", "*.sty", "manual"}
 -- files that should be typeset as pdf
 typesetfiles = {"*.dtx", "*.tex"}
 typesetopts = "-shell-escape"
@@ -55,6 +55,41 @@ function update_tag(file, content, tagname, tagdate)
 
   return content
 end
+
+-- Command to create a custom format for the documentation
+local function make_format()
+  print("Generating kaomanual.fmt...")
+  local temp_dir = os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
+  target_list["unpack"].func()
+  local error_level = run(
+    unpackdir,
+    "pdflatex -ini -jobname=\"kaomanual\" -output-directory " .. temp_dir .. " \"&pdflatex\" mylatexformat.ltx manual.tex"
+  )
+  return error_level
+end
+
+-- Command to compile the documentation using the custom format
+-- SADLY, \sidetoc will not work when using the custom fmt
+local function make_draft()
+  print("Generating kaomanual.fmt...")
+  local temp_dir = os.getenv("TMPDIR") or os.getenv("TEMP") or os.getenv("TMP") or "/tmp"
+  target_list["unpack"].func()
+  local error_level = run(
+    unpackdir,
+    "pdflatex " .. typesetopts .. " -output-directory " .. temp_dir .. " -fmt " .. temp_dir .. "/kaomanual.fmt manual.tex"
+  )
+  return error_level
+end
+
+-- Here we add custom targets so we can run `l3build format` and `l3build draft`
+target_list["format"] = {
+  func = make_format,
+  desc = "Generates the kaomanual.fmt file using pdflatex"
+}
+target_list["draft"] = {
+  func = make_draft,
+  desc = "Generates the manual.pdf file from the precompiled format"
+}
 
 -- number of runs for checking
 checkruns = 2

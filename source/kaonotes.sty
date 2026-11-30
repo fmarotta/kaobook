@@ -42,7 +42,9 @@
   \def\knt@note##1##2##3##4{%
     % Create control sequence to hold the \knt@note entries for the current page, if not exists
     \ifcsname knt@page@##1\endcsname
+      \show\chapter%
     \else
+      \show\section
       \expandafter\xdef\csname knt@page@##1\endcsname{}%
       \newcounter{knt@page@##1@counter}%
     \fi
@@ -118,22 +120,23 @@
 }
 
 
-\newcommand*\knt@processnotes{%
-  \def\knt@note##1##2##3##4{##2: ##4}%
-  \@input{scratch3.knt}
-  % \@nobreakfalse%
-  PRINTTTTT%
-}
+% \newcommand*\knt@processnotes{%
+%   \def\knt@note##1##2##3##4{##2: ##4}%
+%   \@input{scratch3.knt}
+%   % \@nobreakfalse%
+%   PRINTTTTT%
+% }
+
 
 \newcounter{kntpage}
 \newcommand*\knt@process{%
   \zsavepos{curry}
-  \newlength\curry
-  \curry=\number\zposy{curry}sp
+  \expandafter\newlength\csname curry@\thekntpage\endcsname
+  \setlength{\csname curry@\thekntpage\endcsname}{\number\zposy{curry}sp}
   MEOW%
   \def\knt@note##1##2##3##4{%
-    \vskip\dimexpr\curry-##2sp-\baselineskip\relax
-    (\number\curry)
+    \vskip\expandafter\dimexpr\csname curry@\thekntpage\endcsname-##2sp-\baselineskip\relax
+    (\expandafter\number\csname curry@\thekntpage\endcsname)
     ##2: ##4%
   }%
   \makeatletter

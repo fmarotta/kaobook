@@ -1,0 +1,33 @@
+\chapter{History of \kaobook}
+
+This class has a somewhat intricate history, mostly due to the lack of discipline of its author.
+If you are confused about how many versions there are, and which one you are using, it is not your fault.
+While I cannot undo history, I can at least try to clear things up a bit by explaining what happened.
+I started developing \kaobook\ on GitHub, and almost immediately got some help from \href{}{Vel}, who cleaned up the code and uploaded it to his website, \url{latextemplates.com}.
+Development continued at GitHub, where the most up-to-date version could always be found, sometimes pushing the changes to \url{latextemplates.com}.
+At some point, the GitHub and latextemplates versions went out of sync.
+I started making formal releases on GitHub in December 2020, beginning at version 0.9.0.
+However, latextemplates uses a different versioning scheme, which began from 1.0.
+Thus, it may have looked like the latextemplates version was ahead of the GitHub release, although in reality it was the opposite.
+
+When I resumed the development and rewrote everything from scratch, I also decided to upload the package to CTAN.
+Development happened again on GitHub, but in a separate branch of the repository.
+This once again split the multiverse of \kaobook\ versions, with the result that now there are four independent places where you can get the class from (not to mention the many forks and unofficial versions).
+To simplify things, I decided to restart all the counters at version 2.
+\begin{itemize}
+	\item The GitHub branch for \kaobook\ v2 will contain the most updated code, which will be periodically released with a semantic versioning scheme (\textit{i.e.}, versions will look like \texttt{<major>.<minor>.<patch>}, where patches should just fix bugs, minors should be for adding features, and majors are for breaking changes).
+	\item Every release should be pushed to CTAN.
+	\item Every minor release should be also pushed to \url{latextemplates.com}.
+\end{itemize}
+
+Going forward, the v2 series should become the standard version, with the GitHub repository as the most authoritative place for developers, while v1 will be gradually forgotten.
+However, I cannot let down all the people who have started using \kaobook\ before the update.
+Thus, the old code will still be kept in a separate branch of the GitHub repository.
+Should any bugs arise that require fixing in version 1 (\textit{e.g.} because an update to \TeX\ Live breaks the class), I commit to solving the issue, but no more features will be added.
+Updating to v2 is recommended, but unfortunately I cannot promise it will be a pain-free experience.
+
+As regards to this manual, I pretend that there are two editions as if this were a real published book.
+Of course, it is not.
+It is just a PDF file written by a random guy on the internet and released to the public domain with \cczero\ license.
+Still, I wanted to emphasize the separation between version 1 and version 2, and possibly give an example to anyone who is actually writing a book to be published.
+Please don't take this manual too seriously :)

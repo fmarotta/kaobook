@@ -1,0 +1,13 @@
+\chapter{Migrating from \kaobook\ v1 to v2}
+
+During the rewrite of the class for version 2, a number of breaking changes were introduced.
+I know this will have a negative effect on some users, but I believe these changes are for the best.
+Moreover, due to the high stability of \LaTeX, \kaobook\ version 1 will likely continue to work for a long time, so you are free to use v1, if you prefer so.
+The only thing is that v1 will not get any new features.
+For any new projects, I recommend starting with v2.
+If you want to migrate your project to v2, this chapter contains the changes that need to be done.
+
+\begin{itemize}
+	\item \Command{sidenote} changed syntax from \mintinline{latex}{\sidenote[mark][offset]{content}} to \mintinline{latex}{\sidenote[offset][mark]{content}}, \ie, the order of the optional arguments was switched.
+	\item \Environment{marginfigure} was renamed to \Environment{sidefigure} and \Environment{margintable} was renamed to \Environment{sidetable}, but the old names still exist as aliases.
+\end{itemize}

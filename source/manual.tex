@@ -22,18 +22,25 @@
 %----------------------------------------------------------------------------------------
 %	EXAMPLE AND DOCUMENTATION OF THE KAOBOOK CLASS
 %----------------------------------------------------------------------------------------
-\documentclass[draft,appendixprefix=true]{kaobook}
+\documentclass[
+	paper=a4,
+	appendixprefix=true,
+	% draft,
+]{kaobook}
 
-\usepackage{lua-visual-debug}
+% \usepackage{lua-visual-debug}
 % \usepackage{showframe}
+% \usepackage{showlabels}
 \usepackage{blindtext}
-\usepackage{showlabels}
+\usepackage{duckuments}
 \usepackage{wrapfig}
 \usepackage{longtable}
 \usepackage{rotating}
-% \endofdump
+\csname endofdump\endcsname
 \usepackage{kaoconfig}
 % \let\kref\ref \let\krefv\ref \let\kreff\ref \let\cczero\relax
+
+\raggedbottom
 
 \begin{document}
 
@@ -107,7 +114,7 @@
 %----------------------------------------------------------------------------------------
 
 \dedication{
-	The harmony of the world is made manifest in Form and Number, and the heart and soul and all the poetry of Natural Philosophy are embodied in the concept of mathematical beauty.\\
+	The harmony of the world is made manifest in Form and~Number, and the heart and soul and all the poetry of~Natural Philosophy are embodied in the concept of~mathematical beauty.\\
 	\flushright --- D'Arcy Wentworth Thompson
 }
 
@@ -121,16 +128,22 @@
 
 \maketitle
 
-\addchap{Preface}
+\input{manual/preface2.tex}
 
-\blindtext
+\input{manual/preface1.tex}
 
 \tableofcontents % Output the table of contents
+\addchap*{Ancillary material}
+\setuptoc{lof}{leveldown}
+\setuptoc{lot}{leveldown}
+\setuptoc{lol}{leveldown}
 \listoffigures % Output the list of figures
 \listoftables % Output the list of tables
 \listoflistings % Output the list of listings
 
 \mainmatter % Denotes the start of the main document content, resets page numbering and uses arabic numbers
+
+\input{manual/intro.tex}
 
 \chapter{Layout and fonts but making it veri lonc so it overflows}
 \sidetoc
@@ -394,9 +407,6 @@ One & abcdef ghjijklmn & 123.456778 \\
 \end{sidewaysfigure}
 \kaosidecaptiontrue
 
-\end{document}
-
-
 \chapter{Margin stuff}
 \sidetoc
 
@@ -497,7 +507,11 @@ Glossaries, bibliography, indices.
 
 \appendix
 
-\chapter{Test in the app}
+\input{manual/history.tex}
+
+\input{manual/v2changes.tex}
+
+\input{manual/blinddocument.tex}
 
 \backmatter % Denotes the end of the main document content
 
@@ -516,6 +530,7 @@ Glossaries, bibliography, indices.
 
 % The nomenclature needs to be compiled on the command line with 'makeindex main.nlo -s nomencl.ist -o main.nls' from the template directory
 
+\ifdraft{}{
 \nomenclature{$c$}{Speed of light in a vacuum inertial frame}
 \nomenclature{$h$}{Planck constant}
 
@@ -523,6 +538,7 @@ Glossaries, bibliography, indices.
 \renewcommand{\nompreamble}{The next list describes several symbols that will be later used within the body of the document.} % Prepend this text to the nomenclature
 
 \printnomenclature % Output the nomenclature
+}
 
 %----------------------------------------------------------------------------------------
 %	GREEK ALPHABET
@@ -560,8 +576,10 @@ Glossaries, bibliography, indices.
 
 % The glossary needs to be compiled on the command line with 'makeglossaries main' from the template directory
 
+\ifdraft{}{
 \setglossarystyle{listgroup} % Set the style of the glossary (see https://en.wikibooks.org/wiki/LaTeX/Glossary for a reference)
 \printglossary[title=Special Terms, toctitle=List of Terms] % Output the glossary, 'title' is the chapter heading for the glossary, toctitle is the table of contents heading
+}
 
 %----------------------------------------------------------------------------------------
 %	INDEX
@@ -569,7 +587,9 @@ Glossaries, bibliography, indices.
 
 % The index needs to be compiled on the command line with 'makeindex main' from the template directory
 
+\ifdraft{}{
 \printindex % Output the index
+}
 
 %----------------------------------------------------------------------------------------
 %	BACK COVER
