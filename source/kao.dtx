@@ -1179,7 +1179,9 @@
 }
 
 \DeclareNewTOC[
-	atbegin={\begin{kaobox}[title=Comment~\thekaocomment]},%\autodot]\@captionabovetrue},
+	% The title is typeset before \caption steps the counter. Preview the
+	% next value locally so that \caption still owns the label and anchor.
+	atbegin={\begin{kaobox}[title={Comment~{\advance\c@kaocomment\@ne\thekaocomment}}]},
 	atend={\end{kaobox}},
 	counterwithin=section,
 	name=Comment,

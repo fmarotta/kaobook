@@ -1,0 +1,37 @@
+\input{regression-test.tex}
+\documentclass[open=any]{kaobook}
+\begin{document}
+\chapter{Boxes}
+\section{Color and numbering}
+\begin{kaobox}[title=Default appearance]
+Check for square corners, a pale blue background, a bold title and
+a thin separator below the title.
+\end{kaobox}
+\begin{kaobox}[colback=yellow!20]
+This untitled box should have a pale yellow background and no title rule.
+\end{kaobox}
+\begin{kaocomment-}
+  \caption{First observation}
+  The comment should be numbered within this section.
+\end{kaocomment-}
+\begin{kaocomment-}
+  \caption{Second observation}
+  Both numbers should advance to 1.1.2.
+\end{kaocomment-}
+\begin{kaoinsight-}
+  A nonfloating insight stays here.
+  \caption{First insight}\label{ins:first}
+\end{kaoinsight-}
+\section{Next section}
+\begin{kaocomment-}
+  \caption{Another observation}
+  Compare the title and caption. Both should identify the first comment
+  in this new section.
+\end{kaocomment-}
+\begin{kaoinsight}[ht]
+  The floating insight should follow Insight~\ref{ins:first} in the list.
+  \caption{Second insight}
+\end{kaoinsight}
+\listofkaoinsights
+The list should contain just the two insights, numbered 1.1 and 1.2.
+\end{document}
