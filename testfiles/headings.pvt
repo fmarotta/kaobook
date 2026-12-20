@@ -1,0 +1,56 @@
+\input{regression-test.tex}
+\documentclass[twoside,open=any]{kaobook}
+
+% Use distinct chapter and section titles so a swapped running mark is visible.
+\begin{document}
+\mainmatter
+\automark[section]{chapter}
+\chapter{Running heads}
+The main-matter chapter opens in the kao style: the title ends at the
+vertical rule, with an enlarged chapter number to its right. This opening
+page should have neither a running head nor a page number in the footer.
+
+\clearpage
+\section{Reading the spread}
+On this left-hand page the running head should read, from left to right:
+page number 2, vertical rule, chapter mark (Running heads).
+There should be no footer.
+
+\clearpage
+On this right-hand page the order should be reversed: section mark
+(Reading the spread), vertical rule, page number 3. View pages 2 and 3
+side by side: the numbers should be at the outer edges of the spread.
+
+\setchapterstyle{plain}
+\chapter{Plain heading}
+The chapter number and title should share a line at the left of the text
+block, with no rule, tint or running head.
+
+\setchapterstyle{lines}
+\chapter{Ruled heading}
+Look for a horizontal rule leading into the large chapter number, the
+title on the next line, and a second rule underneath.
+
+\setchapterstyle{bar}
+\chapter{Shaded heading}
+The number and title should sit on a light gray band. There should be
+no rules left over from the previous style.
+
+\setchapterstyle{plain}
+\setchapterimage{example-image-a}
+\chapter{Image heading}
+The letter A is the test image. It should span the top of this page,
+with the chapter title on a shaded band.
+
+\chapter{After the image}
+The image is for one chapter only. This heading should match the plain
+heading on page 4, with neither the letter A nor a shaded band.
+
+\textbf{Unknown style.} A misspelled style should produce the class error
+below. This test prints the diagnostic instead of stopping.
+
+\begingroup
+\renewcommand*{\ClassError}[3]{\noindent\texttt{#1}: #2. #3\par}
+\setchapterstyle{plian}
+\endgroup
+\end{document}
