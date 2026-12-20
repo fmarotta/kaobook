@@ -1230,6 +1230,9 @@
 % \RequirePackage[nospace]{varioref} % Must be loaded before hyperref
 \RequirePackage[hyphens]{url} % Allow hyphens as breakpoints in URLs (this option must be passed before hyperref, because hyperref loads url)
 \RequirePackage{hyperref} % Required for hyperlinks
+% With naturalnames, hyperref uses \theHfootnote for its forward links.
+% Use its document-wide link counter, since the printed footnote counter restarts each page.
+\renewcommand*{\theHfootnote}{\arabic{Hfootnote}}
 \AfterAtEndOfPackage*{hyperref}{
 	% We put it here in case the user loads hyperref again (this way, bookmark will also be reloaded (I'm not sure this is true))
 	\RequirePackage{bookmark} % Required for pdf bookmarks (must be loaded after hyperref)

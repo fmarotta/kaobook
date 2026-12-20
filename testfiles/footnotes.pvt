@@ -1,0 +1,55 @@
+\input{regression-test.tex}
+\documentclass[open=any]{kaobook}
+
+% kaobook loads perpage and footmisc (symbol*, bottom, stable).
+% Inspect the PDF after two runs, once the per-page counter has settled.
+% Each short page should leave a gap between the body and the footnotes:
+% the notes belong at the bottom, not immediately below the last paragraph.
+%
+% Every superscript in the body should link to its own footnote. Click the
+% marker beside that footnote to return to the exact callout in the body.
+% In particular, the asterisks on different pages must not share a target.
+\begin{document}
+
+\chapter{First chapter}
+% The first marker must be an asterisk (symbol 1), not a dagger (symbol 2).
+First callout\footnote{First note on page one.}
+
+% The second marker on this page should be a dagger in both places.
+Second callout\footnote{Second note on page one.}
+
+\textbf{What to check.} The first marker should be an asterisk (*), not a
+dagger (\textdagger); the second should be a dagger. The same symbols should
+appear beside the notes at the bottom of the page, with blank space above
+them (\texttt{footmisc}'s \texttt{bottom} option).
+
+Click each superscript to jump to its note. Then click the marker beside
+the note to return to the exact callout you started from. Try this in both
+directions on each page, especially where the asterisk repeats.
+
+\clearpage
+% Still in the same chapter: perpage alone should restart the symbols.
+Same chapter, new page\footnote{First note on page two.}
+
+\textbf{What to check.} The chapter has not changed, but \texttt{perpage}
+should restart the symbols at the asterisk. Clicking it should take you to
+``First note on page two'' below, not to the identically marked note on
+page one. Click the marker beside the note below to return to the callout
+on this page.
+
+\chapter{Second chapter}
+% The chapter change must not cause a second reset or skip symbol 1.
+New chapter, new page\footnote{First note on page three.}
+
+% With footmisc's stable option the heading gets a dagger here, but the
+% table of contents must not reproduce that marker or create another note.
+\section{Heading with a note\texorpdfstring{\footnote{Second note on page three.}}{}}
+
+\textbf{What to check.} The chapter-opening callout should start at an
+asterisk, and the section heading should carry a dagger. On the contents
+page that follows, find this same heading: \texttt{footmisc}'s
+\texttt{stable} option should keep the entry free of the dagger and
+prevent a second copy of the note.
+
+\tableofcontents
+\end{document}
