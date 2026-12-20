@@ -1,6 +1,6 @@
 # kaobook
 
-For build instructions, visual regression tests, and a `.dtx` quick reference, see [Contributing to kaobook](CONTRIBUTING.md).
+For build instructions and code conventions, see [Contributing to kaobook](CONTRIBUTING.md).
 
 ## Roadmap
 

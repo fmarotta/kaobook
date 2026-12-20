@@ -1,0 +1,21 @@
+\input{regression-test.tex}
+\documentclass{kaobook}
+\usepackage[framed,background=blue!10,lemmabackground=yellow!30]{kaotheorems}
+\begin{document}
+\chapter{Framed theorems}
+\section{Background inheritance}
+Look for three separate square-cornered boxes with no visible border.
+Only the middle box should be yellow. The surrounding text should stay
+on the white page.
+\begin{theorem}[Default background]
+  This pale blue box starts the shared sequence at 1.1.1.
+\end{theorem}
+\begin{lemma}[Local override]
+  This pale yellow box continues the sequence at 1.1.2.
+\end{lemma}
+\begin{remark}
+  The pale blue background should return. This upright remark has
+  its own number, 1.1.1.
+\end{remark}
+This line should be outside the last box.
+\end{document}
