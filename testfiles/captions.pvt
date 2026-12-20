@@ -1,0 +1,46 @@
+\input{regression-test.tex}
+\documentclass[twoside]{kaobook}
+\begin{document}
+\section*{Captions in the text block}
+Figure~\ref{fig:bar} should have a caption below its bar. Table~\ref{tab:pair}
+should have one above the data, even though it comes last in the source.
+Click the numbers to check that each link lands at the float.
+\begin{figure}[!ht]
+  \captionbelow[Bar]{A single black bar}\label{fig:bar}
+  \rule{.6\linewidth}{16pt}
+\end{figure}
+\begin{table}[!ht]
+  \begin{tabular}{lr}West&5\\East&8\end{tabular}
+  \caption{Two regions}\label{tab:pair}
+\end{table}
+
+\clearpage
+\pagelayout{margin}
+\section*{Local caption settings}
+The first caption should sit in the left margin, the second directly
+under its bar, and the third back in the margin. The last bar should be
+visible without a caption or a number.
+\begin{figure}[!ht]
+  \rule{.8\linewidth}{18pt}
+  \caption{Outer caption}
+\end{figure}
+\begin{figure}[!ht]
+  \kaosidecaptionfalse
+  \rule{.6\linewidth}{18pt}
+  \caption{Local override}
+\end{figure}
+\begin{figure}[!ht]
+  \rule{.4\linewidth}{18pt}
+  \caption{Outer again}
+\end{figure}
+\begin{figure}[!ht]
+  \rule{.2\linewidth}{18pt}
+\end{figure}
+\clearpage
+\kaofloatfalse
+With kaobook's float wrapper disabled, only the framed word ``Original''
+should appear in the float. No placement option should leak into it.
+\begin{figure}
+  \centering\fbox{Original}
+\end{figure}
+\end{document}

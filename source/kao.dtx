@@ -694,7 +694,7 @@
 		}%
 	\else%
 		\IfNoValueTF{#2}{%
-			\edef\reserved@a{\noexpand\latex@float{#1}[\csname fps@#1\endcsname][#3]}\reserved@a%
+			\latex@float{#1}%
 		}{%
 			\latex@float{#1}[#2]
 		}%
@@ -785,7 +785,7 @@
 			kaominipages and kaofloats can have only one \noexpand\caption.\MessageBreak%
 			Please set \noexpand\kaofloatfalse before this float}%
 		\fi%
-		\hyper@makecurrent##1%
+		\hyper@makecurrent{##1}%
 		\global\advance\csname c@##1\endcsname\m@ne%
 		\xdef\kao@caption@type{##1}%
 		\protected@xdef\kao@caption@entry{##2}%
