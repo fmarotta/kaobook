@@ -13,13 +13,22 @@ Click the numbers to check that each link lands at the float.
   \begin{tabular}{lr}West&5\\East&8\end{tabular}
   \caption{Two regions}\label{tab:pair}
 \end{table}
+\begin{table}[!ht]
+  \captionbelow{Explicitly below}
+  The table body must precede its caption.
+\end{table}
+\begin{figure}[!ht]
+  The figure body must follow its caption.
+  \captionabove{Explicitly above}
+\end{figure}
 
 \clearpage
 \pagelayout{margin}
 \section*{Local caption settings}
 The first caption should sit in the left margin, the second directly
 under its bar, and the third back in the margin. The last bar should be
-visible without a caption or a number.
+visible without a caption or a number. The table caption should align
+with the top of its tall body in the left margin.
 \begin{figure}[!ht]
   \rule{.8\linewidth}{18pt}
   \caption{Outer caption}
@@ -36,6 +45,32 @@ visible without a caption or a number.
 \begin{figure}[!ht]
   \rule{.2\linewidth}{18pt}
 \end{figure}
+\begin{table}[!ht]
+  \begin{tabular}{l}Top row\\Middle row\\Bottom row\end{tabular}
+  \caption{Margin heading}
+\end{table}
+\clearpage
+\pagelayout{default}
+\KOMAoptions{captions=tablesignature}
+\section*{Captions outside floats}
+The first caption should follow its body after switching the table default.
+The next two should ignore that default and follow their explicit positions.
+
+\begin{kaominipage}{.8\linewidth}
+  \captionof{table}{Table signature}
+  First body
+\end{kaominipage}
+
+\begin{subminipage}{.8\linewidth}
+  Second body
+  \captionaboveof{table}{Above the second body}
+\end{subminipage}
+
+\begin{kaominipage}{.8\linewidth}
+  \captionbelowof{figure}{Below the third body}
+  Third body
+\end{kaominipage}
+
 \clearpage
 \kaofloatfalse
 With kaobook's float wrapper disabled, only the framed word ``Original''
