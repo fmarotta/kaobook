@@ -1,0 +1,18 @@
+\input{regression-test.tex}
+\documentclass[twoside,open=any]{kaobook}
+\begin{document}
+\pagelayout{margin}
+\chapter{Morning}
+\sidetoc
+The right margin should list Dawn and Noon in order, without the
+sections from the next chapter. Check that the links point to page one.
+\section{Dawn}
+\section{Noon}
+
+\chapter{Evening}
+This inline call\sidetoc{} should leave the sentence intact and place
+only Dusk and Night in the left margin, with page number 2.
+\section{Dusk}
+\section{Night}
+\clearpage % Flush the note column before the regression harness ends the run.
+\end{document}
