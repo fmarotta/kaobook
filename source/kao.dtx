@@ -365,7 +365,9 @@
 
 % Command to easily switch between chapter styles
 \NewDocumentCommand{\setchapterstyle}{m}{%
-	\csname chapterstyle#1\endcsname%
+	\@ifundefined{chapterstyle#1}{%
+		\ClassError{kaobook}{Unknown chapter style `#1'}{Built-in styles: plain, kao, lines, bar.}%
+	}{\csname chapterstyle#1\endcsname}%
 }
 
 % The default definition in KOMA script
