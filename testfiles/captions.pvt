@@ -50,7 +50,29 @@ with the top of its tall body in the left margin.
   \caption{Margin heading}
 \end{table}
 \clearpage
+\section*{An explicit beside caption}
+On this right-hand page, the caption should appear once, to the left
+of the framed word inside the text block. The outer margin on the
+right should remain empty: KOMA-Script is positioning this caption.
+% The reference for this float is native captionbeside (kaofloatfalse).
+% Exercise the default wrapper here: it should preserve that placement.
+\begin{figure}[!ht]
+  \begin{captionbeside}{Beside the sample}[l]
+    \fbox{Sample}
+  \end{captionbeside}
+\end{figure}
+\clearpage
 \pagelayout{default}
+\KOMAoptions{captions=tableheading}
+\section*{Overriding table headings}
+The table caption is written first, but should appear below the data:
+the explicit position should win over the active table-heading option.
+
+\begin{kaominipage}{.8\linewidth}
+  \captionbelowof{table}{Below despite tableheading}
+  \begin{tabular}{lr}North&3\\South&7\end{tabular}
+\end{kaominipage}
+
 \KOMAoptions{captions=tablesignature}
 \section*{Captions outside floats}
 The first caption should follow its body after switching the table default.
