@@ -528,18 +528,10 @@
 	\@bsphack%
 	\setlength{\@tempdima}{\dimexpr\baselineskip+\parskip+#1}
 	\vspace{\@tempdima}%
-	\makenote*{%
-		\begin{minipage}{\marginparwidth}%
-			\kaosidecaptionfalse%
-			\def\caption{%
-				\if@figurecaptionabove\expandafter\captionabove%
-				\else\expandafter\captionbelow\fi%
-			}%
-			\def\@captype{figure}%
-			\usekomafont{notecolumn.marginpar}%
-			#2%
-		\end{minipage}%
-	}%
+	\begin{sidepage}%
+		\def\@captype{figure}%
+		#2%
+	\end{sidepage}%
 	\vspace{-\@tempdima}%
 	\@esphack%
 }{}
@@ -548,17 +540,10 @@
 	\@bsphack%
 	\setlength{\@tempdima}{\dimexpr\baselineskip+\parskip+#1}
 	\vspace{\@tempdima}%
-	\makenote*{%
-		\begin{latexminipage}{\marginparwidth}%
-			\def\caption{%
-				\if@tablecaptionabove\expandafter\captionabove%
-				\else\expandafter\captionbelow\fi%
-			}%
-			\def\@captype{table}%
-			\usekomafont{notecolumn.marginpar}%
-			#1%
-		\end{latexminipage}%
-	}%
+	\begin{sidepage}%
+		\def\@captype{table}%
+		#2%
+	\end{sidepage}%
 	\vspace{-\@tempdima}%
 	\@esphack%
 }{}

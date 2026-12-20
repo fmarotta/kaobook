@@ -1,0 +1,35 @@
+\input{regression-test.tex}
+\documentclass[twoside]{kaobook}
+\begin{document}
+\pagelayout{margin}
+\section*{Side figures and tables}
+The right margin should contain a black bar with its caption below.
+\begin{sidefigure}
+  \rule{\linewidth}{8pt}
+  \caption{First bar}
+\end{sidefigure}
+
+\vspace{8\baselineskip}
+The table should show its caption above the two values. Its optional
+offset should move it down, never appear as text.
+\begin{sidetable}[12pt]
+  \caption{First pair}
+  \begin{tabular}{lr}Red&12\\Blue&34\end{tabular}
+\end{sidetable}
+
+\clearpage
+\section*{Compatibility aliases}
+The legacy names should produce the same layout in the left margin.
+Check that both counters advance to 2.
+\begin{marginfigure}[6pt]
+  \rule{.5\linewidth}{8pt}
+  \caption{Shorter bar}
+\end{marginfigure}
+
+\vspace{8\baselineskip}
+The table should contain two different values from page one.
+\begin{margintable}
+  \caption{Second pair}
+  \begin{tabular}{lr}Red&56\\Blue&78\end{tabular}
+\end{margintable}
+\end{document}
