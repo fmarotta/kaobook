@@ -1,0 +1,31 @@
+\input{regression-test.tex}
+\documentclass[twoside,open=any]{kaobook}
+\begin{document}
+\pagelayout{margin}
+\chapter{Margin notes}
+The first callout\sidenote{First automatic note.} should be numbered 1.
+
+\vspace{4\baselineskip}
+This callout\sidenote[0pt][X]{Custom mark.} should read X, aligned
+with this line. The offset comes before the mark.
+
+\vspace{4\baselineskip}
+The next mark\sidenotemark{} should be 2, despite the custom mark.
+\sidenotetext*{Separate mark and text.}
+
+\vspace{4\baselineskip}
+\sidepar{Unnumbered paragraph.}
+Look for an unnumbered paragraph beside this line in the right margin.
+
+\chapter{A fresh counter}
+Numbering starts again here\sidenote[0pt]{Chapter two.} at 1.
+On this page all notes should appear on the left.
+
+\vspace{4\baselineskip}
+First line.\fixednote[*1]{One line down.}\\
+Second line: the fixed note should align here.
+
+\vspace{4\baselineskip}
+An inline\sidepar{Inline paragraph.} margin paragraph should leave
+ordinary spacing between the surrounding words.
+\end{document}
