@@ -1,0 +1,35 @@
+\input{regression-test.tex}
+\documentclass[twoside,paper=a5,fontsize=11pt]{kaobook}
+\begin{document}
+\pagelayout{margin}
+\pagestyle{pagenum.scrheadings}
+\section*{Footer positions}
+This book overrides the class defaults. Check the PDF page size (A5)
+and the body font size (\makeatletter\f@size\makeatother\,pt, about 11).
+On pages 1 and 2 only the footer should carry a number.
+
+\hrule
+
+Page 1: the number should align with the left end of the rule.
+\clearpage
+\hrule
+
+Page 2: the number should align with the right end of the rule.
+
+\clearpage
+\pagestyle{centeredpagenum.scrheadings}
+\begin{widepar}\noindent\rule{\linewidth}{.4pt}\end{widepar}
+Page 3: the number should be centered under the whole rule, including
+the right margin column.
+\clearpage
+\begin{widepar}\noindent\rule{\linewidth}{.4pt}\end{widepar}
+Page 4: the rule extends to the left instead. The number should still
+be centered beneath it.
+\clearpage
+\thispagestyle{plain.scrheadings}
+Page 5: both header and footer should be empty. The next page should
+be completely blank, then centered numbering should resume at 7.
+\clearpage
+\blankpage
+Page 7: check the footer number and the blank page before this one.
+\end{document}

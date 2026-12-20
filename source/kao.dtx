@@ -305,15 +305,18 @@
 	{\makebox[\textwidth][l]{\thepage}}%
 	{\makebox[\textwidth][l]{\thepage}}%
 }
-% Header style with an empty header and the page number in the footer
+% Center the footer under the text block and the outer margin column.
+\newcommand*\kao@centeredpagenum{%
+	\makebox[\dimexpr\textwidth+\marginparsep+\marginparwidth\relax][c]{\thepage}%
+}
 \newpagestyle{centeredpagenum.scrheadings}{%
 	{}%
 	{}%
 	{}%
 }{%
-	{\hspace{-\headmarginparwidth}\hspace{-\headmarginparsep}\makebox[\headtotal][l]{\hfill\thepage\hfill}}
-	{\makebox[0pt][l]{\makebox[\headtotal][r]{\hfill\thepage\hfill}}}%
-	{\makebox[0pt][l]{\makebox[\headtotal][r]{\hfill\thepage\hfill}}}%
+	{\makebox[0pt][l]{\hspace{-\dimexpr\marginparwidth+\marginparsep\relax}\kao@centeredpagenum}}%
+	{\makebox[0pt][l]{\kao@centeredpagenum}}%
+	{\makebox[0pt][l]{\kao@centeredpagenum}}%
 }
 % Command to print a blank page
 \newcommand\blankpage{%
