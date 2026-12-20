@@ -1,0 +1,17 @@
+\input{regression-test.tex}
+\documentclass[oneside,parskip=half-]{kaobook}
+\begin{document}
+\pagelayout{margin}
+\section*{Default image size}
+The first image has no size options. Its edges should meet the ends
+of the rule, and the letter should retain its original proportions.
+
+\noindent\rule{\linewidth}{.4pt}\par
+\noindent\includegraphics{example-image-a}
+
+The second image should be half as wide. The text column should
+stay the same width.
+
+\noindent\includegraphics[width=.5\linewidth]{example-image-b}
+\par\noindent\rule{\linewidth}{.4pt}
+\end{document}
