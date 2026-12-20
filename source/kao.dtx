@@ -143,7 +143,8 @@
 
 % Here we also set some font-adjacent settings, such as the style of the bullet points and footnotes
 %    \begin{macrocode}
-\renewcommand*{\labelitemi}{\small$\blacktriangleright$} % Use a black triangle for the first level of \item's
+% Select the AMS black triangle directly so list labels do not depend on the document's math setup.
+\renewcommand*{\labelitemi}{\ensuremath{\vcenter{\hbox{\footnotesize\usefont{U}{msa}{m}{n}\char"49\relax}}}}
 \renewcommand*{\labelitemii}{\textbullet} % Use a bullet for the second level of \item's
 \RequirePackage[inline]{enumitem} % Used to customise lists (in particular, we don't want to put whitespace between items)
 \setlist[itemize]{noitemsep}
