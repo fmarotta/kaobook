@@ -1,0 +1,34 @@
+\input{regression-test.tex}
+\documentclass[twoside,open=any,titlepage=false]{kaobook}
+\title[Book navigation]{Book \emph{navigation}}
+\author[Ada Reed]{Ada \textsc{Reed}}
+\date{}
+\begin{document}
+\frontmatter
+\maketitle
+Check the PDF properties: the title should be ``Book navigation'' and
+the author ``Ada Reed'', without formatting. The title and contents
+should each have one top-level bookmark.
+
+\tableofcontents
+The contents should link to the numbered chapter, its section and the
+appendix. This front-matter page uses Roman numbering (\thepage).
+
+\mainmatter
+\chapter{Main text}\label{main}
+Arabic page numbers should restart at 1 (current page: \thepage).
+The main text has a wide margin. Follow the link to
+Appendix~\ref{data} and use its return link.
+\section{A subsection of the outline}
+The section belongs under Main text in the PDF outline.
+
+\appendix
+\chapter{Data}\label{data}
+The chapter number should now be A. Check that the appendix bookmark
+starts a new branch. Return to Chapter~\ref{main}.
+
+\backmatter
+\chapter{Closing notes}
+This heading should be plain and unnumbered. The wide text block from
+the front matter should return, with no running head or footer.
+\end{document}
