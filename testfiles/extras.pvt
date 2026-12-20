@@ -1,0 +1,22 @@
+\input{regression-test.tex}
+\documentclass{kaobook}
+% Use in-document lists so the test needs no external index processor.
+\makenoidxglossaries
+\newglossaryentry{leaf}{name=leaf,description={A sheet with two pages}}
+\begin{document}
+\section*{Algorithms and glossary links}
+Algorithm~\ref{alg:sum} should have a numbered caption, horizontal rules,
+numbered steps and a vertical line beside the loop.
+\begin{algorithm}[ht]
+  \caption{Add the entries}\label{alg:sum}
+  $s\gets 0$\;
+  \For{$i\gets 1$ \KwTo $n$}{
+    $s\gets s+x_i$\;
+  }
+  \Return{$s$}\;
+\end{algorithm}
+
+Follow the link on \gls{leaf}. The glossary should have a single entry
+with a page reference back to this page.
+\printnoidxglossary
+\end{document}

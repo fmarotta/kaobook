@@ -1213,6 +1213,10 @@
 %    \begin{macrocode}
 % TODO: here we could also use atendpreamble and beforepackage to detect whether the user had loaded these packages and load them before hyperref (which should also be loaded atendpreamble). however, I'm not sure how to respect the options that the user wants to set.
 \RequirePackage[linesnumbered, ruled, vlined]{algorithm2e} % Algorithms
+% algorithm2e captures its own caption to draw the ruled heading.
+% A second capture by kaofloat loses the heading and duplicates its link.
+\AddToHook{env/algorithm/begin}{\kaofloatfalse}
+\AddToHook{env/algorithm*/begin}{\kaofloatfalse}
 \RequirePackage{imakeidx}% must be loaded before hyperref
 \RequirePackage[intoc]{nomencl}
 \AfterAtEndOfPackage{hyperref}{
