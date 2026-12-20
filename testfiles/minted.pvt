@@ -1,0 +1,31 @@
+\input{regression-test.tex}
+\documentclass{kaobook}
+% Exercise the formatting hooks without invoking an external highlighter.
+\usepackage[verbatim]{minted}
+\begin{document}
+\pagelayout{margin}
+\section*{Minted formatting}
+This test uses verbatim mode, so only the layout matters. The first and
+last samples should have line numbers and a left rule. The middle
+sample should have neither.
+\begin{minted}{python}
+answer = 42
+print(answer)
+\end{minted}
+\begin{mintedplain}{python}
+answer = 43
+print(answer)
+\end{mintedplain}
+\begin{minted}{python}
+answer = 44
+print(answer)
+\end{minted}
+
+The margin sample should have a frame on all four sides and no numbers.
+\setmintedplain{frame=single,linenos=false}
+\begin{sidelisting}
+\begin{mintedplain}{python}
+print(45)
+\end{mintedplain}
+\end{sidelisting}
+\end{document}
