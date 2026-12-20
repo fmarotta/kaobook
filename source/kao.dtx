@@ -548,7 +548,6 @@
 	\@esphack%
 }{}
 
-%% FIXME: \captionbelowof{table} puts the caption above.
 \NewDocumentEnvironment{widefigure}{O{tbhp}}{%
 	\begin{figure}[#1]%
 		\setlength{\@tempdima}{\dimexpr\textwidth+\marginparwidth+\marginparsep}%
@@ -769,6 +768,14 @@
 \newif\ifkao@captionabove
 \newif\ifkao@sidecaption
 \newif\if@kaominipage
+% captionbeside measures and places its own caption; do not capture it
+% for a second placement when the enclosing float or minipage closes.
+\AddToHook{env/captionbeside/begin}{%
+	\ifdefined\kao@orig@@caption
+		\let\@caption\kao@orig@@caption
+		\raggedright % Undo kaominipage centering for KOMA's zero-width box.
+	\fi
+}
 % Since KOMA-Script 3.46, tocbasic owns the per-type caption settings.
 % Its explicit above/below commands override those settings for one caption.
 \ExplSyntaxOn
@@ -792,7 +799,9 @@
   }
 \ExplSyntaxOff
 \NewDocumentEnvironment{kaominipage}{O{t} m}{%
-	\let\kao@orig@@caption\@caption%
+	\ifdefined\kao@orig@@caption\else
+		\let\kao@orig@@caption\@caption
+	\fi
 	\def\kao@minipage@alignment{#1}%
 	\@kaominipagetrue%
 	\kao@captionusedfalse%
@@ -871,6 +880,8 @@
 	% Make sure that subminipages can be called oudside of kaominipages as well
 	\ifdefined\kao@orig@@caption%
 		\let\@caption\kao@orig@@caption%
+	\else%
+		\let\kao@orig@@caption\@caption%
 	\fi%
 	\edef\kao@subminipage@alignment{%
 		\IfValueTF{#1}{#1}{%

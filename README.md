@@ -135,7 +135,7 @@ The goal is to reach feature parity with the old kaobook version, then try to up
   * [x] sidepage
   * [x] sidecite
 * [x] sidecaption
-  * [ ] captionbeside (disable sidecaption if present)
+  * [x] `captionbeside` uses KOMA-Script's own caption placement
 * [x] boxes
 * [x] theorem environments
 * [x] pdf bookmarks
