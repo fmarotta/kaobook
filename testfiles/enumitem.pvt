@@ -1,0 +1,44 @@
+\input{regression-test.tex}
+\documentclass{kaobook}
+
+% Exercise the list settings of the bare class; the manual's fonts are not needed.
+% The inspection notes below are also printed in the PDF.
+\begin{document}
+\section*{List layout}
+
+\textbf{Itemize.} Outer items should have a small, solid, right-pointing
+triangle centered on the math axis (compare the horizontal stroke of the
+plus sign). Nested items should be indented and use a round bullet.
+\begin{itemize}
+  \item $+$ First outer item.
+    \begin{itemize}
+      \item First inner item.
+      \item Second inner item.
+    \end{itemize}
+  \item $+$ Back at the outer level: the triangle should line up with the first.
+\end{itemize}
+
+\textbf{Compact spacing.} In all three displayed lists, consecutive items
+should have no extra vertical gap. The two paragraphs inside item 1 should
+also have no extra gap. Space above and below a list is allowed:
+\texttt{noitemsep} removes the item and paragraph skips, not the outer skip.
+\begin{enumerate}
+  \item First numbered item, first paragraph.
+
+    Second paragraph of the same item; there should be no new number.
+  \item Second numbered item.
+\end{enumerate}
+\begin{description}
+  \item[Alpha] First description.
+  \item[Beta] Second description.
+\end{description}
+
+\textbf{Inline lists.} Each pair below should read as part of its sentence,
+with no line break forced before or after the list.
+
+Choose \begin{itemize*}\item tea \item coffee\end{itemize*} for the break.
+
+First \begin{enumerate*}\item mix \item stir\end{enumerate*} until smooth.
+
+Key: \begin{description*}\item[A] first \item[B] second\end{description*}.
+\end{document}
