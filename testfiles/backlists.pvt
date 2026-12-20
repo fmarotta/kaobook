@@ -1,0 +1,16 @@
+\input{regression-test.tex}
+\documentclass[open=any]{kaobook}
+\makeindex[noautomatic]
+\makenomenclature
+\begin{document}
+\section*{Index and nomenclature}
+The index should sort the following entries alphabetically and point
+both back to this page: velocity\index{velocity} and distance\index{distance}.
+
+In the nomenclature look for two symbols with their definitions:
+$v$\nomenclature{$v$}{Velocity} and $d$\nomenclature{$d$}{Distance}.
+Neither list should contain entries from the other.
+\backmatter
+\printnomenclature
+\printindex
+\end{document}

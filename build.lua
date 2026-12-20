@@ -96,3 +96,11 @@ checkruns = 2
 -- only check with pdftex (the PDF-based comparisons are engine specific)
 -- (they are also font-specific so we cannot use system fonts with luatex)
 checkengines = {"pdftex"}
+
+-- Generate the two lists between LaTeX passes without enabling shell escape.
+function runtest_tasks(name, run)
+  if name == "backlists" and run == 1 then
+    return "makeindex backlists.idx && makeindex backlists.nlo -s nomencl.ist -o backlists.nls"
+  end
+  return ""
+end
