@@ -845,6 +845,9 @@
 \newif\ifkao@subcaptionabove
 \newif\if@subminipage
 \NewDocumentEnvironment{subminipage}{o m}{%
+	% Panel letters restart in every minipage. Use the parent-qualified
+	% hyperref destination rather than the printed letter alone.
+	\hypersetup{naturalnames=false}%
 	% Make sure that subminipages can be called oudside of kaominipages as well
 	\ifdefined\kao@orig@@caption%
 		\let\@caption\kao@orig@@caption%

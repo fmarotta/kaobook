@@ -1,0 +1,40 @@
+\input{regression-test.tex}
+\documentclass[parskip=half-]{kaobook}
+\begin{document}
+\section*{Nonfloating captions}
+The two panels should sit side by side, with labels (a) and (b).
+The shared caption should follow both panels. Check the links to
+Figure~\ref{pair}, panel~\ref{left} and panel~\ref{right}.
+
+\begin{kaominipage}{\linewidth}
+  \begin{subminipage}{.45\linewidth}
+    \rule{.8\linewidth}{16pt}
+    \captionbelow{First panel}\label{left}
+  \end{subminipage}
+  \begin{subminipage}{.45\linewidth}
+    \rule{.6\linewidth}{16pt}
+    \captionbelow{Second panel}\label{right}
+  \end{subminipage}
+  \captionbelowof{figure}{Both panels}\label{pair}
+\end{kaominipage}
+
+The next pair should restart at (a), even though it uses the standard
+minipage name. The two words should share a baseline. This link to
+panel~\ref{east} should lead to East rather than the first black bar.
+
+\begin{minipage}{\linewidth}
+  \begin{subminipage}[b]{.45\linewidth}
+    East\caption{Sunrise}\label{east}
+  \end{subminipage}
+  \begin{subminipage}[b]{.45\linewidth}
+    West\caption{Sunset}
+  \end{subminipage}
+\end{minipage}
+
+With the wrapper switched off the following text should be flush left.
+\kaominipagefalse
+
+\begin{minipage}{\linewidth}
+  Ordinary minipage.
+\end{minipage}
+\end{document}
