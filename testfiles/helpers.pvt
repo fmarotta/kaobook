@@ -1,0 +1,27 @@
+\input{regression-test.tex}
+\documentclass{kaobook}
+\begin{document}
+\section*{Phrases and dates}
+Each of these phrases should be italic, with upright punctuation between
+them: \invitro, \invivo, \cis, \trans, \etal, \denovo, \adhoc, \etcetera.
+
+Check the abbreviations: \etc, \ie, \eg, \vs, \cfr
+There should be a hair space inside the two dotted pairs.
+
+For the fixed dates below, expect January 2001 and December 2025:
+{\month=1 \year=2001 \monthyear} and
+{\month=12 \year=2025 \monthyear}.
+
+\section*{Hanging table symbols}
+The digits in all three numeric rows should line up. Parentheses and
+stars should take no extra horizontal space. The last row uses a dash
+for an unavailable value.
+\begin{center}
+\begin{tabular}{lr}
+  Plain & 123\\
+  Parentheses & \hangp{123}\\
+  Star & 123\hangstar\\
+  Missing & \na
+\end{tabular}
+\end{center}
+\end{document}
