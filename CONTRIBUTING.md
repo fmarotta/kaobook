@@ -10,7 +10,7 @@ Run commands from the repository root. Use `l3build` with TeX Live. If you don't
 
 ```sh
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
-  -v "$PWD:/work" -w /work ghcr.io/xu-cheng/texlive-debian:latest \
+  -v "$PWD:/work" -w /work texlive/texlive:latest \
   l3build
 ```
 
