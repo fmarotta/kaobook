@@ -1,0 +1,53 @@
+\input{regression-test.tex}
+\documentclass{kaobook}
+\usepackage{listings}
+\begin{document}
+\pagelayout{margin}
+\section*{Listing styles}
+The first example should have a left rule, line numbers and a caption
+in the right margin. Check the keyword, comment and quoted string colors.
+\begin{lstlisting}[language=Python,caption={Numbered example}]
+def greet():
+    return "hello"  # greeting
+\end{lstlisting}
+
+\vspace{3\baselineskip}
+The plain example should have neither numbers nor a rule. Its caption
+should be below the code in the text block.
+{\kaosidecaptionfalse
+\begin{lstlisting}[style=kaolstplain,caption={Plain example}]
+one
+two
+\end{lstlisting}
+}
+
+The next listing should use the original numbered style again.
+\begin{lstlisting}
+three
+four
+\end{lstlisting}
+
+There should be two separate boxes in the margin below. The first
+preserves the literal underscore and percent sign; the second contains
+two lines of code, without numbers.
+\begin{sidepage}
+\begin{verbatim}
+value_1 = 50%
+\end{verbatim}
+\end{sidepage}
+\vspace{4\baselineskip}
+\begin{sidelstlisting}
+\begin{lstlisting}[style=kaolstplain]
+x = 2
+y = 3
+\end{lstlisting}
+\end{sidelstlisting}
+
+\clearpage
+\KOMAoptions{captions=oneline}
+With short captions centered, the label and title should still appear
+together in the left margin.
+\begin{lstlisting}[caption={Short}]
+answer = 42
+\end{lstlisting}
+\end{document}

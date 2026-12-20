@@ -1005,13 +1005,10 @@
 \let\kao@orig@makemultilinecaption\scr@makemultilinecaption%
 \let\kao@orig@makesinglelinecaption\scr@makesinglelinecaption%
 \long\def\kao@lst@makemultilinecaption#1#2#3{%
-	\fixednote[0sp][\lst@captionpos]{\vspace{0sp}\kao@orig@makemultilinecaption#1#2{#3}}% the \vspace is to ensure top alignment
+	\fixednote[0sp][\lst@captionpos]{\vspace{0sp}\kao@orig@makemultilinecaption{#1}{#2}{#3}}% the \vspace is to ensure top alignment
 }
 \long\def\kao@lst@makesinglelinecaption#1#2#3{%
-	\fixednote[0sp][\lst@captionpos]{\vspace{0sp}\kao@orig@makesinglelinecaption#1#2{#3}}%
-}
-\long\def\kao@lst@@makesinglelinecaption#1#2#3{%
-	\fixednote[0sp][\lst@captionpos]{\vspace{0sp}\kao@orig@@makesinglelinecaption#1#2{#3}}%
+	\fixednote[0sp][\lst@captionpos]{\vspace{0sp}\kao@orig@makesinglelinecaption{#1}{#2}{#3}}%
 }
 \AtEndPreamble{
 	\@ifpackageloaded{listings}{%
@@ -1019,7 +1016,6 @@
 			\ifkaosidecaption%
 				\let\scr@makemultilinecaption\kao@lst@makemultilinecaption%
 				\let\scr@makesinglelinecaption\kao@lst@makesinglelinecaption%
-				\let\scr@makesinglelinecaption\kao@lst@@makesinglelinecaption%
 			\fi%
 		}%
 		\lst@AddToHook{Init}{%
