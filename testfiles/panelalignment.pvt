@@ -9,18 +9,26 @@
 
 % Let both panels inherit the parent's alignment. Use different graphic
 % heights AND caption depths so the three possible alignments are visible.
-\newcommand*{\panelpair}[3]{%
+\newcommand*{\panelpair}[4]{%
   \begin{kaominipage}[#1]{\linewidth}
     \begin{subminipage}{.42\linewidth}
-      #2\textcolor{blue}{\rule{.9\linewidth}{12pt}}
+      #2{\textcolor{blue}{\rule{.9\linewidth}{12pt}}}
       \captionbelow{Short}
     \end{subminipage}\hfill
     \begin{subminipage}{.42\linewidth}
-      #2\textcolor{blue}{\rule{.9\linewidth}{30pt}}
+      #2{\textcolor{blue}{\rule{.9\linewidth}{30pt}}}
       \captionbelow{Long\protect\newline second line}
     \end{subminipage}
-    \captionbelowof{figure}{#3}
+    #3{figure}{#4}
   \end{kaominipage}}
+
+% Put the graphic's top at the cap height of the margin label, measured
+% in its actual KOMA font. Reserve a normal first-line strut above the
+% baseline so captionaboveof aligns the same line box in the margin.
+\newlength{\captioncapheight}
+\newcommand*{\aligntocaption}[1]{%
+  \settoheight{\captioncapheight}{\usekomafont{caption}\usekomafont{captionlabel}F}%
+  \raisebox{\dimexpr\captioncapheight-\height\relax}[\ht\strutbox]{#1}}
 
 \begin{document}
 \section*{Centering a narrow panel}
@@ -41,20 +49,18 @@ should be centered, with a quarter of the text width on either side.
 \section*{Three ways to align a panel pair}
 Each row has a short graphic and a tall one, a one-line and a two-line
 subcaption, and a shared caption in the outer margin.
-Compare the blue edges separately from the margin caption: the latter
-is text positioned relative to the parent row, not a third graphic.
 
 \textbf{First baseline (t).} Compare the lower edges of the blue bars.
 
-\noindent\panelpair{t}{}{First baseline}
+\noindent\panelpair{t}{}{\captionbelowof}{First baseline}
 
 \textbf{Last baseline (b).} Compare the last lines of the subcaptions.
 
-\noindent\panelpair{b}{}{Last baseline}
+\noindent\panelpair{b}{}{\captionbelowof}{Last baseline}
 
-\textbf{Top edges.} Both blue bars should start at the same height.
-An empty box sets a common first baseline; suppressing the next
-interline skip gives each graphic the same gap from it.
+\textbf{Top edges.} Sight across the tops of both blue bars and the
+capital F of the margin caption. All three should start at the same
+height, even though the caption spans multiple lines.
 
-\noindent\panelpair{t}{\hbox{}\nointerlineskip}{Top edges}
+\noindent\panelpair{t}{\aligntocaption}{\captionaboveof}{Top edges of both graphics and this caption}
 \end{document}
