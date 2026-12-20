@@ -183,9 +183,16 @@
 
 % \begin{macro}{\pagelayout}
 %    \begin{macrocode}
-\NewDocumentCommand{\pagelayout}{m}{%
-	\csname #1layout\endcsname%
+\ExplSyntaxOn
+\NewDocumentCommand{\pagelayout}{m}{
+	\str_case_e:nnF {#1}
+		{
+			{default}{\defaultlayout}
+			{margin}{\marginlayout}
+		}
+		{\ClassError{kaobook}{Unknown~page~layout~`#1'}{Use~default~or~margin.}}
 }
+\ExplSyntaxOff
 
 \DeclareDocumentCommand{\defaultlayout}{}{%
 	\KOMAoptions{%

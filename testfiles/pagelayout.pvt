@@ -1,0 +1,46 @@
+\input{regression-test.tex}
+\documentclass[twoside]{kaobook}
+\usepackage{showframe}
+
+% Record actual dimensions and caption mode alongside the visual frames.
+\newcommand*{\layoutreadout}{%
+  \par\noindent Text width: \the\textwidth; height: \the\textheight.\\
+  Margin column: \the\marginparwidth; gap: \the\marginparsep.\\
+  Side captions: \ifkaosidecaption on\else off\fi.}
+
+\begin{document}
+\section*{1. Initial layout}
+The class starts in the default layout. The frame outlines the text block,
+header and outer margin column; the horizontal line below marks the footer.
+Use these measurements for comparison with the last page.
+\layoutreadout
+
+\clearpage
+\pagelayout{margin}
+\section*{2. Margin layout: left-hand page}
+The text block should now be narrower, with more room for notes in the
+outer (left) margin. The text height should be unchanged and side captions
+should be on.
+\layoutreadout
+
+\clearpage
+\section*{3. Margin layout: right-hand page}
+The same margin column should now be on the right. Its width and the gap
+beside it should be identical to those on the facing page.
+\layoutreadout
+
+\clearpage
+\pagelayout{default}
+\section*{4. Return to default}
+The text width, height, margin width and gap should match page one again.
+Side captions should be off.
+\layoutreadout
+
+\textbf{Unknown layout.} The line below should report a class error for
+the misspelled name. This test prints the diagnostic instead of stopping.
+
+\begingroup
+\renewcommand*{\ClassError}[3]{\noindent\texttt{#1}: #2. #3\par}
+\pagelayout{margni}
+\endgroup
+\end{document}
