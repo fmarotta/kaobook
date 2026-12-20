@@ -1,0 +1,35 @@
+\input{regression-test.tex}
+\documentclass[twoside]{kaobook}
+\usepackage{showframe}
+\newcommand*{\widthsample}{%
+  Normal text should stay inside the main frame.
+  \begin{widepar}
+    This rule should span both columns and the gap (\the\linewidth).
+    \par\noindent\rule{\linewidth}{2pt}
+  \end{widepar}
+  The equation number should align with the right end of the wide rule.
+  \begin{wideequation}a^2+b^2=c^2\end{wideequation}
+  The last rule should span the sheet edge to edge. Compare its width
+  with the paper width of \the\paperwidth.
+  \begin{fullwidthpar}
+    \centering\the\linewidth\par\noindent\rule{\linewidth}{2pt}
+  \end{fullwidthpar}
+  The text should return to normal here.}
+\begin{document}
+\pagelayout{margin}
+\section*{Right margin}
+\widthsample
+\begin{widefigure}[h]
+  \rule{\linewidth}{8pt}
+  \caption{Wide figure: the bar extends to the right.}
+\end{widefigure}
+\clearpage
+\section*{Left margin}
+\widthsample
+\begin{widetable}[h]
+  \caption{Wide table: the columns reach into the left margin.}
+  \begin{tabular*}{\linewidth}{@{}l@{\extracolsep{\fill}}r@{}}
+    Outer edge & Inner edge
+  \end{tabular*}
+\end{widetable}
+\end{document}
