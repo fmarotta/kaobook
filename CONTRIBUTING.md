@@ -6,11 +6,12 @@ Bug reports, feature requests, fixes and improvements to the manual are welcome.
 
 Edit the sources, not the generated files. The class lives in [`source/kao.dtx`](source/kao.dtx); [`source/kao.ins`](source/kao.ins) specifies which classes and packages to extract. The manual starts at [`source/manual.tex`](source/manual.tex). It loads `kaoconfig` for its fonts and other settings, so a bare `kaobook` test will look different from the manual.
 
-Run commands from the repository root. Use `l3build` with TeX Live. If you don't want to install TeX Live, you can use this Docker command:
+Run commands from the repository root. If you don't have a local TeX Live distribution, use its docker image:
 
 ```sh
 docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
-  -v "$PWD:/work" -w /work texlive/texlive:latest \
+  -v "$PWD:/work" -w /work \
+  texlive/texlive:latest \
   l3build
 ```
 

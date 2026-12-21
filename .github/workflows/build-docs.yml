@@ -24,7 +24,7 @@ jobs:
     runs-on: ubuntu-latest
     timeout-minutes: 30
     # PDF expectations depend on the exact engine, packages and fonts.
-    container: &tl2026 texlive/texlive@sha256:24face11dc1c64a6e650356a90ea8624d28ebabd83c2d5d7e4f611816d204b68
+    container: &tl2026 ghcr.io/xu-cheng/texlive-debian@sha256:78ac2204b8df113aca0561e8f173ad5b89ee51e90795173d2fe9bcf0fbce162e
     steps:
       - &checkout
         uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -51,10 +51,16 @@ jobs:
       fail-fast: false
       matrix:
         include:
-          - year: 2025
-            image: &tl2025 texlive/texlive:TL2025-historic@sha256:3d914d7a71f700f1f77a6f4a4b357f05254218befd0e2c3fed14e872475f63c5
           - year: 2026
             image: *tl2026
+          - year: 2025
+            image: texlive/texlive:TL2025-historic@sha256:3d914d7a71f700f1f77a6f4a4b357f05254218befd0e2c3fed14e872475f63c5
+          - year: 2024
+            image: texlive/texlive:TL2024-historic@sha256:01213ad4d19f38646e6d82dc680075f2bf0892af26cd96d950a9b15c0e43ec00
+          - year: 2023
+            image: texlive/texlive:TL2023-historic@sha256:2cfb95b6389a7a7c7912f8b9f834950fe9389437d2f24eb899fe48ecbe0b51a9
+          - year: 2022
+            image: texlive/texlive:TL2022-historic@sha256:f8890035b91886f7f1e4db113a51e2253af9cc8ed7ff5d586961f7ce69be1d38
     container: ${{ matrix.image }}
     steps:
       - *checkout
@@ -67,12 +73,17 @@ jobs:
           for file in kaobook.cls localtoc.sty kaobiblio.sty kaorefs.sty kaotheorems.sty; do
             test "$(kpsewhich "$file")" = "$TEXMFHOME/tex/latex/kao/$file"
           done
-          for example in pagelayout captions footnotes; do
+          for example in pagelayout captions footnotes kaotheorems kaotheorems-framed; do
             for pass in 1 2; do
               pdflatex -halt-on-error -file-line-error -interaction=batchmode \
                 "$GITHUB_WORKSPACE/testfiles/$example.pvt" || { tail -80 "$example.log"; exit 1; }
             done
             test -s "$example.pdf"
+          done
+          backend=keytheorems
+          if (( ${{ matrix.year }} < 2024 )); then backend=thmtools; fi
+          for example in kaotheorems kaotheorems-framed; do
+            grep -q "^Package: $backend " "$example.log"
           done
       - name: Save installation diagnostics
         if: failure()
@@ -85,24 +96,17 @@ jobs:
           retention-days: 7
 
   docs:
-    name: Manual and package documentation (TeX Live 2025)
+    name: Manual and package documentation (TeX Live 2026)
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # TL 2026's thmtools/amsthm combination double-defines sibling counters.
-    container: *tl2025
+    container: *tl2026
     steps:
       - *checkout
-      # The historic latexminted executable is incompatible with Python 3.14
-      # (the default interpreter in this Debian image).
-      - uses: astral-sh/setup-uv@36300bab3f61b84e19f32b6bd26b7897f3c7e951 # v10.4.2
-        with:
-          version: "0.14.0"
-          enable-cache: false
       - name: Install the manual's Classico font
         run: tlmgr --repository https://mirror.ctan.org/systems/texlive/tlcontrib install classico
       - name: Typeset the manual and all documented sources
         run: |
-          uv run --no-project --python 3.13 l3build doc
+          l3build doc
           for source in source/*.dtx source/manual.tex; do
             name=$(basename "$source")
             test -s "build/doc/${name%.*}.pdf"
