@@ -914,6 +914,16 @@
 			Please set \noexpand\kaofloatfalse before this float}%
 		\fi%
 		\hyper@makecurrent{##1}%
+		% The caption is replayed outside this box. Preserve caption.sty's
+		% local continuation suffix for both the printed and PDF numbers.
+		\global\let\kao@restorecontinued\relax
+		\ifdefined\kao@continued
+			\protected@xdef\kao@restorecontinued{%
+				\noexpand\hypersetup{naturalnames=false}%
+				\def\expandafter\noexpand\csname theH##1\endcsname{\csname theH##1\endcsname}%
+				\def\expandafter\noexpand\csname the##1\endcsname{\csname the##1\endcsname}%
+			}%
+		\fi
 		\global\advance\csname c@##1\endcsname\m@ne%
 		\xdef\kao@caption@type{##1}%
 		\protected@xdef\kao@caption@entry{##2}%
@@ -931,6 +941,7 @@
 	\egroup%
 	\ifkao@captionused%
 		\def\@captype{\kao@caption@type}%
+		\kao@restorecontinued
 		\ifkao@sidecaption%
 			\ifkao@captionabove%
 				\edef\kao@ht{\the\ht\kao@minipage@box}%
@@ -1334,6 +1345,24 @@
 % A second capture by kaofloat loses the heading and duplicates its link.
 \AddToHook{env/algorithm/begin}{\kaofloatfalse}
 \AddToHook{env/algorithm*/begin}{\kaofloatfalse}
+% rotating supplies both the float and its landscape minipage. Keep its
+% captions inside the rotated box, including in two-column starred floats.
+\@for\kao@env:=sidewaysfigure,sidewaystable,sidewaysfigure*,sidewaystable*\do{%
+	\expanded{\noexpand\AddToHook{env/\kao@env/begin}}{%
+		\kaofloatfalse\kaominipagefalse
+		% These floats occupy a whole page. XYZ coordinates from inside
+		% the rotation matrix can point outside the page in PDF viewers.
+		\hypersetup{pdfview=Fit}%
+	}%
+}
+% caption appends the continuation suffix to \theHfigure or \theHtable,
+% not to the printed number used by hyperref's naturalnames option.
+\AddToHook{package/caption/after}{%
+	\AddToHook{cmd/continuedfloat/before}{%
+		\let\kao@continued\@empty
+		\hypersetup{naturalnames=false}%
+	}%
+}
 \RequirePackage{imakeidx}% must be loaded before hyperref
 \RequirePackage[intoc]{nomencl}
 \AfterAtEndOfPackage{hyperref}{

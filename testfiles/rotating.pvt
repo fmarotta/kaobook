@@ -1,0 +1,26 @@
+\input{regression-test.tex}
+\documentclass[twoside]{kaobook}
+\usepackage{rotating}
+\begin{document}
+\pagelayout{margin}
+\section*{Rotated floats}
+Follow Figure~\ref{fig:turned} and Table~\ref{tab:turned}. Each should
+have its own landscape float page. The caption and contents must rotate
+together; neither caption should be in the portrait margin.
+\begin{sidewaysfigure}
+  \centering
+  \rule{.8\linewidth}{12pt}
+  \caption{Long horizontal specimen}\label{fig:turned}
+\end{sidewaysfigure}
+\begin{sidewaystable}
+  \centering
+  \caption{Rotated measurements}\label{tab:turned}
+  \begin{tabular}{lr}Left end & 10\\Right end & 20\end{tabular}
+\end{sidewaystable}
+\clearpage
+\begin{figure}[ht]
+  \rule{25mm}{5pt}
+  \caption{Back in portrait}
+\end{figure}
+The short bar should have an upright margin caption numbered Figure 2.
+\end{document}

@@ -1,0 +1,25 @@
+\input{regression-test.tex}
+\documentclass{kaobook}
+\usepackage{wrapfig}
+\begin{document}
+\pagelayout{margin}
+\section*{Wrapping an illustration}
+\begin{wrapfigure}[6]{r}{.32\linewidth}
+  \centering
+  \rule{\linewidth}{18pt}
+  \caption{Wrapped bar}\label{fig:wrapped}
+\end{wrapfigure}
+The first lines should stop to the left of the black bar.
+Its caption should sit beneath it, inside the text block rather than
+in the margin. Keep reading past the illustration: after the six short
+lines, the paragraph should return to the full text width. Follow the
+link to Figure~\ref{fig:wrapped} and check that it leads to the wrapped
+illustration. The rest of this sentence should extend under the former
+position of the illustration, all the way to the usual right edge.
+
+\begin{figure}[ht]
+  \rule{25mm}{5pt}
+  \caption{Ordinary bar}\label{fig:ordinary}
+\end{figure}
+Figure~\ref{fig:ordinary} should be numbered 2 and use a margin caption.
+\end{document}

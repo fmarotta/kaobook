@@ -1,0 +1,25 @@
+\input{regression-test.tex}
+\documentclass[twoside]{kaobook}
+\usepackage{longtable}
+\begin{document}
+\pagelayout{margin}
+\section*{A table across the text and margin}
+View the next two pages as a spread. Table~\ref{tab:wide} should start
+in the left margin on page two and extend into the right margin on page
+three. Its inner edge should align with the ordinary text block on both.
+\begin{widelongtable}[l]{@{}p{.46\linewidth}@{\hfill}p{.54\linewidth}@{}}
+  \caption{Survey across the spread}\label{tab:wide}\\
+  \hline Left edge & Right column\\\hline
+  \endfirsthead
+  \hline Left edge (continued) & Right column\\\hline
+  \endhead
+  \hline More on the next page & \\\endfoot
+  \hline End of survey & \\\endlastfoot
+  North & First page\\
+  West & Last row before the break\\ \pagebreak
+  East & First row after the break\\
+  South & Last row of the survey\\
+\end{widelongtable}
+This paragraph and the rule below should be back at normal text width,
+leaving the margin free.\par\hbox{\rule{\linewidth}{1pt}}
+\end{document}

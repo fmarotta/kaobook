@@ -1,15 +1,11 @@
 \input{regression-test.tex}
 \documentclass{kaobook}
-% ContinuedFloat is supplied by the caption package loaded by subcaption.
-% This checks the shared figure number, not subfigure environment support.
-\usepackage{subcaption}
+\usepackage{caption}
 \begin{document}
 \section*{A figure continued across pages}
 Both parts should be Figure 1. Follow the links to the
 first part (\ref{part:first}) and its continuation (\ref{part:next});
 they should lead to different pages despite the identical numbers.
-In the current snapshot both links lead to page one because the
-continuation reuses the first destination.
 \begin{figure}[!ht]
   First specimen
   \caption{First part}\label{part:first}
@@ -22,7 +18,7 @@ continuation reuses the first destination.
 \end{figure}
 \begin{figure}[!ht]
   Independent specimen
-  \caption{New figure}
+  \caption{New figure}\label{part:new}
 \end{figure}
-The independent figure should advance to 2.
+The independent figure should advance to \ref{part:new} (2).
 \end{document}
