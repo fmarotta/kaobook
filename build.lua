@@ -4,6 +4,10 @@ module = "kao"
 
 -- directory for typeset documents
 docfiledir = "./doc"
+-- l3build copies the finished PDFs here, also on a fresh checkout.
+function docinit_hook()
+  return mkdir(docfiledir)
+end
 -- directory with source files
 sourcefiledir = "./source"
 -- source files that should be either unpacked or typeset
@@ -14,6 +18,23 @@ typesetopts = "-shell-escape"
 -- typesetexe = "lualatex"
 -- number of runs for typesetting (we need 3 to get the labels and notecolumns right)
 typesetruns = 3
+
+-- The book uses glossaries (xindy) and nomencl, unlike the .dtx files.
+-- imakeidx runs makeindex for the alphabetical index itself.
+specialtypesetting = {
+  ["manual.tex"] = {func = function(file, dir, cmd)
+    local status = tex(file, dir, cmd)
+    for pass = 2, typesetruns + 1 do
+      if status ~= 0 then return status end
+      -- Side citations only appear in the .bcf once the notes are read back.
+      status = biber("manual", dir) + run(dir, "makeglossaries manual") +
+        makeindex("manual", dir, ".nlo", ".nls", ".nlg", "nomencl.ist")
+      if status ~= 0 then return status end
+      status = tex(file, dir, cmd)
+    end
+    return status
+  end}
+}
 
 -- files whose version must be incremented
 tagfiles = {"*.dtx", "*.tex"}

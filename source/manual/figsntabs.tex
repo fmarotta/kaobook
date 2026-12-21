@@ -1,0 +1,275 @@
+\setchapterimage[7.5cm]{seaside}
+\chapter{Figures and Tables}
+\sidetoc
+
+\section{Normal Figures and Tables}
+
+Figures and tables can be inserted just like in any standard
+\LaTeX\ document. The \Package{graphicx} package is already loaded
+and configured in such a way that the figure width is equal to the
+available line width (space permitting) and the height is adjusted in order to maintain the original
+aspect ratio. As you may have imagined, the captions will be
+positioned\ldots well, in the margins. For once,
+the caption has the more comfortable place: it has a whole column to
+itself.\sidenote{The sea above the chapter title is by Bushra Feroz,
+CC~BY-SA~4.0, via \href{https://commons.wikimedia.org/w/index.php?curid=68724647}{Wikimedia Commons}.}
+
+Here is a picture of Mona Lisa (\kref{fig:normalmonalisa}), as an example.
+Try substituting \Command{captionabove} for \Command{captionbelow}
+in the source of this figure, and see what happens to Mona Lisa.
+Remember that if
+you want to reference a figure, the label must come \emph{after} the
+caption!
+
+\begin{figure}[htbp]
+	\includegraphics[width=0.45\textwidth]{monalisa}
+	\captionbelow[Mona Lisa, again]{It's Mona Lisa again. By now you will have guessed that my collection of paintings is rather small.}
+	\label{fig:normalmonalisa}
+\end{figure}
+
+In two-side mode the caption goes in the outer margin. If for some
+reason you want to keep it under the picture, put
+\verb|\kaosidecaptionfalse| inside the figure before the caption.
+You can change the label with, for instance,
+\verb|\setkomafont{captionlabel}{\itshape}|.
+
+Tables can be inserted just as easily as figures, as exemplified by the
+following code:
+
+\begin{listing}
+\caption{How to make a useless table.}
+\begin{mintedplain}{latex}
+\begin{table}
+\caption[A useless table]{A useless table.}
+\label{tab:useless}
+\begin{tabular}{ c c c c }
+	\toprule
+	col1 & col2 & col3 & col 4 \\
+	\midrule
+	\multirow{3}{4em}{Multiple row} & cell2 & cell3 & cell4\\ &
+	cell5 & cell6 & cell7 \\ &
+	cell8 & cell9 & cell10 \\
+	\multirow{3}{4em}{Multiple row} & cell2 & cell3 & cell4 \\ &
+	cell5 & cell6 & cell7 \\ &
+	cell8 & cell9 & cell10 \\
+	\bottomrule
+\end{tabular}
+\end{table}
+\end{mintedplain}
+\end{listing}
+
+which results in the useless \krefv{tab:useless}.
+
+\begin{table}[ht]
+\caption[A useless table]{A useless table.}
+\label{tab:useless}
+\begin{tabular}{ c c c c }
+	\toprule
+	col1 & col2 & col3 & col 4 \\
+	\midrule
+	\multirow{3}{4em}{Multiple row} & cell2 & cell3 & cell4\\ &
+	cell5 & cell6 & cell7 \\ &
+	cell8 & cell9 & cell10 \\
+	\multirow{3}{4em}{Multiple row} & cell2 & cell3 & cell4 \\ &
+	cell5 & cell6 & cell7 \\ &
+	cell8 & cell9 & cell10 \\
+	\bottomrule
+\end{tabular}
+\end{table}
+
+I don't have much else to say, so I will just insert some blind text.
+\blindtext
+
+\section{Margin Figures and Tables}
+\index{figures!in the margin}\index{tables!in the margin}
+
+Margin figures can be inserted with the environment
+\Environment{sidefigure}. In this case, the whole picture is confined
+to the margin and the caption is below it. \kref{fig:marginmonalisa} is
+obtained with something like this:
+
+\begin{mintedplain}{latex}
+\begin{sidefigure}
+	\includegraphics{monalisa}
+	\caption[The Mona Lisa]{The Mona Lisa.}
+	\label{fig:marginmonalisa}
+\end{sidefigure}
+\end{mintedplain}
+
+There is also the \Environment{sidetable} environment, of which
+\kref{tab:anotheruseless} is an example. Notice how you can place the
+caption above the table by just placing the \Command{caption} command
+before beginning the \Environment{tabular} environment. Usually, figure
+captions are below, while table captions are above. This rule is also
+respected for normal figures and tables: the captions are always on the
+side, but for figure they are aligned to the bottom, while for tables to
+the top.
+
+\begin{sidetable}
+\caption[Another useless table]{Another useless table.}
+\label{tab:anotheruseless}
+\raggedright
+\begin{tabular}{@{}ccc@{}}
+	\hline
+	col1 & col2 & col3 \\
+	\hline
+	\multirow{3}{4em}{Multiple row} & cell2 & cell3 \\ & cell5 & cell6
+	\\ & cell8 & cell9 \\ \hline
+\end{tabular}
+\end{sidetable}
+
+Margin figures and tables can be positioned with an optional offset
+command, like so:
+
+\begin{mintedplain}{latex}
+\begin{sidefigure}[*-2]
+	\includegraphics{seaside}
+\end{sidefigure}
+\end{mintedplain}
+
+The offset can be either a measure or a multiple of
+\Command{baselineskip}, much like with \Command{sidenote} and
+\Command{sidepar}. Here we have asked for two lines upwards.
+
+\section{Wide Figures and Tables}
+\index{figures!wide}\index{tables!wide}
+
+With the environments \Environment{widefigure} and \Environment{widetable} you
+can insert figures which span the whole page width. For example, here
+are a wide figure and a wide table.
+
+\begin{widefigure}[htbp]
+	\includegraphics{seaside}
+	\caption[A wide seaside]{A wide seaside, and a wide caption.
+		Credits: By Bushra Feroz, CC BY-SA 4.0, \url{https://commons.wikimedia.org/w/index.php?curid=68724647}}
+\end{widefigure}
+
+\begin{widetable}[htbp]
+    \centering
+    \caption{A wide table with invented data about three people living in the UK. The caption also extends into the margin.}
+    \begin{tabular}{@{}lllr rrl@{}}
+        \toprule
+        Name    & Surname   & Job       & Salary           & Age   & Height    & Country \\
+        \midrule
+        Alice   & Red       & Writer    & 4.000 \pounds    & 34    & 167 cm     & England \\
+        Bob     & White     & Bartender & 2.000 \pounds    & 24    & 180 cm     & Scotland \\
+        Drake   & Green     & Scientist & 4.000 \pounds    & 26    & 175 cm     & Wales \\
+        \bottomrule
+    \end{tabular}
+\end{widetable}
+
+It is the user's responsibility to adjust the width of the table, if
+necessary, until it is aesthetically pleasing. The previous table was
+obtained with the following code:
+
+\begin{mintedplain}{latex}
+\begin{widetable}[htbp]
+    \centering
+    \caption{A wide table with invented data about three people living in the UK. The caption also extends into the margin.}
+    \begin{tabular}{@{}lllr rrl@{}}
+        \toprule
+        Name    & Surname   & Job       & Salary           & Age   & Height    & Country \\
+        \midrule
+        Alice   & Red       & Writer    & 4.000 \pounds    & 34    & 167 cm     & England \\
+        Bob     & White     & Bartender & 2.000 \pounds    & 24    & 180 cm     & Scotland \\
+        Drake   & Green     & Scientist & 4.000 \pounds    & 26    & 175 cm     & Wales \\
+        \bottomrule
+    \end{tabular}
+\end{widetable}
+\end{mintedplain}
+
+You may have noticed the full width image at the very beginning of this
+chapter: that, however, is set up in an entirely different way, which
+you'll read about in \krefv{ch:layout}.
+
+\section{A Family Portrait}
+
+I have just discovered a second painting in my collection.
+It bears a striking resemblance to the first.\sidenote{Compare
+panels~\ref{fig:left} and~\ref{fig:right}.}
+
+\noindent\begin{kaominipage}{\linewidth}
+  \begin{subminipage}{.45\linewidth}
+    \includegraphics{monalisa}
+    \captionbelow{Mona Lisa.}\label{fig:left}
+  \end{subminipage}\hfill
+  \begin{subminipage}{.45\linewidth}
+    \reflectbox{\includegraphics{monalisa}}
+    \captionbelow{Her twin.}\label{fig:right}
+  \end{subminipage}
+  \captionbelowof{figure}{A family portrait.}\label{fig:twins}
+\end{kaominipage}
+
+For \kref{fig:twins} I put two \Environment{subminipage}s, each
+occupying 45 per cent of the line, inside a \Environment{kaominipage}.
+Each has its own caption and label. Since nothing here floats, I had
+to tell \LaTeX\ what sort of thing the two ladies are:
+\verb|\captionbelowof{figure}{A family portrait.}|.
+
+\begin{wrapfigure}{r}{.32\linewidth}
+  \includegraphics{seaside}
+  \caption{A little sea.}
+\end{wrapfigure}
+If you are tired of looking at the two ladies, here is a little
+piece of sea. I have put it in a \Environment{wrapfigure} from
+the \Package{wrapfig} package. Notice that the caption stays inside
+the illustration's own box. Use a normal \Environment{figure} again
+when the caption belongs in the margin.
+
+To spread one figure over several floats, load \texttt{caption} and put
+\verb|\ContinuedFloat| before the caption in each continuation. Give each
+part its own \verb|\label| after the caption: references print the shared
+number but link to the individual parts.
+
+A \Environment{sidewaysfigure} from \Package{rotating} takes its
+caption along when it turns on its side.
+
+\section{Long Tables}
+\index{tables!long}
+
+\Class{kaobook} also supports paginated tables (have a look at the
+\Package{longtable} package). The
+\Environment{longtable}\sidenote{Interestingly, \Environment{longtable}s
+may require up to four rounds of compilation before they are typeset
+correctly.} environment behaves a bit differently from
+\Environment{table}, in that \Environment{longtable} encompasses both
+\Environment{table} and \Environment{tabular}, so that you can write,
+\eg,
+
+\begin{mintedplain}{latex}
+\begin{longtable}{|l c c|}
+    \hline
+    One & Two & Three \\
+    Left & Center & Center \\
+    \hline
+    \caption{Caption of the longtable.}
+\end{longtable}
+\end{mintedplain}
+
+to obtain the following table:
+\begin{longtable}{|l c c|}
+    \hline
+    One & Two & Three \\
+    Left & Center & Center \\
+    \hline
+    \caption{Caption of the longtable.}
+\end{longtable}
+
+For a table spanning several pages, use \texttt{longtable} directly,
+outside a float. Use \texttt{widelongtable} for dedicated table pages
+that include the outer margin. Inside it, \verb|\linewidth| is the full
+available width. The usual \verb|\endhead| and \verb|\endfoot| commands
+repeat material across page breaks; ordinary text resumes on a fresh page.
+
+\begin{mintedplain}{latex}
+\begin{widelongtable}{lll}
+  \caption{An interminable table.}\\
+  One & Two & Three \\
+  \endhead
+  Left & Left & Left \\
+  % Several thousand more lines go here.
+\end{widelongtable}
+\end{mintedplain}
+
+Having seen figures and tables, it is now time to tackle
+hyperreferences.

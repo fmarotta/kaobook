@@ -101,19 +101,19 @@
 
 % Load the bibliography package
 \usepackage{kaobiblio}
-\addbibresource{../../testfiles/test.bib} % Bibliography file
+\addbibresource{manual/main.bib} % Bibliography file
 \RenewDocumentCommand{\kaobibliomarginwrapper}{s o m}{%
 	\IfValueTF{#2}{\sidepar[#2]{#3}}{\sidepar{#3}}%
 }
 
-\graphicspath{{../../testfiles/}} % Paths in which to look for images
+\graphicspath{{manual/images/}} % Paths in which to look for images
 
 \ifdraft{}{
 	\makeindex[columns=3, title=Alphabetical Index, intoc] % Make LaTeX produce the files required to compile the index
 	\makeglossaries % Make LaTeX produce the files required to compile the glossary
-	\input{../../testfiles/glossary.tex} % Include the glossary definitions
 	\makenomenclature % Make LaTeX produce the files required to compile the nomenclature
 }
+\input{manual/glossary.tex} % The text also uses these entries in draft mode
 
 % Commands to print specific words always in the same way
 % TODO: in \Command, automatically escape braces {} and replace backslashes with \textbackslash

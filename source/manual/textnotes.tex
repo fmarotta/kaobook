@@ -1,0 +1,190 @@
+\chapter{Margin Stuff}
+\sidetoc
+
+Sidenotes are a distinctive feature of all 1.5-column-layout books.
+Indeed, having wide margins means that some material can be displayed
+there. We use margins for all kind of stuff: sidenotes, margin notes,
+small tables of contents, citations, and, why not?, special boxes and
+environments.
+
+\section{Sidenotes}
+\index{sidenotes}
+
+Sidenotes are like footnotes, except that they go in the margin, where
+they are more readable. To insert a sidenote, just use the command
+\Command{sidenote\{Text of the note\}}. You can specify a
+mark\sidenote[][O]{This sidenote has a special mark, a big O!} with
+\Command{sidenote[][mark]\{Text\}}, but you can also specify an offset,
+which moves the sidenote upwards or downwards, so that the full syntax is:
+
+\begin{mintedplain}{latex}
+\sidenote[offset][mark]{Text}
+\end{mintedplain}
+
+If you use a special mark, you always have to add the brackets for
+the offset, but they can be empty. Thus the big O above cost me
+two square brackets more than an ordinary number.\sidenote{And
+here we resume counting as if nothing had happened.}\label{sn:resume}
+For instance, \verb|\ref{sn:resume}| gives \ref{sn:resume}.
+
+The callout links to the margin text; its mark in the margin links back.
+To obtain the little number in the preceding sentence I put
+\verb|\label{sn:resume}| immediately after the note. Automatic marks
+restart in each chapter; their link destinations do not.
+
+Occasionally I know where to put the mark, but I haven't the
+faintest idea where to put the note. I can make up my mind later:
+\begin{mintedplain}{latex}
+Here is my mark.\sidenotemark[X]
+And here is a convenient spot for the note.
+\sidenotetext{An exception.}
+\end{mintedplain}
+Pair the
+text with the most recent mark before starting another note. A label
+after either command refers to that note. A label \emph{inside} the text
+records the page of the margin text, useful if it moves to the next page.
+Rerun until references settle: a queued note is read from the previous
+run's note-column file.
+
+In \Class{kaobook} we copied a feature from the \Package{snotez}
+package: the possibility to specify a multiple of \Command{baselineskip}
+as an offset. For example, if you want to enter a sidenote with the
+normal mark and move it upwards one line, type:
+
+\begin{mintedplain}{latex}
+\sidenote[*-1]{Text of the sidenote.}
+\end{mintedplain}
+
+\section{Marginnotes}
+
+This command is very similar to the previous one. You can create a
+margin note with \Command{sidepar[offset]\{Text\}}, where the offset
+argument can be left out, or it can be a multiple of
+\Command{baselineskip}.\sidepar{I have always found it rather
+distressing to have to decide whether a remark deserves a number.
+This one obviously doesn't.}
+
+\begin{mintedplain}{latex}
+\sidepar[-12pt]{Text} or \sidepar[*-3]{Text}
+\end{mintedplain}
+
+\section{Margin offsets and crowded pages}
+\index{margin notes!offsets}
+
+A positive offset moves an item down from its normal position; a negative
+one moves it up. Use \verb|[2\baselineskip]| for two lines down or
+\verb|[-.5\baselineskip]| for half a line up. The existing shorthand
+\verb|[*2]| or \verb|[*-0.5]| means the same thing. Both use the line
+spacing at the callout, before the margin font takes effect.
+
+\verb|\fixednote[offset][t]{text}| places the top line at the displaced
+baseline; \verb|[b]| aligns the bottom line instead. For \verb|\sidenote|
+and \verb|\sidenotetext|, an omitted or empty offset requests normal
+queued placement. An explicit offset, even \verb|[0pt]|, requests fixed
+placement. The starred \verb|\sidenotetext*| keeps its text unexpanded
+until the column is typeset and stays queued, including with an offset.
+
+\verb|\sidepar[offset]{text}| and the environments \texttt{sidepage},
+\texttt{sidefigure}, \texttt{sidetable}, \texttt{sidelisting}, and
+\texttt{sidelstlisting} take the same optional offset and stay queued.
+The old names \texttt{marginfigure} and \texttt{margintable} are aliases. For example,
+\verb|\begin{sidefigure}[-2\baselineskip]| requests an earlier position
+without moving the surrounding paragraph. The manual's citation wrapper
+also passes the first optional argument of a side citation to \verb|\sidepar|;
+other \texttt{kaobiblio} wrappers control their own placement.
+
+When several queued items request the same space, the note column puts
+them in order and pushes later ones down. A long text note can continue
+on the next page; flushing the column at a page break can produce a page
+with only margin material. A side figure, table or listing is boxed as one piece:
+keep it shorter than the column. To leave extra room between consecutive
+queued items, use, for example,
+\verb|\setlength{\marginnotegap}{.5\baselineskip}|. The default is
+\verb|0pt|; an already larger distance between callouts is sufficient.
+The gap also applies after a margin table of contents.
+
+Fixed notes and margin captions (including side captions of ordinary
+floats and listings) do not reserve space in the column. They can overlap
+one another or a queued item. Wide figures, tables and paragraphs also
+extend into the margin without clearing that space. Ordinary \verb|\marginpar| uses a separate
+queue with its own \verb|\marginparpush|. Changing \verb|\marginnotegap|
+cannot separate items placed by different systems; move the callout,
+change the offset, or use queued placement.
+
+\section{Footnotes}
+
+Even though they are not displayed in the margin, we will discuss about
+footnotes here, since sidenotes are mainly intended to be a replacement
+of them. Footnotes force the reader to constantly move from one area of
+the page to the other. Arguably, margin notes solve this issue, so you
+should not use footnotes. Nevertheless, for completeness, we have left
+the standard command \Command{footnote}, just in case you want to put a
+footnote once in a while.\footnote{And this is how they look like.
+Notice that in the PDF file there is a back reference to the text;
+pretty cool, uh?}
+
+\section{A Little Table of Contents}
+\index{table of contents!in the margin}
+
+Since we are talking about margins, we introduce here the
+\Command{sidetoc} command, which allows one to put a small table of
+contents in the margin. In this document I usually write:
+
+\begin{mintedplain}{latex}
+\chapter{Chapter title}
+\sidetoc
+\end{mintedplain}
+
+As the space in the margin is a valuable resource, there is the
+possibility to print a shorter version of the title in the margin toc.
+Thus, there are in total three possible versions for the title of a
+section (or subsection): the one for the main text, the one for the main
+table of contents, and the one for the local table of contents. These versions can be
+specified at the same time when the section is created in the source
+\TeX file:
+\begin{mintedplain}{latex}
+\section[tocentry={A short title},localtoc={Shorter}]
+        {A terribly long title}
+\end{mintedplain}
+
+By default, the local table of contents includes sections and subsections.
+If you only want to show sections, add
+\begin{mintedplain}{latex}
+\setcounter{localtocdepth}{\sectiontocdepth}
+\end{mintedplain}
+somewhere in your preamble.
+
+\section{Listings in the Margin}
+\index{listings}
+
+On some occasions it may happen that you have a very short piece of code
+that doesn't look good in the body of the text because it breaks the
+flow of narration: for those occasions, you can use a
+\Environment{sidelisting}. For instance:
+
+\begin{sidelisting}
+\begin{mintedplain}{python}
+print("Hello World!")
+\end{mintedplain}
+\caption{An example of a margin listing.}
+\end{sidelisting}
+
+\begin{verbatim}
+\begin{sidelisting}
+\begin{mintedplain}{python}
+print("Hello World!")
+\end{mintedplain}
+\caption{An example of a margin listing.}
+\end{sidelisting}
+\end{verbatim}
+
+Since we are here, let me spend a few words about listings. Thanks to
+contributions from \href{https://github.com/fmarotta/kaobook/pull/225}{Kazuhiko Sakaguchi},
+kaobook supports both \Package{listings} and \Package{minted}. Load
+your favourite in the preamble. I used \Package{minted} here;
+\Environment{mintedplain} spares us the line numbers and the rule.
+With \Package{listings}, put a \Environment{lstlisting} inside a
+\Environment{sidelstlisting} instead.
+
+Not only textual stuff can be displayed in the margin, but also figures.
+Those will be the focus of the next chapter.

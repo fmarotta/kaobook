@@ -1,0 +1,83 @@
+\chapter{Class Options}
+\label{ch:options}
+\sidetoc
+
+In this chapter I will describe the most common options used, inherited
+from \Class{scrbook}.
+Options passed to the class modify its default behaviour; beware
+though that some options may lead to unexpected results\ldots
+
+\section{\Class{KOMA} Options}
+
+The \Class{kaobook} class is based on \Class{scrbook}, therefore it
+understands all of the options you would normally pass to that class. If
+you have a lot of patience, you can read the \KOMAScript\
+guide.\sidenote{The guide can be downloaded from
+\url{https://ctan.org/pkg/koma-script?lang=en}.} Actually, the reading
+of such guide is suggested as it is very instructive.
+
+Every \KOMAScript\ option you pass to the class when you load it
+is automatically activated. In addition, in \Class{kaobook} some options
+have modified default values. For instance, the font size is 10pt and
+the paragraphs are separated by space,\sidenote{To be precise,
+they are separated by half a line worth of space: the \Option{parskip}
+value is \enquote{half}.} not marked by indentation.
+
+\section{Other Things Worth Knowing}
+
+Let us try to undo some of my decisions. Say you want an eleven point
+book, with indented paragraphs, and you hate the empty pages that
+occasionally precede a chapter. Here is your revenge:
+
+\begin{mintedplain}{latex}
+\documentclass[fontsize=11pt,parskip=false,
+               open=any]{kaobook}
+\end{mintedplain}
+
+\begin{kaobox}[title=An experiment]
+Try changing just one of these options in this book. Having done so,
+resist the temptation to adjust the position of every single note
+until you have compiled the document a few times.
+\end{kaobox}
+
+The above box is an example of a \Environment{kaobox}, which will be
+discussed more thoroughly in \kreff{ch:mathematics}.
+
+A bunch of packages are already loaded in the class because they are
+needed for the implementation. These include \Package{graphicx},
+\Package{microtype}, \Package{enumitem}, \Package{xcolor} and
+\Package{hyperref}. The choice of fonts, on the other hand, is
+entirely yours. If you like mine, have a look at \kaoconfig.
+If you don't, you have just saved yourself the trouble.
+
+\section{Document Structure}
+
+We provide optional arguments to the \Command{title} and
+\Command{author} commands so that you can insert short, plain text
+versions of these fields, which can be used, typically in the half-title
+or somewhere else in the front matter, through the commands
+\Command{@plaintitle} and \Command{@plainauthor}, respectively. The PDF
+properties \Option{pdftitle} and \Option{pdfauthor} are automatically
+set by hyperref to the plain values if present, otherwise to the normal
+values.\sidenote{We think that this is an important point so
+we remark it here. If you compile the document with pdflatex, the PDF
+metadata will be altered so that they match the plain title and author
+you have specified; if you did not specify them, the metadata will be
+set to the normal title and author.}
+
+There are two page layouts, \Option{margin} and \Option{default},
+and we use two page styles, \Option{kaoheadings} and
+\Option{plain.kaoheadings}. The layout basically concerns the width of
+the margins, while the style refers to headers and footers; these
+issues will be discussed in \kreff{ch:layout}.
+
+The commands \Command{frontmatter}, \Command{mainmatter}, and
+\Command{backmatter} have been redefined in order to automatically
+change page layout and style for these sections of the book. The front
+matter uses the \Option{default} layout and the \Option{plain.kaoheadings} page
+style. In the mainmatter the margins are wide and the headings are
+fancy. In the appendix the style and the layout do not change; however
+we use \Command{bookmarksetup\{startatroot\}} so that the bookmarks of
+the chapters are on the root level (without this, they would be under
+the preceding part). In the backmatter the margins shrink again and we
+also reset the bookmarks root.

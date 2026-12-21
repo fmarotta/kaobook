@@ -1,0 +1,177 @@
+\setchapterstyle{kao}
+\chapter{Mathematics and Boxes}
+\label{ch:mathematics}
+\sidetoc
+
+\section{Theorems}
+\index{theorems}
+
+Although most people complain at the sight of a book full of equations,
+mathematics is an important part of many books. Here, we shall
+illustrate some of the possibilities. We believe that theorems,
+definitions, remarks and examples should be emphasised with a shaded
+background; however, the colour should not be too heavy on the eyes, so
+we have chosen a sort of light yellow.\sidenote{The boxes are all of the
+same colour here, because we did not want our document to look like
+\href{https://en.wikipedia.org/wiki/Harlequin}{Harlequin}.}
+
+\begin{definition}
+\label{def:openset}
+Let $(X, d)$ be a metric space. A subset $U \subset X$ is an open set
+if, for any $x \in U$ there exists $r > 0$ such that $B(x, r) \subset
+U$. We call the topology associated to d the set $\tau_d$
+of all the open subsets of $(X, d).$
+\end{definition}
+
+\kref{def:openset} is very important. I am not joking, but I have inserted
+this phrase only to show how to reference definitions. The following
+statement is repeated over and over in different environments.
+
+\begin{theorem}
+A finite intersection of open sets of $(X, d)$ is an open set of $(X, d)$,
+\ie, $\tau_d$ is closed under finite intersections. Any
+union of open sets of $(X, d)$ is an open set of $(X, d)$.
+\end{theorem}
+
+\begin{proposition}
+A finite intersection of open sets of $(X, d)$ is an open set of $(X, d)$,
+\ie, $\tau_d$ is closed under finite intersections. Any
+union of open sets of $(X, d)$ is an open set of $(X, d)$.
+\end{proposition}
+
+\sidepar{You can even insert footnotes inside the theorem
+environments; they will be displayed at the bottom of the box.}
+
+\begin{lemma}
+A finite intersection\footnote{I'm a footnote} of open sets of $(X, d)$ is
+an open set of $(X, d)$, \ie, $\tau_d$ is closed under
+finite intersections. Any union of open sets of $(X, d)$ is an open set of
+$(X, d)$.
+\end{lemma}
+
+You can safely ignore the content of the theorems\ldots I assume that if
+you are interested in having theorems in your book, you already know
+something about the classical way to add them. These examples should just
+showcase all the things you can do within this class.
+
+\begin{corollary}[Finite Intersection, Countable Union]
+A finite intersection of open sets of $(X, d)$ is an open set of $(X, d)$,
+\ie, $\tau_d$ is closed under finite intersections. Any
+union of open sets of $(X, d)$ is an open set of $(X, d)$.
+\end{corollary}
+
+\begin{proof}
+The proof is left to the reader as a trivial exercise. Hint: \blindtext
+\end{proof}
+
+\begin{definition}
+Let $(X, d)$ be a metric space. A subset $U \subset X$ is an open set
+if, for any $x \in U$ there exists $r > 0$ such that $B(x, r) \subset
+U$. We call the topology associated to d the set $\tau_d$
+of all the open subsets of $(X, d).$
+\end{definition}
+
+\begin{sidepage}
+	Here is a random equation, just because we can:
+	\begin{equation*}
+  x = a_0 + \cfrac{1}{a_1
+          + \cfrac{1}{a_2
+          + \cfrac{1}{a_3 + \cfrac{1}{a_4} } } }
+	\end{equation*}
+\end{sidepage}
+
+\begin{example}
+Let $(X, d)$ be a metric space. A subset $U \subset X$ is an open set
+if, for any $x \in U$ there exists $r > 0$ such that $B(x, r) \subset
+U$. We call the topology associated to d the set $\tau_d$
+of all the open subsets of $(X, d).$
+\end{example}
+
+\begin{remark}
+Let $(X, d)$ be a metric space. A subset $U \subset X$ is an open set
+if, for any $x \in U$ there exists $r > 0$ such that $B(x, r) \subset
+U$. We call the topology associated to d the set $\tau_d$
+of all the open subsets of $(X, d).$
+\end{remark}
+
+As you may have noticed, definitions, axioms, examples and remarks have
+independent counters; theorems, propositions, lemmas, conjectures and corollaries
+share the same counter.
+
+\begin{remark}
+Here is how an integral looks like inline: $\int_{a}^{b} x^2 dx$, and
+here is the same integral displayed in its own paragraph:
+\[\int_{a}^{b} x^2 dx\]
+\end{remark}
+
+In the first edition of this book I asked the reader to prove
+(or disprove) the Riemann hypothesis as an exercise. Having received
+no solutions, I shall content myself with a conjecture.
+
+\begin{conjecture}
+All the non-trivial zeros of the Riemann zeta function have real
+part $\frac12$.
+\end{conjecture}
+
+We provide one package for the theorem styles:
+\Package{kaotheorems}, to which you can pass the
+\Option{framed} option if you want coloured boxes around theorems, like
+in this document.\sidenote{The styles without \Option{framed} are not
+shown, but actually the only difference is that they don't have the
+yellow boxes.} You may want to edit the settings according to your taste
+and the general style of the book. However, there is an option to
+customise the background colour of the boxes if you use the
+\Option{framed} option: when you load this package, you can pass it the
+\Option{background=mycolour} option (replace \enquote{mycolour} with the
+actual colour, for instance, \enquote{red!35!white}). This will change
+the colour of all the boxes, but it is also possible to override the
+default colour only for some elements. For instance, the
+\Option{propositionbackground=mycolour} option will change the colour
+for propositions only. There are similar options for theorem,
+definition, lemma, corollary, conjecture, axiom, remark, and example.
+
+\section[Boxes \& Environments]{Boxes \& Custom Environments}
+\index{boxes}
+\sidepar{Notice that in the table of contents and in the header,
+the name of this section is \enquote{Boxes \& Environments}; we
+achieved this with the optional argument of the \Command{section}
+command.}
+
+Say you want to insert a special section, an optional content or just
+something you want to emphasise. We think that nothing works better than
+a box in these cases. We used \Package{tcolorbox} to construct the ones
+shown below. Try adding \Option{colback=yellow!20} after the title.
+
+\begin{kaobox}[title=Title of the box]
+\blindtext
+\end{kaobox}
+
+You can even have a numbered comment. The hyphen at the end of
+\Environment{kaocomment-} means that the comment stays where you
+put it. Remember to give it a caption, which advances the counter.
+
+\begin{kaocomment-}
+  \caption{On the usefulness of comments}
+  I have nothing to add.
+\end{kaocomment-}
+
+\section{Experiments}
+
+It is possible to wrap marginnotes inside boxes, too. Audacious readers
+are encouraged to try their own experiments and let me know the
+outcomes.
+
+\begin{sidepage}
+	\kaominipagefalse
+	\begin{kaobox}[unbreakable,title=Title of margin note]
+		Margin note inside a kaobox.\\
+		(Actually, kaobox inside a sidepage!)
+	\end{kaobox}
+\end{sidepage}
+
+I believe that many other special things are possible with the
+\Class{kaobook} class. During its development, I struggled to keep it as
+flexible as possible, so that new features could be added without too
+great an effort. Therefore, I hope that you can find the optimal way to
+express yourselves in writing a book, report or thesis with this class,
+and I am eager to see the outcomes of any experiment that you may try.

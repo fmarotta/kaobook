@@ -1,4 +1,6 @@
 \chapter{Migrating from \kaobook\ v1 to v2}
+\label{ch:migration}
+\sidetoc
 
 During the rewrite of the class for version 2, a number of breaking changes were introduced.
 I know this will have a negative effect on some users, but I believe these changes are for the best.
@@ -7,7 +9,209 @@ The only thing is that v1 will not get any new features.
 For any new projects, I recommend starting with v2.
 If you want to migrate your project to v2, this chapter contains the changes that need to be done.
 
-\begin{itemize}
-	\item \Command{sidenote} changed syntax from \mintinline{latex}{\sidenote[mark][offset]{content}} to \mintinline{latex}{\sidenote[offset][mark]{content}}, \ie, the order of the optional arguments was switched.
-	\item \Environment{marginfigure} was renamed to \Environment{sidefigure} and \Environment{margintable} was renamed to \Environment{sidetable}, but the old names still exist as aliases.
-\end{itemize}
+\section{Before opening the first chapter}
+
+First, make a copy of your book. In the copy, put away the old
+\Path{kaobook.cls} and the accompanying style files. Otherwise you
+may spend an entertaining afternoon trying to discover why the
+new class behaves exactly like the old one.
+
+There is no longer a common \Path{kao.sty} to load or edit. Install
+the new classes and packages together. \Class{kaobook} loads
+\Package{localtoc}; load \Package{kaotheorems}, \Package{kaorefs}
+and \Package{kaobiblio} yourself as required. \Class{kaohandt}
+and the new \Class{kaoreprt} provide the layouts and running heads
+for articles and reports respectively. For notes in these two classes
+use \Command{marginpar}; the examples below are for books.
+
+Remove \Option{fontmethod}. Choose your own fonts and language
+packages. If you like the appearance of this book, borrow the relevant
+lines from \kaoconfig. The little commands \Command{Class},
+\Command{Package}, \Command{Option}, \Command{Command},
+\Command{Environment} and \Command{Path} live there too.
+Load packages you used to get for free, for instance
+\Package{booktabs}, \Package{multirow}, \Package{longtable} or
+\Package{todonotes}, if you use them. The Latin abbreviations no
+longer use \Package{xspace}: write \verb|\eg\ this| for \eg\ this.
+
+\section{Pages and headings}
+
+The old \verb|\pagelayout{wide}| is now
+\verb|\pagelayout{default}|; \Command{widelayout} becomes
+\Command{defaultlayout}. The book starts with this layout. Use
+\Command{mainmatter} for wide margins and running heads.
+For the layout alone, use \verb|\pagelayout{margin}|. The old
+\Command{fullwidthpage} is gone; for an occasional paragraph running
+from edge to edge there is still \Environment{fullwidthpar}.
+
+Replace \Package{geometry} settings and calculations involving
+\Command{hscale}, \Command{vscale}, \Command{contentwidth} or
+\Command{recalchead} with \Package{typearea} options and ordinary
+lengths. For instance, replace \Option{smallpocketpaper} by
+\Option{paper=12cm:19cm}. The other special paper names have gone
+too. For landscape A4, use \Option{paper=a4,paper=landscape}.
+Replace the class option \Option{secnumdepth=1} by
+\verb|\setcounter{secnumdepth}{1}|.
+
+For the old running heads select \Option{kaoheadings} in place of
+\Option{scrheadings}, and \Option{plain.kaoheadings} in place of
+\Option{plain.scrheadings}. These are the styles selected by the
+matter commands. \Command{setchapterimage} now affects just the next
+chapter; if you liked the grey bar on the following chapters too,
+say \verb|\setchapterstyle{bar}| before setting the image.
+\Command{appendix} now also clears the page and adds a bookmark.
+
+\section{Notes in the margin}
+
+For both \Command{sidenote} and \Command{sidenotetext}, interchange
+the optional arguments. Here are the three cases I kept getting wrong:
+
+\begin{mintedplain}{latex}
+% First edition                  % Second edition
+\sidenote[X]{Text}               \sidenote[][X]{Text}
+\sidenote[][*-1]{Text}           \sidenote[*-1]{Text}
+\sidenote[X][2mm]{Text}          \sidenote[2mm][X]{Text}
+\end{mintedplain}
+
+With no offset the note joins the queue; an explicit offset, even
+\Option{0pt}, fixes it in place. \Command{sidenotemark} still takes
+the mark alone. Pair it with \Command{sidenotetext} or, to keep
+the text queued even with an offset, \Command{sidenotetext*}.
+Put \Command{label} after the note. Numbering starts afresh
+in each chapter. To dress up the marks, redefine
+\Command{sidenotemarkformat} and \Command{sidenotelabelformat}.
+
+Replace \Command{marginnote} by \Command{sidepar} for a queued
+paragraph, or by \Command{fixednote} for an exact position.
+Both take the offset first. Use \Command{marginnotegap} for the
+minimum gap between queued items, in place of adjusting skips
+around individual margin floats. For the margin font, use
+\verb|\setkomafont{notecolumn.marginpar}{\small}| instead of
+redefining \Command{marginfont}. For footnotes, remove the old
+\Option{footnotecolor} key from \Command{hypersetup}; use the
+\Option{footnotereference} font element of \KOMAScript\ to style
+the mark in the text.
+
+\section{Tables of contents}
+
+Take \Command{margintoc} out of the chapter preamble and put
+\Command{sidetoc} after \Command{chapter}. It takes no offset.
+Replace \Option{margintocdepth} by \Option{localtocdepth}.
+The extra argument following a section or subsection title moves
+inside the ordinary optional argument:
+
+\begin{mintedplain}{latex}
+% First edition
+\section[Short]{Long}[Tiny]
+% Second edition
+\section[tocentry={Short},localtoc={Tiny}]{Long}
+\end{mintedplain}
+
+For customisation, look at \Package{tocbasic} and the local entry
+styles such as \Option{sectionlocal} instead of \Package{etoc}.
+The main contents now stop at sections; use
+\verb|\setcounter{tocdepth}{\subsectiontocdepth}| for the old depth.
+To include the contents themselves and the lists of floats, see
+\kref{tab:tocentries}.
+
+\section{Figures, tables and listings}
+
+\Environment{marginfigure} and \Environment{margintable} survive
+as aliases for \Environment{sidefigure} and \Environment{sidetable}.
+Use \Environment{widefigure} and \Environment{widetable} in place
+of \Environment{figure*} and \Environment{table*} to extend into the
+margin. Use \Environment{widelongtable} for a multipage table.
+
+Remove the old \Package{floatrow} settings, including
+\Command{marginfloatsetup} and \Command{widefloatsetup}.
+Use \Command{captionabove} or \Command{captionbelow} for alignment,
+and \Command{kaosidecaptionfalse} to keep a caption with the picture.
+For a stationary picture try \Environment{figure-}; for several
+panels try \Environment{subminipage}. Allow one main caption per
+float. To get ordinary \LaTeX\ behaviour back locally, issue
+\Command{kaofloatfalse} before the float and
+\Command{kaominipagefalse} before a minipage, or use
+\Environment{latexminipage} explicitly. In particular use the latter
+if you need the optional height and inner position arguments:
+the new \Environment{minipage} takes just the optional alignment
+and the width.
+
+Replace the \Option{listing} class option by an explicit
+\verb|\usepackage{minted}| or \verb|\usepackage{listings}|.
+Replace \Environment{marginlisting} by \Environment{sidelisting}
+or \Environment{sidelstlisting}, respectively. For the list use
+\Command{listoflistings} with the former and
+\Command{lstlistoflistings} with the latter.
+
+\section{Labels and references}
+
+The old \Package{kaorefs} commands supplied a prefix behind your
+back. You must now supply it yourself, or omit it consistently. For
+instance, here is how I changed the references to the introduction:
+
+\begin{mintedplain}{latex}
+\labch{intro}       % -> \label{ch:intro}
+\refch{intro}       % -> \kref{ch:intro}
+\refchshort{intro}  % -> \kref[abbrev]{ch:intro}
+\vrefch{intro}      % -> \krefv{ch:intro}
+\nrefch{intro}      % -> \kreft{ch:intro}
+\frefch{intro}      % -> \kreff{ch:intro}
+\end{mintedplain}
+
+Do the same for sections, equations, theorems and so forth:
+\verb|\labfig{x}| becomes \verb|\label{fig:x}| and
+\verb|\reffig{x}| becomes \verb|\kref{fig:x}|. Use
+\verb|\pageref{page:x}| for the page number.
+\Package{kaorefs} now uses \Package{zref-clever} and
+\Package{zref-vario}. If you used \Command{cref} directly, load
+\Package{cleveref} explicitly or switch to \Command{zcref}.
+Configure names with \Command{zcLanguageSetup} rather than the old
+short-name macros.
+
+\section{Citations}
+
+Rename \Command{formatmargincitation}
+to \Command{margincitationformat} and
+\Command{formatmarginsupercitation} to
+\Command{marginsupercitationformat}. Both still take one key.
+Call \Command{kaobibliocleanup} in the preamble if you want to
+suppress redundant fields in the bibliography.
+
+The star and the first optional argument of \Command{sidecite},
+\Command{sidetextcite}, \Command{sideparencite} and
+\Command{sidesupercite} now go to a new command,
+\Command{kaobibliomarginwrapper}.
+In particular, \Command{sideparencite*} no longer calls
+\Command{parencite*}. The default wrapper uses \Command{marginpar}
+and ignores both arguments. To recover offsets, here is what I put
+in \kaoconfig:
+
+\begin{mintedplain}{latex}
+\RenewDocumentCommand{\kaobibliomarginwrapper}{s o m}{%
+  \IfValueTF{#2}{\sidepar[#2]{#3}}{\sidepar{#3}}%
+}
+\end{mintedplain}
+
+The remaining optional arguments are still the notes for
+\Package{biblatex}; see \kref{ch:references}.
+
+\section{Boxes}
+
+Keep \Environment{kaobox}. Replace \Environment{kaocounter} with
+\Environment{kaocomment-} and give it a \Command{caption} to step
+the counter. Replace \Environment{kaofloating} by
+\Environment{kaoinsight} (or \Environment{kaoinsight-} to keep it
+in place). To print the list, use \Command{listofkaoinsights}
+in place of \Command{listofinsights}.
+
+\section{Theorem environments}
+On recent TeX Live distributions, \Package{kaotheorems} uses the standard
+\Package{keytheorems} translations and headings follow the current language.
+Older distributions retain the \Package{amsthm}/\Package{thmtools} fallback,
+which provides the same environments with English headings only.
+Replace \Environment{assumption} with \Environment{axiom}, and rename
+\Option{assumptionbackground} to \Option{axiombackground}.
+The \Environment{exercise} environment and \Option{exercisebackground}
+option are removed; define a custom exercise environment if needed.
+The new \Environment{conjecture} environment shares the theorem counter
+and supports \Option{conjecturebackground}.

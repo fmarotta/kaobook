@@ -1,0 +1,272 @@
+\setchapterimage[6cm]{seaside}
+\chapter{Page Design}
+\label{ch:layout}
+\sidetoc
+
+\section{Headings}
+\index{chapter headings}
+
+So far, in this document I used two different styles for the chapter
+headings: one has the chapter name, a rule and, in the margin, the
+chapter number; the other has an image at the top of the page, and
+the chapter title is printed in a box (like for this chapter). There
+is one additional style, which I used in the appendices
+(see \kreft{ch:appendix});
+there, the chapter title is enclosed in two horizontal rules, and
+the chapter number (or letter, in the case of the appendix) is above
+it.\sidenote{To be honest, I do not think that mixing heading
+styles like this is a wise choice, but in this document I did it only to
+show you how they look.}
+
+Every book is unique, so it makes sense to have different styles from
+which to choose. Actually, it would be awesome if whenever a
+\Class{kao}-user designs a new heading style, he or she added it to the
+four styles already present, so that it will be available for new users
+and new books.
+
+The choice of the style is made simple by the \Command{setchapterstyle}
+command. It accepts one option, the name of the style, which can be:
+\enquote{plain}, \enquote{kao}, \enquote{bar}, or
+\enquote{lines}.\sidenote{Plain is the default \LaTeX\ title
+style; the other ones are self explanatory.} If instead you want the
+image style, you have to use the command \Command{setchapterimage},
+which accepts the path to the image as argument; you can also provide an
+optional parameter in square brackets to specify the height of the
+image. \Command{setchapterimage} automatically sets the chapter style to
+\enquote{bar} for that chapter only.
+
+Let us make some examples. In this book, I begin a normal chapter with
+the lines:
+\begin{mintedplain}{latex}
+\setchapterstyle{kao}
+\chapter{Title of the Chapter}
+\label{ch:title}
+\sidetoc
+\end{mintedplain}
+
+In Line 1 I choose the style for the title to be \enquote{kao}.
+Once the chapter style is set, it holds until you change it.
+\sidenote{The \Command{sidetoc}, on the other hand, has to be
+specified at every chapter where you want one.}
+Whenever I want to start a chapter with an image, I simply write:
+
+\begin{mintedplain}{latex}
+\setchapterimage[7cm]{path/to/image.png} % Optionally specify the height
+\chapter{Catchy Title} % No need to set a chapter style
+\label{ch:catchy}
+\end{mintedplain}
+
+If you prefer, you can also specify the style at the beginning of the
+main matter, just after \Command{mainmatter}, and that style will hold until you change it again.
+
+\section{Headers \& Footers}
+
+In \KOMAScript, headers and footers are handled by
+\Package{scrlayer-scrpage} package. There are two basic styles:
+\enquote{kaoheadings} and \enquote{plain.kaoheadings}. The former is
+used for normal pages, whereas the latter is used in title pages (those
+where a new chapter starts, for instance) and, at least in this book, in
+the front matter. At any rate, the style can be changed with the
+\Command{pagestyle} command, \eg\
+\verb|\pagestyle{plain.kaoheadings}|.
+
+In both styles, the footer is completely empty. In plain.kaoheadings,
+also the header is absent (otherwise it wouldn't be so plain\ldots), but
+in the normal style the design is reminiscent of the \enquote{kao} style
+for chapter titles.
+
+\section{\Option{twoside} mode}
+
+By passing the \Option{twoside} option to the \Class{kaobook}, the
+style of left and right pages will be different, similarly to a
+printed book. In digital books, having a symmetrical layout for
+left and right pages is less important, and you may be tempted
+to use the \Option{twoside=false} option. However, keep in mind
+that in \enquote{oneside} mode the \Command{uppertitleback} and
+\Command{lowertitleback} commands are not available.\sidenote{Another
+useful thing to keep in mind is that, when \Option{twoside=true}, an
+extra white page will be added to the frontmatter.} If you want to have
+the upper/lower titleback in a one-side document, just add manually the
+contents that you'd put using the upper/lower titleback commands.
+
+\section{Table of Contents}
+\index{table of contents}
+
+Another important part of a book is the table of contents. By default,
+in \Class{kaobook} the bibliography and the index get an entry.
+And now we come to the greatest controversy among \kaobook\ users%
+\sidenote{I wish I had the data to back this up.}.
+Should the \enquote{Table of Contents} entry be in the table of contents?
+The Yes camp argues about consistency and completeness; the No proponents
+claim it is a useless waste of space. Whichever side you belong to,
+it's easy to achieve either behaviour. If you want the table of contents
+entry, add
+\begin{mintedplain}{latex}
+\setuptoc{toc}{totoc}
+\end{mintedplain}
+to your \kaoconfig. If you think having the TOC in the TOC is silly,
+add this instead:
+\begin{mintedplain}{latex}
+\unsettoc{toc}{totoc}
+\end{mintedplain}
+
+There are, of course, other things one may wish to put in the
+\acrshort{tocLabel}, as shown in \kref{tab:tocentries}.
+
+\begin{table}
+\footnotesize
+\caption{Commands to add a particular entry to the table of contents.}
+\label{tab:tocentries}
+\begin{tabular}{ l@{\hspace{1mm}}l }
+	\toprule
+	Entry & Command to Activate \\
+	\midrule
+	Table of Contents & \verb|\setuptoc{toc}{totoc}| \\
+    List of Figs/Tabs & \verb|\KOMAoptions{toc=listof}| \\
+	Bibliography & \verb|\KOMAoptions{toc=bibliography}| \\
+	\bottomrule
+\end{tabular}
+\end{table}
+
+Some packages, like those for glossaries and indices, will try to
+add their own entries. In particular, the class already loads
+\Package{glossaries} with the \Option{toc} option and
+\Package{nomencl} with \Option{intoc}. For more elaborate surgery on
+the table of contents I refer you to \Package{tocbasic}.
+
+\section{Paper Size}
+
+Recent versions of Kaobook support paper sizes different from the
+default A4. It is possible to pass the name of the paper as an option
+to the class, as we are accustomed for any other \LaTeX\ class. For
+example, the class option \Option{paper=b5} would set the paper size
+to the B5 format.
+
+Suppose, however, that your publisher has set his heart on a book
+measuring precisely 12 by 19 centimetres. You needn't find out
+whether this format has a name:
+
+\begin{mintedplain}{latex}
+\documentclass[paper=12cm:19cm]{kaobook}
+\end{mintedplain}
+
+\begin{sidetable}
+  \caption{Some sizes from the first edition, in centimetres.}
+  \label{tab:papersizes}
+  \begin{tabular}{@{}lrr@{}}
+    \toprule
+    Book & Width & Height \\
+    \midrule
+    Small pocket & 12 & 19 \\
+    Pocket & 13.5 & 21.5 \\
+    Juvenile & 15.5 & 22 \\
+    Cookery & 17 & 22 \\
+    Illustrated & 19 & 27 \\
+    \bottomrule
+  \end{tabular}
+\end{sidetable}
+
+Here it is particularly advisable to try a page or two with real
+notes in them before you undertake to write the rest of the book.
+For instance, I should be very curious to see what becomes of
+\kref{tab:papersizes} in the pocket edition of this manual.
+
+\section{Page Layout}
+\index{page layout}
+
+Besides the page style, you can also change the width of the content of
+a page. This is particularly useful for pages dedicated to part titles,
+where having the 1.5-column layout might be a little awkward, or for
+pages where you only put figures, where it is important to exploit all
+the available space.
+
+In practice, there are two layouts: \enquote{default} and \enquote{margin}.
+The former uses the ordinary \KOMAScript\ text area for
+contents, while the latter is the layout used in most of the pages of
+this book, including this one. The default layout is also used
+automatically in the front and back matters.
+
+\sidepar{Sometimes it is desirable to increase the width for just one
+or a few paragraphs; the \Environment{widepar} environment does that:
+wrap your paragraphs in this environment, and they will occupy the full
+width of the text and the margin together.}
+
+To change page layout, use the \Command{pagelayout} command. For
+example, when I start a new part, I write:
+
+\begin{mintedplain}{latex}
+\pagelayout{default}
+\addpart{Title of the New Part}
+\pagelayout{margin}
+\end{mintedplain}
+
+Beyond these two basic layouts, it is also possible to finely tune the
+page layout by redefining the \Command{marginlayout} command. This
+command is called internally by the higher-level \Command{pagelayout},
+and it is responsible for setting the width of the margins and of the
+text. We let \Package{typearea} do the arithmetic first (the
+default is \Option{DIV=9}), and then steal a fifth of the text width.
+Thus, if you change the size of the paper, you needn't go about
+multiplying a dozen lengths by the same number.
+
+\section{Numbers \& Counters}
+
+In this short section we shall see how dispositions, sidenotes and
+figures are numbered in the \Class{kaobook} class.
+
+To number chapters and sections only, use
+\verb|\setcounter{secnumdepth}{1}|. Whether the subsections appear
+in the table of contents is quite another matter: for that we have
+\verb|\setcounter{tocdepth}{2}|.
+
+Sidenotes start afresh with each chapter. If you have very few of
+them and would like to know how many you have written by the time
+you get to the end of the book, use
+\verb|\counterwithout*{sidenote}{chapter}|.
+
+Figure and Table numbering is also per-chapter; to change that, use
+something like:
+
+\begin{mintedplain}{latex}
+\counterwithin{figure}{section}
+\end{mintedplain}
+
+\section{White Space}
+
+One of the things that I find most hard in \LaTeX\ is to finely
+tune the white space around objects. There are not fixed rules, each
+object needs its own adjustment. Here we shall see how some spaces are
+defined at the moment in this class.\sidepar{Attention! This section
+may be incomplete.}
+
+\textbf{Space around sidenotes and citations marks}
+
+There should be no space before or after sidenotes and citation marks,
+like so:
+
+sidenote\sidenote{This paragraph can be used to diagnose any problems:
+if you see whitespace around sidenotes or citation marks, probably
+a \% sign is missing somewhere in the definitions of the class
+macros.}sidenote\newline
+citation\cite{James2013}citation
+
+\textbf{Space around figures and tables}
+
+\begin{mintedplain}{latex}
+\setlength{\textfloatsep}{12pt plus 2pt minus 2pt}
+\setlength{\intextsep}{10pt plus 2pt minus 2pt}
+\end{mintedplain}
+
+\textbf{Space around captions}
+
+\begin{mintedplain}{latex}
+\setlength{\abovecaptionskip}{6pt}
+\setlength{\belowcaptionskip}{6pt}
+\end{mintedplain}
+
+\textbf{Space around displays (\eg\ equations)}
+
+\begin{mintedplain}{latex}
+\setlength\abovedisplayskip{6pt plus 2pt minus 4pt}
+\setlength\belowdisplayskip{6pt plus 2pt minus 4pt}
+\end{mintedplain}

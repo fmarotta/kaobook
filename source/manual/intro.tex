@@ -1,79 +1,191 @@
 \chapter{Introduction}
+\label{ch:intro}
 \sidetoc
 
-\section{The main ideas}
+\section{The Main Ideas}
 
-Many modern printed textbooks have adopted a layout with prominent margins where small figures, tables, remarks and just about anything else can be displayed.
-Arguably, this layout helps to organise the discussion by separating the main text from the ancillary material, which at the same time is very close to the point in the text where it is referenced.
+Many modern printed textbooks have adopted a layout with prominent
+margins where small figures, tables, remarks and just about everything
+else can be displayed. Arguably, this layout helps to organise the
+	discussion by separating the main text from the ancillary material,
+	which at the same time is very close to the point in the text where
+	it is referenced.
 
-This document does not aim to be an apology of wide margins, since there are many better suited authors for this task; the purpose of all these words is just to fill the space so that the reader can see how a book written with the \kaobook\ class looks like.
-Meanwhile, I shall also try to illustrate the features of the class.
+This document does not aim to be an apology of wide margins, for there
+are many better suited authors for this task; the purpose of all these
+words is just to fill the space so that the reader can see how a book
+written with the kaobook class looks like. Meanwhile, I shall also try
+to illustrate the features of the class.
 
-The main ideas behind \kaobook\ come from this \href{https://3d.bk.tudelft.nl/ken/en/2016/04/17/a-1.5-column-layout-in-latex.html}{blog post}, and actually the name of the class is dedicated to the author of the post, Ken Arroyo Ohori, who has kindly allowed me to create a class based on his thesis.
-Therefore, if you want to know more reasons to prefer a 1.5-column layout for your books, be sure to read his blog post.
+The main ideas behind kaobook come from this
+\href{https://3d.bk.tudelft.nl/ken/en/2016/04/17/a-1.5-column-layout-in-latex.html}{blog
+	post}, and actually the name of the class is dedicated to the author
+of the post, Ken Arroyo Ohori, who has kindly allowed me to create a
+class based on his thesis. Therefore, if you want to know more reasons
+to prefer a 1.5-column layout for your books, be sure to read his blog
+post.
 
-Another source of inspiration, as you may have noticed, is the \href{https://github.com/Tufte-LaTeX/tufte-latex}{Tufte-LaTeX class}.
-The fact that the design is similar is due to the fact that it is very difficult to improve something which is already so good.
-However, I like to think that this class is more flexible than Tufte-LaTeX.
-It is based on \KOMAScript, which offers powerful customization options while remaining compatible with nearly all existing \LaTeX\ packages.\sidenote{The second version of \kaobook\ is even more tightly integrated with \KOMAScript. The \KOMAScript\ documentation is very comprehensive and well-made, but it can take a while to get a handle on it. Perhaps this manual can also serve as a simplified entry-point to some of the \KOMAScript\ features.}
-Moreover, we are not dogmatic about the layout or the style, encouraging users to adapt the class to their preferences.
+Another source of inspiration, as you may have noticed, is the
+\href{https://github.com/Tufte-LaTeX/tufte-latex}{Tufte-Latex Class}.
+The fact that the design is similar is due to the fact that it is very
+difficult to improve something which is already so good. However, I like
+to think that this class is more flexible than Tufte-Latex. For
+instance, I have tried to use only standard packages and to implement as
+little as possible from scratch;\sidenote{This also means that
+understanding and contributing to the class development is made easier.
+Indeed, many things still need to be improved, so if you are interested,
+check out the repository on GitHub!} therefore, it should be pretty easy
+to customise anything, provided that you read the documentation of the
+package that provides that feature.
 
-In this manual I shall illustrate the main features of the class and provide information about how to use and change things.
-% I will assume that you already have some experience with \LaTeX, but you don't need to be a guru: having typeset a couple of documents should be enough.
-%\sidenote{If you want to contribute to the development of \kaobook, check out the repository on \href{https://github.com/fmarotta/kaobook}{GitHub}! Many things still need to be improved.}
-Let us get started.
+In this book I shall illustrate the main features of the class and
+provide information about how to use and change things. Let us get
+started.
 
-\section{What this class does}
+\section{What This Class Does}
+\label{sec:does}
 
-The goal of \kaobook\ is to provide a class for 1.5 column layouts which is suitable for both beginners and experts.
-If you are already experinced, it should be easy to obtain the effects you want using standard \LaTeX\ trickery.\sidenote{Typically some 20 lines of unsightly gibberish copy-pasted from tex.stackexchange.com.}
-If you are just getting started, you can focus exclusively on the document structure rather than the style.
-Indeed, it is a well-known \LaTeX\ principle that structure and style should be separated as much as possible (see also \zcref{doesnot}).
-This means that this class will only provide basic commands and environments suitable for working with a 1.5 column layout.
-Actually, some stylistic matters are also embedded in the class, but the user is able to customise them with ease.
-% In fact, even the 1.5 column part is completely optional and can be activated or deactivated at any time.
-
-\begin{sidefigure}[-\dimexpr3\baselineskip+\parskip]
-	\includegraphics{La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\caption[The Mona Lisa, by Leonardo da Vinci]{The Mona Lisa, by Leonardo da Vinci. Public domain, via \href{https://commons.wikimedia.org/wiki/File:La_Gioconda,_Leonardo_Da_Vinci.jpg}{Wikimedia Commons}.}
-	\label{sidemonalisa}
-\end{sidefigure}
+The \Class{kaobook} class focuses more on the document structure than
+on the style. Indeed, it is a well-known \LaTeX\ principle that
+structure and style should be separated as much as possible (see also
+\krefv{sec:doesnot}). This means that this class will only provide
+commands, environments and in general, the opportunity to do things,
+which the user may or may not use. Actually, some stylistic matters are
+embedded in the class, but the user is able to customise them with ease.
 
 The main features are the following:
+
 \begin{description}
-	\item[Page Layout] The text width is reduced to improve readability and make space for the margins, where any sort of elements can be displayed.
-	\item[Chapter Headings] As opposed to Tufte-Latex, we provide a variety of chapter headings among which to choose; examples will be seen in later chapters.
-	\item[Page Headers] They span the whole page, margins included, and, in twoside mode, display alternatively the chapter and the section name.\sidenote{This is another departure from Tufte's design.}
-	\item[Matters] The commands \Command{frontmatter}, \Command{mainmatter} and \Command{backmatter} have been redefined in order to have automatically wide margins in the main matter, and narrow margins in the front and back matters. However, the page 
-	style can be changed at any moment, even in the middle of the 
+	\item[Page Layout] The text width is reduced to improve readability
+	and make space for the margins, where any sort of elements can be
+	displayed.
+	\item[Chapter Headings] As opposed to Tufte-Latex, we provide a
+	variety of chapter headings among which to choose; examples will be
+	seen in later chapters.
+	\item[Page Headers] They span the whole page, margins included, and,
+	in twoside mode, display alternatively the chapter and the section
+	name.\sidenote{This is another departure from Tufte's
+	design.}
+	\item[Matters] The commands \Command{frontmatter},
+	\Command{mainmatter} and \Command{backmatter} have been redefined in
+	order to have automatically wide margins in the main matter, and
+	narrow margins in the front and back matters. However, the page
+	style can be changed at any moment, even in the middle of the
 	document.
-	\item[Margin text] We provide commands \Command{sidenote} and \Command{marginnote} to put text in the margins.\sidenote{Sidenotes (like this!) are numbered while marginnotes are not}
-	\item[Margin figs/tabs] A couple of useful environments is \Environment{marginfigure} and \Environment{margintable}, which, not surprisingly, allow you to put figures and tables in the margins (\cfr \zcref{sidemonalisa}).
-	\item[Margin toc] Finally, since we have wide margins, why don't add a little table of contents in them? See \Command{margintoc} for that.
-	\item[Hyperref] \Package{hyperref} is loaded and by default we try to add bookmarks in a sensible way; in particular, the bookmarks levels are automatically reset at \Command{appendix} and \Command{backmatter}. Moreover, we also provide a small package to ease the hyperreferencing of other parts of the text.
-	\item[Bibliography] We want the reader to be able to know what has been cited without having to go to the end of the document every time, so citations go in the margins as well as at the end, as in Tufte-Latex. Unlike that class, however, you are free to customise the citation format as you wish.
+	\item[Margin text] We provide commands \Command{sidenote} and
+	\Command{sidepar} to put text in the
+	margins.\sidenote{Sidenotes (like this!) are numbered while
+	side paragraphs are not}
+	\item[Margin figs/tabs] Two useful environments are
+	\Environment{sidefigure} and \Environment{sidetable}, which, not
+	surprisingly, allow you to put figures and tables in the margins
+	(\cfr\ \kref{fig:marginmonalisa}).
+	\item[Margin toc] Finally, since we have wide margins, why not add
+	a little table of contents in them? See \Command{sidetoc} for
+	that.
+	\item[Hyperref] \Package{hyperref} is loaded and by default we try
+	to add bookmarks in a sensible way; in particular, the bookmarks
+	levels are automatically reset at \Command{appendix} and
+	\Command{backmatter}. Moreover, we also provide a small package to
+	ease the hyperreferencing of other parts of the text.
+	\item[Bibliography] We want the reader to be able to know what has
+	been cited without having to go to the end of the document every
+	time, so citations go in the margins as well as at the end, as in
+	Tufte-Latex. Unlike that class, however, you are free to customise
+	the citations as you wish.
 \end{description}
 
-The order of the title pages, table of contents and preface can be 
-easily changed, as in any \LaTeX\ document. In addition, the class is 
-based on \KOMAScript's \Class{scrbook}, therefore it inherits all the 
+\begin{sidefigure}
+	\includegraphics{monalisa}
+	\caption[The Mona Lisa]{The Mona Lisa, by Leonardo da Vinci.
+	Public domain, via \href{https://commons.wikimedia.org/wiki/File:Mona_Lisa,_by_Leonardo_da_Vinci,_from_C2RMF_retouched.jpg}{Wikimedia Commons}.}
+	\label{fig:marginmonalisa}
+\end{sidefigure}
+
+The order of the title pages, table of contents and preface can be
+easily changed, as in any \LaTeX\ document. In addition, the class is
+based on \KOMAScript's \Class{scrbook}, therefore it inherits all the
 goodies of that.
 
-\section[localtoc={What it does not do}]{What this class does not do}
-\label{doesnot}
+\section[localtoc={What it does not do}]{What This Class Does Not Do}
+\label{sec:doesnot}
 
-\section{How to use this class}
+As anticipated, further customisation of the book is left to the user.
+Indeed, every book may have sidenotes, margin figures and so on, but
+each book will have its own fonts, toc style, special environments and
+so on. For this reason, in addition to the class, we provide only
+sensible defaults, but if these features are not needed, they can be
+left out. To see what I mean, open \kaoconfig. This is the
+preamble of the present book, which for decency's sake I have hidden in
+a separate file. Here are some of the accomplices:
 
-% this can serve as an example for using kaoconfig file.
-And now we come to the greatest controversy among \kaobook\ users\sidenote{I wish I had the data to back this up.}.
-Should the \enquote{Table of Contents} entry be in the table of contents?
-The Yes camp argues about consistency and completeness; the No proponents claim it is a useless waste of space.
-Whichever side you belong to, it's easy to achieve either behaviour.
-If you want the table of contents entry, add
+\begin{description}
+    \item[kaobook.cls] The class itself, based on \Class{scrbook}.
+    Here we make room for the notes, arrange the headings and take care
+    of the figures and their captions. The little tables of contents
+    come from \Package{localtoc}, which the class loads for you.
+    \item[kaobiblio.sty] Where commands to print citations in the
+    margins are defined.\sidenote{See \kref{ch:references}.} It is the
+    \Class{kao-} analog of \Package{biblatex}.
+    \item[kaorefs.sty] It contains some useful commands to manage
+    labeling and referencing, again to ensure that the same elements are
+    referenced always in a consistent way.
+    \item[kaotheorems.sty] For the style of mathematical environments,
+    which can be optionally wrapped in a colourful \Package{tcolorbox}
+    environment, like in this document, or not.
+    \end{description}
+
+\sidepar[2mm]{The audacious users might feel tempted to edit \kaoconfig. I'd be immensely happy if they sent me examples of what
+they have been able to do!}
+
+In the rest of the book, I shall assume that the reader is not a novice
+in the use of \LaTeX, and refer to the documentation of the packages
+used in this class for things that are already explained there.
+Moreover, I assume that the reader is willing to make minor edits to the
+settings in \kaoconfig, if he or she
+does not like the default settings.
+
+\section{How to Use This Class}
+
+There are infinite ways to use the \Class{kaobook} class in practice,
+but we will discuss only two of them. The first is to find the
+\Path{manual.tex} file which I used to write this book, and edit it;
+this will probably involve a lot of text-deleting, copying-and-pasting,
+and rewriting. Take \kaoconfig\ and the \Path{manual} directory with
+you. The second way is to start almost from scratch:
+
 \begin{mintedplain}{latex}
-\setuptoc{toc}{totoc}
+\documentclass[english]{kaobook}
+\usepackage{babel}
+\begin{document}
+\mainmatter
+\chapter{My Masterpiece}
+I had a very good idea.\sidenote{I forget what it was.}
+\end{document}
 \end{mintedplain}
-to your \kaoconfig. If you think having the TOC in the TOC is silly, add this instead:
-\begin{mintedplain}{LaTeX}
-\setuptoc{toc}{nottotoc}
+
+Try omitting \Command{mainmatter}. You will immediately appreciate
+the importance of this otherwise rather inconspicuous line:
+it is here that we make room for the notes.
+
+To reproduce this book, run the following sequence of commands in
+the directory containing \Path{manual.tex}:
+
+\begin{mintedplain}{bash}
+pdflatex -shell-escape manual # Compile template
+makeindex manual.nlo -s nomencl.ist -o manual.nls # Compile nomenclature
+makeindex manual.idx # Compile index
+biber manual # Compile bibliography
+makeglossaries manual # Compile glossary
+pdflatex -shell-escape manual # Read the notes
+biber manual # Include the citations from the margins
+pdflatex -shell-escape manual # Compile template again
 \end{mintedplain}
+
+For the masterpiece above, \texttt{pdflatex} alone will do.
+The extra commands are for the lists and the bibliography, and shell
+escape is for the code examples. Enable it only for sources you trust.
+You may need to compile the template some more times in order for some
+errors to disappear. For any support requests, please ask a question on
+\url{tex.stackexchange.com} with the tag \enquote{kaobook}, open an
+issue on GitHub, or contact the author via e-mail.

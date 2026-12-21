@@ -23,6 +23,7 @@
 %	EXAMPLE AND DOCUMENTATION OF THE KAOBOOK CLASS
 %----------------------------------------------------------------------------------------
 \documentclass[
+	english,
 	paper=a4,
 	appendixprefix=true,
 	% draft,
@@ -32,15 +33,15 @@
 % \usepackage{showframe}
 % \usepackage{showlabels}
 \usepackage{blindtext}
-\usepackage{duckuments}
+\usepackage{multirow}
 \usepackage{wrapfig}
 \usepackage{longtable}
-\usepackage{rotating}
+
 \csname endofdump\endcsname
 \usepackage{kaoconfig}
-% \let\kref\ref \let\krefv\ref \let\kreff\ref \let\cczero\relax
 
 \raggedbottom
+\setlength{\emergencystretch}{2em}
 
 \begin{document}
 
@@ -90,6 +91,7 @@
 
 	\textbf{No copyright}\\
 	\cczero\ This book is released into the public domain using the CC0 code. To the extent possible under law, I waive all copyright and related or neighbouring rights to this work.
+	The illustrations retain their respective licences; see the figure captions for credits.
 
 	To view a copy of the CC0 code, visit: \\\url{http://creativecommons.org/publicdomain/zero/1.0/}
 
@@ -145,373 +147,32 @@
 
 \input{manual/intro.tex}
 
-\chapter{Layout and fonts but making it veri lonc so it overflows}
-\sidetoc
-
-\url{https://verylong.urlwhich.should~probably.most.likely.longerb.evenl.breakac-across_the.line.com}
-
-\url{https://verylong.urlwhich.should~probably.most.likely.longerrr-across_the.line.com}
-
-Describe the choices, the use of typearea, and the configuration options.
-
-\section{test1}
-
-\section{test2}
-
-\subsection{testtest}
-
-\setchapterimage{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-\chapter{Figures and tables}
-
-How to use figures and tables.
-There is some overlap with margin stuff: sidecaption, sidefigures and sidetables belong to both.
-
-\begin{figure}[h]
-	\includegraphics[width=.4\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\captionbelow{Mona Lisa. Leonardo da Vinci, Public domain, via \href{https://commons.wikimedia.org/wiki/File:La_Gioconda,_Leonardo_Da_Vinci.jpg}{Wikimedia Commons}.}
-	\label{mona-bottom}
-\end{figure}
-
-\begin{figure}
-	\includegraphics[width=.4\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\captionaboveof{table}{Mona Lisa. Leonardo da Vinci, Public domain, via \href{https://commons.wikimedia.org/wiki/File:La_Gioconda,_Leonardo_Da_Vinci.jpg}{Wikimedia Commons}.}
-	\label{mona-table}
-\end{figure}
-
-\begin{widefigure}
-	\centering
-	\includegraphics[width=.4\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\captionabove{Mona Lisa. Leonardo da Vinci, Public domain, via \href{https://commons.wikimedia.org/wiki/File:La_Gioconda,_Leonardo_Da_Vinci.jpg}{Wikimedia Commons}.}
-	\label{mona-wide}
-\end{widefigure}
-
-\begin{table}
-	\caption{A useless table.}
-	\centering
-	\Large
-	\begin{tabular}{c c c}
-		1 & 2 & 3\footnote{Equals three.}\\
-		4 & 5 & 6\\
-		7 & 8 & 9\\
-	\end{tabular}
-\end{table}
-
-\begin{listing}
-	\caption{Lasting listing impression.}
-	\begin{minted}{Python}
-import pandas as np
-import pandas as np
-import pandas as np
-import pandas as np
-	\end{minted}
-\end{listing}
-
-\blindtext
-
-ref wide: \krefv{mona-wide}.
-
-mona table: \krefv{mona-table}.
-
-\begin{figure-}
-	\includegraphics[width=.4\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\captionaboveof{table}{Mona Lisa. Leonardo da Vinci, Public domain, via \href{https://commons.wikimedia.org/wiki/File:La_Gioconda,_Leonardo_Da_Vinci.jpg}{Wikimedia Commons}.}
-\end{figure-}
-
-ref bottom: \kreff{mona-bottom}.
-ref bottom: \krefv{mona-bottom}.
-
-% \begin{lstlisting}[language=Python,caption={Wa, it works also with this caption? How is this possible?},captionpos=t]
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% \end{lstlisting}
-
-% \begin{kaolisting}
-% \caption{Wa, it works also with this caption? How is this possible?}
-% \begin{minted}{Python}
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% import numpy as pd
-% \end{minted}
-% \end{kaolisting}
-
-\blindtext
-
-
-\def\shortpar{Just some text to fill the margin column. It should be long enough to fill about three or four lines.}
-
-\chapter{Special environments}
-
-\begin{kaominipage}{\textwidth}
-\makeatletter\def\@captype{figure}\makeatother
-	\begin{subminipage}{.3\textwidth}%
-	\includegraphics[width=\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\captionbelow{meow with some content for length.}
-	\label{meow}
-	\end{subminipage}
-	\begin{subminipage}{.4\textwidth}
-	\includegraphics[width=\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\captionbelow{bau with some content for length and more.}
-	\label{bau}
-	\end{subminipage}
-	\captionbelow{Two animals}
-	\label{animals}
-\end{kaominipage}
-
-\blindtext
-
-Ref \kref{animals}, \kref{meow}, \kref{bau}.
-
-\blindtext
-
-\blindtext
-
-\begin{wrapfigure}{i}{.3\textwidth}
-	\capstart
-	\includegraphics[width=.3\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\caption{birds}
-	\label{birds}
-\end{wrapfigure}
-\blindtext Ref birds: \kref{birds}. \blindtext
-
-\blindtext
-
-% https://www.overleaf.com/latex/examples/a-longtable-example/xxwzfxkxxjmc
-\begin{longtable}{|l|l|l|}
-\caption{A sample long table.} \label{tab:long} \\
-
-\hline \multicolumn{1}{|c|}{\textbf{First column}} & \multicolumn{1}{c|}{\textbf{Second column}} & \multicolumn{1}{c|}{\textbf{Third column}} \\ \hline 
-\endfirsthead
-
-\multicolumn{3}{c}%
-{{\bfseries \tablename\ \thetable{} -- continued from previous page}} \\
-\hline \multicolumn{1}{|c|}{\textbf{First column}} & \multicolumn{1}{c|}{\textbf{Second column}} & \multicolumn{1}{c|}{\textbf{Third column}} \\ \hline 
-\endhead
-
-\hline \multicolumn{3}{|r|}{{Continued on next page}} \\ \hline
-\endfoot
-
-\hline \hline
-\endlastfoot
-
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-One & abcdef ghjijklmn & 123.456778 \\
-\end{longtable}
-
-\blindtext
-
-\kaosidecaptionfalse
-\begin{sidewaysfigure}
-	\includegraphics[height=.3\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-	\captionabove{This is the first part of the figure on the even page.}
-\end{sidewaysfigure}
-\kaosidecaptiontrue
-
-\chapter{Margin stuff}
-\sidetoc
-
-\blindtext
-
-Now we test sidetoc in the middle\sidetoc\ of a paragraph. what is going on?
-
-\blindtext
-
-\blindtext
-
-\section{sidetoc}
-
-Hello?
-
-\begin{itemize}
-	\item sidetoc
-	\item sidepar
-	\item sidenote
-	\item sidecite
-	\item sidecaption
-	\item sidefigure
-	\item sidetable
-\end{itemize}
-
-Sidetoc in horizontal\sidetoc\ mode text text text text text text text text text text text text \blindtext
-
-\section{sidepar}
-
-All these side items.\footnote{Are you sure you want them?}\footnote{Yes, I want them all, and I want them now.}\footnote{\blindtext\par Hello, what's the indentation?}
-
-Testing\sidepar{\shortpar} sidepar \blindtext.
-
-\section{sidenote}
-
-Testing\sidenote{\shortpar} sidenote \blindtext.
-
-Testing\sidenote{\shortpar} sidenote \blindtext.
-
-Testing\sidenote[1em]{\shortpar} sidenote with offset \blindtext.
-
-Testing sidenote\sidenote[0sp][1]{mark}. Asare.\\
-Testing sidenote.\sidenote[0sp][1]{mark} Asare.
-
-Testing sidenote\footnote[1]{mark}. Asare.\\
-Testing sidenote.\footnote[1]{mark} Asare.
-
-\blindtext
-
-Ciao\fixednote{Meow}.
-
-\section{sidefigure}
-
-\blindtext
-
-% \begin{sidefigure}
-% 	\includegraphics[width=\textwidth]{../../testfiles/La_Gioconda_Leonardo_Da_Vinci.jpg}
-% 	\caption{Mona Lisa. Leonardo da Vinci, Public domain, via \href{https://commons.wikimedia.org/wiki/File:La_Gioconda,_Leonardo_Da_Vinci.jpg}{Wikimedia Commons}.}
-% \end{sidefigure}
-
-% \blindtext
-
-% \begin{sidetable}
-% 	\caption{A useless table.}
-% 	\begin{tabular}{c c c}
-% 		1 & 2 & 3\footnote{Equals three.}\\
-% 		4 & 5 & 6\\
-% 		7 & 8 & 9\\
-% 	\end{tabular}
-% \end{sidetable}
-
-% \chapterstylelines
-\chapter{References}
-% \sidetoc
-
-\section{glossaries}
-Glossaries, bibliography, indices.
-
-\section{bibliography}
-
-\chapter{Mathematics and boxes}
-
-% Because why not.
-% Math is beautiful and should be typed beautifully.
-% \begin{equation}
-% 	S = \int_{t_1}^{t_2} L(q, \dot{q}, t) \, dt
-% \end{equation}
-% Below display.
-% This line is useless, I just want to see the space between equation and surrounding text.
-% \begin{description}
-% 	\item[normal math] $x, y, z, \alpha, \beta, \gamma$; \textit{x}, \textit{y}, \textit{z}
-% 	% \item[bold math] $\mathbfit{x}, \mathbfit{y}$; \textit{\textbf{x}}, \textit{\textbf{y}}
-% 	\item[text in math] $\text{just some text}$; just some text
-% 	\item[mathcal] $\mathcal{D}$, $\mathcal{R}$
-% 	\item[mathscr] $\mathscr{D}$, $\mathscr{R}$
-% 	\item[mathbb] $\mathbb{P}$
-% \end{description}
+\pagelayout{default}
+\addpart{Class Options, Commands and Environments}
+\pagelayout{margin}
+
+\input{manual/options.tex}
+\input{manual/languages.tex}
+\input{manual/textnotes.tex}
+\input{manual/figsntabs.tex}
+\input{manual/references.tex}
+
+\pagelayout{default}
+\addpart{Design and Additional Features}
+\pagelayout{margin}
+
+\input{manual/layout.tex}
+\input{manual/mathematics.tex}
 
 \appendix
+\pagelayout{default}
+\addpart{Appendix}
+\pagelayout{margin}
+\setchapterstyle{lines}
 
 \input{manual/history.tex}
-
 \input{manual/v2changes.tex}
-
-\input{manual/blinddocument.tex}
+\input{manual/appendix.tex}
 
 \backmatter % Denotes the end of the main document content
 
@@ -519,7 +180,7 @@ Glossaries, bibliography, indices.
 %	BIBLIOGRAPHY
 %----------------------------------------------------------------------------------------
 
-% The bibliography needs to be compiled with biber using your LaTeX editor, or on the command line with 'biber main' from the template directory
+% The bibliography needs to be compiled with biber using your LaTeX editor, or on the command line with 'biber manual' from the directory containing manual.tex
 
 \defbibnote{bibnote}{Here are the references in citation order.\par\bigskip} % Prepend this text to the bibliography
 \printbibliography[heading=bibintoc, title=Bibliography, prenote=bibnote] % Add the bibliography heading to the ToC, set the title of the bibliography and output the bibliography note
@@ -528,14 +189,14 @@ Glossaries, bibliography, indices.
 %	NOMENCLATURE
 %----------------------------------------------------------------------------------------
 
-% The nomenclature needs to be compiled on the command line with 'makeindex main.nlo -s nomencl.ist -o main.nls' from the template directory
+% The nomenclature needs to be compiled on the command line with 'makeindex manual.nlo -s nomencl.ist -o manual.nls' from the directory containing manual.tex
 
 \ifdraft{}{
 \nomenclature{$c$}{Speed of light in a vacuum inertial frame}
 \nomenclature{$h$}{Planck constant}
 
 \renewcommand{\nomname}{Notation} % Rename the default 'Nomenclature'
-\renewcommand{\nompreamble}{The next list describes several symbols that will be later used within the body of the document.} % Prepend this text to the nomenclature
+\renewcommand{\nompreamble}{The next list describes several symbols that one might have used in this book.} % Prepend this text to the nomenclature
 
 \printnomenclature % Output the nomenclature
 }
@@ -574,7 +235,7 @@ Glossaries, bibliography, indices.
 %	GLOSSARY
 %----------------------------------------------------------------------------------------
 
-% The glossary needs to be compiled on the command line with 'makeglossaries main' from the template directory
+% The glossary needs to be compiled on the command line with 'makeglossaries manual' from the directory containing manual.tex
 
 \ifdraft{}{
 \setglossarystyle{listgroup} % Set the style of the glossary (see https://en.wikibooks.org/wiki/LaTeX/Glossary for a reference)
@@ -585,7 +246,7 @@ Glossaries, bibliography, indices.
 %	INDEX
 %----------------------------------------------------------------------------------------
 
-% The index needs to be compiled on the command line with 'makeindex main' from the template directory
+% The index needs to be compiled on the command line with 'makeindex manual' from the directory containing manual.tex
 
 \ifdraft{}{
 \printindex % Output the index
