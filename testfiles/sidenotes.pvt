@@ -1,24 +1,29 @@
 \input{regression-test.tex}
 \documentclass[twoside,open=any]{kaobook}
+\newcounter{intervening}
 \begin{document}
 \pagelayout{margin}
 \chapter{Margin notes}
-The first callout\sidenote{First automatic note.} should be numbered 1.
+The first callout\sidenote{\label{sn:inside-first}First automatic note.}\label{sn:first}
+should be numbered 1. Click the mark to reach the margin; click the
+margin mark to come back.
 
 \vspace{4\baselineskip}
-This callout\sidenote[0pt][X]{Custom mark.} should read X, aligned
+This callout\sidenote[0pt][X]{Custom mark.\label{sn:custom}} should read X, aligned
 with this line. The offset comes before the mark.
 
 \vspace{4\baselineskip}
-The next mark\sidenotemark{} should be 2, despite the custom mark.
-\sidenotetext*{Separate mark and text.}
+The next mark\sidenotemark\label{sn:split} should be 2, despite the custom mark.
+\refstepcounter{intervening}
+\sidenotetext*{Separate mark and text.}\label{sn:split-text}
+\sidenote[][X]{Another X, this time queued.}\label{sn:another}
 
 \vspace{4\baselineskip}
 \sidepar{Unnumbered paragraph.}
 Look for an unnumbered paragraph beside this line in the right margin.
 
 \chapter{A fresh counter}
-Numbering starts again here\sidenote[0pt]{Chapter two.} at 1.
+Numbering starts again here\sidenote[0pt]{Chapter two.}\label{sn:second} at 1.
 On this page all notes should appear on the left.
 
 \vspace{4\baselineskip}
@@ -28,4 +33,11 @@ Second line: the fixed note should align here.
 \vspace{4\baselineskip}
 An inline\sidepar{Inline paragraph.} margin paragraph should leave
 ordinary spacing between the surrounding words.
+
+Click \ref{sn:first} and \ref{sn:second}: both should read 1, but the
+first should go to the right margin on page one and the second to the
+left margin here. \ref{sn:custom} and \ref{sn:another} should lead to
+different X notes. Both \ref{sn:split} and \ref{sn:split-text} should
+read 2 and lead to the separate text, even though another counter was
+stepped between the mark and text.
 \end{document}

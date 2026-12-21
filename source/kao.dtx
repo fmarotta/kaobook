@@ -635,16 +635,31 @@
 \newcounter{sidenote}[chapter]
 \renewcommand*{\thesidenote}{\arabic{sidenote}}
 \setcounter{sidenote}{0}
-% optional arg for custom mark
-\NewDocumentCommand{\sidenotemark}{o}{%
-	\@bsphack%
+% The printed counter resets by chapter; the destination serial never resets,
+% even for two notes with identical custom marks.
+\newcounter{kao@sidenoteid}
+\let\kao@ifpendingmark\@secondoftwo
+\providecommand*{\sidenoteautorefname}{Sidenote}
+\newcommand*\kao@snref[2]{%
+	\def\@currentcounter{sidenote}%
+	\protected@edef\@currentlabel{\p@sidenote#2}%
+	\edef\@currentHref{sidenote.#1}%
+	\let\@currentlabelname\@empty
+}
+\newcommand*\kao@newsnmark[1]{%
+	\stepcounter{kao@sidenoteid}%
 	\IfNoValueTF{#1}{%
 		\stepcounter{sidenote}%
-		\xdef\@thesnmark{\thesidenote}%
-	}{%
-		\xdef\@thesnmark{#1}%
-	}%
-	{\usekomafont{sidenotemark}\sidenotemarkformat{\@thesnmark}}%
+		\protected@xdef\@thesnmark{\thesidenote}%
+	}{\protected@xdef\@thesnmark{#1}}%
+}
+\NewDocumentCommand{\sidenotemark}{o}{%
+	\@bsphack%
+	\kao@newsnmark{#1}%
+	\global\let\kao@ifpendingmark\@firstoftwo
+	\hypertarget{sidenotemark.\thekao@sidenoteid}{}%
+	\hyperlink{sidenote.\thekao@sidenoteid}{{\usekomafont{sidenotemark}\sidenotemarkformat{\@thesnmark}}}%
+	\kao@snref{\thekao@sidenoteid}{\@thesnmark}%
 	\@esphack%
 }
 
@@ -658,28 +673,47 @@
 %% TODO: consider whether we need the floatbytocbasic package, in case some other package loads float.
 %% TODO: multiple sidenotes side by side have the same problem of footnotes solved by multifootsep.
 
+% This command can be replayed from the note-column file on a later pass.
+\newcommand{\kao@snbody}[4]{%
+	\kao@snref{#1}{#2}%
+	\hypertarget{sidenote.#1}{}%
+	{\usekomafont{sidenotelabel}\ifnum#3=1
+		\hyperlink{sidenotemark.#1}{\sidenotelabelformat{#2}}%
+	\else\sidenotelabelformat{#2}\fi}%
+	\usekomafont{sidenote}#4%
+}
 % star - offset - mark - text
-\NewDocumentCommand{\sidenotetext}{s o o m}{%
-	\@bsphack%
-	\IfNoValueTF{#3}{%
+\NewDocumentCommand{\sidenotetext}{s O{} o m}{%
+	\@bsphack
+	\kao@ifpendingmark{%
+		\IfValueT{#3}{\protected@xdef\@thesnmark{#3}}%
 	}{%
-		\xdef\@thesnmark{#3}%
+		\kao@newsnmark{#3}%
 	}%
+	\let\kao@expandbody\unexpanded
 	\IfBooleanTF{#1}{%
-		\def\sidenote@makenote{\makenote*}%
+		\def\kao@placetext##1{\kao@shiftanchor{#2}{\kao@queue{*}{##1}}}%
 	}{%
-		\IfNoValueTF{#2}{%
-			\def\sidenote@makenote{\makenote}%
-		}{%
-			\def\sidenote@makenote{\fixednote[#2]}%
-		}%
+		\IfBlankTF{#2}{%
+			\let\kao@expandbody\@firstofone
+			\def\kao@placetext##1{\kao@queue{*}{##1}}%
+		}{\def\kao@placetext##1{\fixednote[#2]{##1}}}%
 	}%
-	\sidenote@makenote{{\usekomafont{sidenotelabel}\sidenotelabelformat{\@thesnmark}}\usekomafont{sidenote}#4}%
+	\begingroup
+		% addtocontents normally discards labels. Preserve them for execution
+		% with the note's own reference state, including in an expanded note.
+		\let\label\relax
+		\protected@edef\kao@next{\endgroup
+			\noexpand\kao@placetext{\noexpand\kao@snbody
+				{\thekao@sidenoteid}{\@thesnmark}{\kao@ifpendingmark{1}{0}}{\kao@expandbody{#4}}}%
+			\noexpand\kao@snref{\thekao@sidenoteid}{\@thesnmark}}%
+	\global\let\kao@ifpendingmark\@secondoftwo
+	\kao@next
 	\@esphack%
 }
 
 % offset - mark - text
-\NewDocumentCommand{\sidenote}{o o m}{%
+\NewDocumentCommand{\sidenote}{O{} o m}{%
 	\sidenotemark[#2]%
 	\sidenotetext[#1][#2]{#3}%
 }
