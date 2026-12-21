@@ -618,6 +618,23 @@
 	\end{table}%
 }
 
+% longtable must own the output routine: a float or minipage cannot break
+% across pages. Give it dedicated wide pages with the usual inner edge.
+\NewDocumentEnvironment{widelongtable}{o m}{%
+	\clearpage
+	\if@twoside
+		\advance\evensidemargin by -\dimexpr\marginparsep+\marginparwidth\relax
+	\fi
+	\advance\textwidth by \dimexpr\marginparsep+\marginparwidth\relax
+	\columnwidth=\textwidth
+	\linewidth=\textwidth
+	\hsize=\textwidth
+	\IfValueTF{#1}{\begin{longtable}[#1]{#2}}{\begin{longtable}{#2}}%
+}{%
+	\end{longtable}%
+	\clearpage
+}
+
 \NewDocumentEnvironment{sidelstlisting}{O{0pt}}{%
 	\begin{sidepage}[#1]%
 	\def\@captype{lstlisting}%
