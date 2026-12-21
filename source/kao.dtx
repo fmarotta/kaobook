@@ -581,11 +581,11 @@
 \NewDocumentCommand{\sidetoc}{}{%
 	\marklocaltoc%
 	\ifvmode%
-		\vbox{\hbox{\raisebox{\baselineskip}{\kao@queue{}{\printlocaltoc\thelocaltoc}}}}%
+		\vbox{\hbox{\raisebox{\baselineskip}{\kao@queue{}{\printlocaltoc{\thelocaltoc}}}}}%
 		\vskip-\dimexpr\baselineskip+\parskip\relax%
 	\else%
 		\@bsphack%
-		\raisebox{\baselineskip}{\kao@queue{}{\printlocaltoc\thelocaltoc}}%
+		\raisebox{\baselineskip}{\kao@queue{}{\printlocaltoc{\thelocaltoc}}}%
 		\@esphack%
 	\fi%
 }
@@ -701,7 +701,17 @@
 	\end{latexminipage}%
 	\end{lrbox}%
 	\global\expandafter\setbox\csname kao@sidepage\thekao@sidepage@in\endcsname\box\the\@kao@sidebox%
-	\kao@shiftanchor{\kao@sidepageoffset}{\kao@queue{*}{\stepcounter{kao@sidepage@out}\usebox{\csname kao@sidepage\thekao@sidepage@out\endcsname}}}%
+	\kao@shiftanchor{\kao@sidepageoffset}{\kao@queue{*}{\kao@placesidepage}}%
+}
+% The preceding run may have placed the note on an earlier page, before
+% this run has even read its contents. Keep subsequent boxes in sync.
+\newcommand*\kao@placesidepage{%
+	\stepcounter{kao@sidepage@out}%
+	\ifcsname kao@sidepage\thekao@sidepage@out\endcsname
+		\usebox{\csname kao@sidepage\thekao@sidepage@out\endcsname}%
+	\else
+		\ClassWarningNoLine{kaobook}{Margin material moved. Rerun LaTeX}%
+	\fi
 }
 
 \newcounter{sidenote}[chapter]

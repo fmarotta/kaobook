@@ -304,6 +304,8 @@
 %% \@pnumwidth stores the maximum width of all page numbers
 \newcommand*\pagenumberbox[1]{\makebox[\@pnumwidth]{#1}}
 \CloneTOCEntryStyle{tocline}{localtocline}
+% A new part also ends a chapter's local table of contents.
+\DeclareTOCStyleEntries[level:=part]{gobble}{partlocal,partlocalstar}
 \DeclareTOCStyleEntries[level:=chapter,numwidth:=chapter,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{chapterlocal}
 \DeclareTOCStyleEntries[level:=section,numwidth:=section,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{sectionlocal}
 \DeclareTOCStyleEntries[level:=subsection,numwidth:=subsection,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{subsectionlocal}

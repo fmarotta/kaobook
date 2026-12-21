@@ -268,7 +268,7 @@ Completed box being shipped out [1]
 ....\penalty 10000
 ....\penalty 10000
 ....\glue 20.70007 plus 1.38007 minus 2.30402
-....\write1{\@writefile{klt}{\startlocaltoc{1}}}
+....\write1{\@writefile{klt}{\startlocaltoc{10}}}
 ....\penalty 10000
 ....\glue(\baselineskip) 0.0
 ....\vbox(12.0+0.0)x0.0
@@ -276,7 +276,7 @@ Completed box being shipped out [1]
 ......\hbox(12.0+0.0)x0.0
 .......\hbox(0.0+0.0)x0.0, shifted -12.0
 ........\pdfsavepos
-........\write1{\@writefile{slnc}{\slnc@note{marginpar}{\number \c@slncpage }{\number \scr@lastypos }{\protect \printlocaltoc  1}}}
+........\write1{\@writefile{slnc}{\slnc@note{marginpar}{\number \c@slncpage }{\number \scr@lastypos }{\protect \printlocaltoc  {10}}}}
 ....\glue -18.0
 ....\pdfdest name{section.1.1} xyz
 ....\penalty 10000

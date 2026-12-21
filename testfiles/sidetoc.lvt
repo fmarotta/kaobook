@@ -7,6 +7,7 @@
 \showoutput
 
 \marginlayout
+\setcounter{localtoc}{9}% The note file must preserve both digits of 10.
 
 \chapter{Title}
 \sidetoc
