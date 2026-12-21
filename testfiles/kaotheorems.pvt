@@ -2,25 +2,31 @@
 \documentclass{kaobook}
 \usepackage{kaotheorems}
 \usepackage{cleveref}
+\ifdefined\assumption
+  \PackageError{kaotheorems-test}{The obsolete assumption environment still exists}{}
+\fi
+\ifdefined\exercise
+  \PackageError{kaotheorems-test}{The obsolete exercise environment still exists}{}
+\fi
 \begin{document}
 \chapter{Unframed theorems}
 \section{Shared and independent counters}
 None of the statements should have a box. Read the last digits of the
-first four headings: they should run from 1 to 4, with italic body text.
+first five headings: they should run from 1 to 5, with italic body text.
 \begin{theorem}[First witness]
   The optional title should appear in parentheses.
 \end{theorem}
 \begin{proposition}The proposition follows the theorem.\end{proposition}
 \begin{lemma}\label{lem:first}This is the third statement.\end{lemma}
 \begin{corollary}The corollary finishes the sequence.\end{corollary}
+\begin{conjecture}A further witness may exist.\end{conjecture}
 
 Each heading below should end in 1. The first two bodies should be
-italic; the last three should be upright.
+italic; the last two should be upright.
 \begin{definition}A witness supplies an example.\end{definition}
-\begin{assumption}A witness exists.\end{assumption}
+\begin{axiom}A witness exists.\end{axiom}
 \begin{remark}The choice need not be unique.\end{remark}
 \begin{example}Choose the first witness.\end{example}
-\begin{exercise}Find a second witness.\end{exercise}
 
 \clearpage
 \section{After the reset}
@@ -28,6 +34,6 @@ italic; the last three should be upright.
   The shared sequence restarts here at 1.2.1.
 \end{lemma}
 \begin{definition}The independent sequence also restarts at 1.2.1.\end{definition}
-Click \cref{lem:first}: it should say ``Lemma 1.1.3'' and lead to the
-previous page. Click \cref{lem:second} to reach the lemma on this page.
+Click \Cref{lem:first}: it should say ``Lemma 1.1.3'' and lead to the
+previous page. Click \Cref{lem:second} to reach the lemma on this page.
 \end{document}

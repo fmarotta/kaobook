@@ -72,8 +72,12 @@
 % \maketitle
 %
 % \section{Introduction}
-% The environments use \textsf{keytheorems} on TeX Live 2024 and later,
-% and \textsf{amsthm} with \textsf{thmtools} on older TeX Live distributions.
+% On recent TeX Live distributions the environments use \textsf{keytheorems}.
+% Headings use its standard translations and follow the current Babel or
+% Polyglossia language. Older distributions use \textsf{amsthm} and
+% \textsf{thmtools}, with English headings only.
+% Theorem, lemma, proposition, corollary, and conjecture share a section-based
+% counter. Definition, axiom, example, and remark have independent counters.
 % \begin{theorem}
 % A finite intersection of open sets of $(X,\, d)$ is an open set of $(X,\, d)$, \textit{i.e.}, $\tau_d$ is closed under finite intersections. Any union of open sets of $(X,\, d)$ is an open set of $(X,\, d)$.
 % \end{theorem}
@@ -95,30 +99,39 @@
 \DeclareStringOption[\kaotheorems@background]{propositionbackground}
 \DeclareStringOption[\kaotheorems@background]{lemmabackground}
 \DeclareStringOption[\kaotheorems@background]{corollarybackground}
+\DeclareStringOption[\kaotheorems@background]{conjecturebackground}
 \DeclareStringOption[\kaotheorems@background]{definitionbackground}
-\DeclareStringOption[\kaotheorems@background]{assumptionbackground}
+\DeclareStringOption[\kaotheorems@background]{axiombackground}
 \DeclareStringOption[\kaotheorems@background]{remarkbackground}
 \DeclareStringOption[\kaotheorems@background]{examplebackground}
-\DeclareStringOption[\kaotheorems@background]{exercisebackground}
 
 \ProcessKeyvalOptions{kaotheorems} % Process the options
 
 % User is supposed to load amsmath (or better, mathtools) before kaotheorems
-% The June 2024 LaTeX format is the first 2024 kernel in TeX Live.
-\IfFormatAtLeastTF{2024-06-01}{%
-	\RequirePackage{keytheorems}
+% The translated predefined names are available in keytheorems 0.3.0.
+% Older TeX Live formats use the compatibility backend instead.
+\IfFormatAtLeastTF{2025-06-01}{%
+	\IfFileExists{keytheorems.sty}{%
+		\let\kaotheorems@modern\@empty
+	}{}
+}{}
+\ifdefined\kaotheorems@modern
+	\RequirePackage{keytheorems}[2025/06/20]
 	\let\kaotheorems@newstyle\newkeytheoremstyle
-	\newcommand{\kaotheorems@newtheorem}[2]{\newkeytheorem{#1}[#2]}
-}{%
+	\newcommand{\kaotheorems@newtheorem}[2]{%
+		\newkeytheorem{#1}[name=\protect\GetTranslation{keythms_#1}, #2]%
+	}
+\else
 	\RequirePackage{amsthm,thmtools}
 	\newcommand{\kaotheorems@newstyle}[2]{\declaretheoremstyle[#2]{#1}}
+	% Environment identifiers are standard English names. Capitalize the first
+	% letter without maintaining another dictionary of theorem headings.
+	\def\kaotheorems@englishname#1#2\@nil{\MakeUppercase{#1}#2}
 	\newcommand{\kaotheorems@newtheorem}[2]{%
-		\declaretheorem[#2]{#1}%
-		% thmtools' dummy counter has no printed number. Use its unique
-		% hyperref destination locally, even when kaobook uses naturalnames.
+		\declaretheorem[name={\kaotheorems@englishname#1\@nil},#2]{#1}%
 		\AddToHook{env/#1/begin}{\@ifpackageloaded{hyperref}{\hypersetup{naturalnames=false}}{}}%
 	}
-}
+\fi
 % Users should import either amssymb or unicode-math for extra symbols.
 
 \ifkaotheorems@framed% Define the style of the tcolorboxes for theorems
@@ -158,34 +171,27 @@
 }
 \kaotheorems@style{kaoplain}{\normalfont\itshape}{\fontdimen2\font}
 \kaotheorems@style{kaodefinition}{\normalfont\itshape}{\kaotheorems@headspace}
-\kaotheorems@style{kaoassumption}{\normalfont\itshape}{\kaotheorems@headspace}
 \kaotheorems@style{kaoremark}{\normalfont}{\kaotheorems@headspace}
 \kaotheorems@style{kaoexample}{\normalfont}{\kaotheorems@headspace}
-\kaotheorems@newstyle{kaoexercise}{
-	spaceabove=3pt, spacebelow=3pt, bodyfont=\normalfont,
-	headpunct={}, postheadspace={.5em plus .1em minus .1em},
-}
 
-% Declare the environment, its reference names, and its optional box together.
-\newcommand{\kaotheorems@declare}[4]{%
-	\kaotheorems@newtheorem{#1}{name=#2, refname={#2,#3}, Refname={#2,#3}, #4}%
-	% keytheorems sets cleveref names at declaration time if cleveref is loaded.
-	\@ifpackageloaded{cleveref}{}{%
-		\AddToHook{package/cleveref/after}{\crefname{#1}{#2}{#3}\Crefname{#1}{#2}{#3}}%
-	}%
+% Use the same dictionary keys as keytheorems' predefined environments.
+% Keep the lookup unevaluated so headings follow language switches.
+% Reference packages supply their own language-dependent names.
+\newcommand{\kaotheorems@declare}[2]{%
+	\kaotheorems@newtheorem{#1}{#2}%
 	\ifkaotheorems@framed
 		\tcolorboxenvironment{#1}{tcbkao,colback=\csname kaotheorems@#1background\endcsname}%
 	\fi
 }
-\kaotheorems@declare{theorem}{Theorem}{Theorems}{style=kaoplain, parent=section}
-\kaotheorems@declare{proposition}{Proposition}{Propositions}{style=kaoplain, sibling=theorem}
-\kaotheorems@declare{lemma}{Lemma}{Lemmas}{style=kaoplain, sibling=theorem}
-\kaotheorems@declare{corollary}{Corollary}{Corollaries}{style=kaoplain, sibling=theorem}
-\kaotheorems@declare{definition}{Definition}{Definitions}{style=kaodefinition, parent=section}
-\kaotheorems@declare{assumption}{Assumption}{Assumptions}{style=kaoassumption, parent=section}
-\kaotheorems@declare{remark}{Remark}{Remarks}{style=kaoremark, parent=section}
-\kaotheorems@declare{example}{Example}{Examples}{style=kaoexample, parent=section}
-\kaotheorems@declare{exercise}{Exercise}{Exercises}{style=kaoexercise, parent=section}
+\kaotheorems@declare{theorem}{style=kaoplain, parent=section}
+\kaotheorems@declare{proposition}{style=kaoplain, sibling=theorem}
+\kaotheorems@declare{lemma}{style=kaoplain, sibling=theorem}
+\kaotheorems@declare{corollary}{style=kaoplain, sibling=theorem}
+\kaotheorems@declare{conjecture}{style=kaoplain, sibling=theorem}
+\kaotheorems@declare{definition}{style=kaodefinition, parent=section}
+\kaotheorems@declare{axiom}{style=kaodefinition, parent=section}
+\kaotheorems@declare{remark}{style=kaoremark, parent=section}
+\kaotheorems@declare{example}{style=kaoexample, parent=section}
 
 %    \end{macrocode}
 % \end{macro}

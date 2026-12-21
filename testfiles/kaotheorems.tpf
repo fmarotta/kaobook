@@ -245,7 +245,7 @@ endobj
 endobj
 43 0 obj
 <<
-/Length 2565      
+/Length 2572      
 >>
 stream
 0 g 0 G
@@ -264,7 +264,7 @@ BT
 0 g 0 G
 /F52 14.3462 Tf 0.568 -44.533 Td [(1.1)-550(Sha)31(red)-367(and)-367(indep)-30(endent)-367(counters)]TJ
 0 g 0 G
-/F32 9.9626 Tf 1.02 0 0 1 66.142 607.671 Tm [(None)-338(of)-339(the)-338(statemen)27(ts)-338(should)-339(ha)28(v)27(e)-338(a)-339(b)-27(o)27(x.)-470(Read)-338(the)-339(last)-338(digits)-339(of)-338(the)-338(\014rst)-339(f)1(our)-339(headings:)]TJ 1 0 0 1 66.142 595.716 Tm [(they)-333(should)-334(r)1(un)-334(from)-333(1)-333(to)-334(4,)-333(with)-333(italic)-334(b)-27(o)-28(dy)-333(text.)]TJ
+/F32 9.9626 Tf 1.02 0 0 1 66.142 607.671 Tm [(None)-352(of)-353(the)-352(statemen)27(ts)-352(should)-353(ha)28(v)27(e)-353(a)-352(b)-27(o)27(x.)-512(Read)-353(the)-352(last)-352(digits)-353(of)-352(the)-352(\014rst)-353(\014v)28(e)-353(headings:)]TJ 1 0 0 1 66.142 595.716 Tm [(they)-333(should)-334(r)1(un)-334(from)-333(1)-333(to)-334(5,)-333(with)-333(italic)-334(b)-27(o)-28(dy)-333(text.)]TJ
 0 g 0 G
 /F61 9.9626 Tf -0.401 -22.715 Td [(Theorem)-383(1.1.1)]TJ/F32 9.9626 Tf [-384(\050First)-333(witness\051)]TJ
 0 g 0 G
@@ -280,13 +280,17 @@ BT
 0 g 0 G
 /F61 9.9626 Tf 0 -22.714 Td [(Corollary)-383(1.1.)-1(4)]TJ
 0 g 0 G
-/F58 9.9626 Tf [-357(The)-358(c)51(or)51(ol)-51(lary)-358(\014nishes)-357(the)-358(se)51(quenc)51(e.)]TJ/F32 9.9626 Tf 1.02 0 0 1 66.142 486.127 Tm [(Eac)27(h)-348(headin)1(g)-348(b)-28(elo)28(w)-348(should)-348(end)-348(in)-348(1.)-499(The)-348(\014rst)-347(t)27(w)27(o)-348(b)-27(o)-27(dies)-348(should)-348(b)-27(e)-348(italic;)-359(th)1(e)-348(last)-348(three)]TJ 1 0 0 1 66.142 474.172 Tm [(should)-333(b)-28(e)-333(uprigh)28(t.)]TJ
+/F58 9.9626 Tf [-357(The)-358(c)51(or)51(ol)-51(lary)-358(\014nishes)-357(the)-358(se)51(quenc)51(e.)]TJ
+0 g 0 G
+/F61 9.9626 Tf 0 -22.715 Td [(Conjecture)-383(1.1.5)]TJ
+0 g 0 G
+/F58 9.9626 Tf [-358(A)-358(further)-358(witness)-357(may)-358(exist.)]TJ/F32 9.9626 Tf 1.02 0 0 1 66.142 463.412 Tm [(Eac)27(h)-384(heading)-384(b)-27(elo)27(w)-384(should)-384(end)-384(in)-384(1.)-607(The)-384(\014rst)-384(t)27(w)28(o)-384(b)-28(o)-27(dies)-384(should)-384(b)-27(e)-384(italic;)-413(the)-384(last)-384(t)28(w)27(o)]TJ 1 0 0 1 66.142 451.457 Tm [(should)-333(b)-28(e)-333(uprigh)28(t.)]TJ
 0 g 0 G
 /F61 9.9626 Tf 0 -22.715 Td [(De\014nition)-383(1.1.1)]TJ
 0 g 0 G
 /F58 9.9626 Tf [-358(A)-358(witness)-358(supplies)-358(an)-357(example.)]TJ
 0 g 0 G
-/F61 9.9626 Tf -0.436 -22.715 Td [(Assumption)-383(1.)-1(1.1)]TJ
+/F61 9.9626 Tf -0.436 -22.715 Td [(Axiom)-384(1.1.1)]TJ
 0 g 0 G
 /F58 9.9626 Tf [-357(A)-358(witness)-358(exists.)]TJ
 0 g 0 G
@@ -297,10 +301,6 @@ BT
 /F61 9.9626 Tf 0 -22.715 Td [(Example)-383(1.1.1)]TJ
 0 g 0 G
 /F32 9.9626 Tf [-334(Cho)-28(ose)-333(the)-333(\014rst)-334(witness.)]TJ
-0 g 0 G
-/F61 9.9626 Tf 0 -20.921 Td [(Exercise)-383(1.1.1)]TJ
-0 g 0 G
-/F32 9.9626 Tf [-500(Find)-334(a)-333(second)-333(witness.)]TJ
 0 g 0 G
 0 g 0 G
 0 g 0 G
@@ -363,12 +363,12 @@ endobj
 endobj
 56 0 obj
 <<
-/D [41 0 R /XYZ 66.142 472.234 null]
+/D [41 0 R /XYZ 66.142 502.122 null]
 >>
 endobj
 57 0 obj
 <<
-/D [41 0 R /XYZ 66.142 448.722 null]
+/D [41 0 R /XYZ 66.142 449.52 null]
 >>
 endobj
 58 0 obj
@@ -378,7 +378,7 @@ endobj
 endobj
 59 0 obj
 <<
-/D [41 0 R /XYZ 66.142 403.293 null]
+/D [41 0 R /XYZ 66.142 405.23 null]
 >>
 endobj
 60 0 obj
@@ -533,17 +533,17 @@ endobj
 endobj
 84 0 obj
 <<
-/Length1 1821
-/Length2 13160
+/Length1 1853
+/Length2 13536
 /Length3 0
-/Length 14981     
+/Length 15389     
 >>
 [BINARY STREAM]
 endobj
 85 0 obj
 <<
 /Type /FontDescriptor
-/FontName /LAGVWR+CMBX10
+/FontName /NCTQQB+CMBX10
 /Flags 4
 /FontBBox [-56 -250 1164 750]
 /Ascent 694
@@ -552,23 +552,23 @@ endobj
 /ItalicAngle 0
 /StemV 114
 /XHeight 444
-/CharSet (/A/C/D/E/L/P/R/T/a/c/e/fi/four/h/i/k/l/m/n/o/one/p/period/r/s/t/three/two/u/x/y)
+/CharSet (/A/C/D/E/L/P/R/T/a/c/e/fi/five/four/h/i/j/k/l/m/n/o/one/p/period/r/s/t/three/two/u/x/y)
 /FontFile 84 0 R
 >>
 endobj
 86 0 obj
 <<
 /Length1 2059
-/Length2 16118
+/Length2 16211
 /Length3 0
-/Length 18177     
+/Length 18270     
 >>
 [BINARY STREAM]
 endobj
 87 0 obj
 <<
 /Type /FontDescriptor
-/FontName /WITQQT+CMR10
+/FontName /YJQTSQ+CMR10
 /Flags 4
 /FontBBox [-40 -250 1009 750]
 /Ascent 694
@@ -577,7 +577,7 @@ endobj
 /ItalicAngle 0
 /StemV 69
 /XHeight 431
-/CharSet (/C/E/F/L/N/R/T/a/b/c/colon/comma/d/e/f/fi/four/g/h/i/k/l/m/n/o/one/p/parenleft/parenright/period/q/quotedblleft/quotedblright/r/s/semicolon/t/three/two/u/v/w/x/y)
+/CharSet (/C/E/F/L/N/R/T/a/b/c/colon/comma/d/e/f/fi/five/g/h/i/k/l/m/n/o/one/p/parenleft/parenright/period/q/quotedblleft/quotedblright/r/s/semicolon/t/three/two/u/v/w/x/y)
 /FontFile 86 0 R
 >>
 endobj
@@ -757,7 +757,7 @@ endobj
 <<
 /Type /Font
 /Subtype /Type1
-/BaseFont /LAGVWR+CMBX10
+/BaseFont /NCTQQB+CMBX10
 /FontDescriptor 85 0 R
 /FirstChar 12
 /LastChar 121
@@ -891,7 +891,7 @@ endobj
 <<
 /Type /Font
 /Subtype /Type1
-/BaseFont /WITQQT+CMR10
+/BaseFont /YJQTSQ+CMR10
 /FontDescriptor 87 0 R
 /FirstChar 12
 /LastChar 121
@@ -1212,19 +1212,19 @@ endobj
 endobj
 97 0 obj
 <<
-/Names [(Doc-Start) 45 0 R (assumption.1.1.1) 57 0 R (chapter.1) 46 0 R (corollary.1.1.4) 55 0 R (definition.1.1.1) 56 0 R (definition.1.2.1) 70 0 R]
-/Limits [(Doc-Start) (definition.1.2.1)]
+/Names [(Doc-Start) 45 0 R (axiom.1.1.1) 58 0 R (chapter.1) 46 0 R (conjecture.1.1.5) 56 0 R (corollary.1.1.4) 55 0 R (definition.1.1.1) 57 0 R]
+/Limits [(Doc-Start) (definition.1.1.1)]
 >>
 endobj
 98 0 obj
 <<
-/Names [(example.1.1.1) 59 0 R (exercise.1.1.1) 60 0 R (lemma.1.1.3) 54 0 R (lemma.1.2.1) 69 0 R (page.1) 44 0 R (page.2) 67 0 R]
-/Limits [(example.1.1.1) (page.2)]
+/Names [(definition.1.2.1) 70 0 R (example.1.1.1) 60 0 R (lemma.1.1.3) 54 0 R (lemma.1.2.1) 69 0 R (page.1) 44 0 R (page.2) 67 0 R]
+/Limits [(definition.1.2.1) (page.2)]
 >>
 endobj
 99 0 obj
 <<
-/Names [(proposition.1.1.2) 53 0 R (remark.1.1.1) 58 0 R (section.1.1) 48 0 R (section.1.2) 68 0 R (theorem.1.1.1) 50 0 R]
+/Names [(proposition.1.1.2) 53 0 R (remark.1.1.1) 59 0 R (section.1.1) 48 0 R (section.1.2) 68 0 R (theorem.1.1.1) 50 0 R]
 /Limits [(proposition.1.1.2) (theorem.1.1.1)]
 >>
 endobj
@@ -1258,9 +1258,9 @@ endobj
 xref
 0 104
 0000000012 65535 f 
-0000013816 00000 n 
-0000013836 00000 n 
-0000013856 00000 n 
+0000013821 00000 n 
+0000013841 00000 n 
+0000013861 00000 n 
 0000000015 00000 n 
 0000000181 00000 n 
 0000000676 00000 n 
@@ -1298,74 +1298,74 @@ xref
 0000000039 00000 f 
 0000000000 00000 f 
 0000008166 00000 n 
-0000010838 00000 n 
-0000011718 00000 n 
+0000010845 00000 n 
+0000011723 00000 n 
 0000008214 00000 n 
-0000010953 00000 n 
-0000011011 00000 n 
-0000011070 00000 n 
-0000081678 00000 n 
-0000011129 00000 n 
-0000079722 00000 n 
-0000011187 00000 n 
-0000077780 00000 n 
-0000083651 00000 n 
-0000011246 00000 n 
-0000011305 00000 n 
-0000011364 00000 n 
-0000011423 00000 n 
-0000011482 00000 n 
-0000011541 00000 n 
-0000011600 00000 n 
-0000011659 00000 n 
-0000083810 00000 n 
-0000013116 00000 n 
-0000013269 00000 n 
-0000013658 00000 n 
-0000012975 00000 n 
-0000011876 00000 n 
-0000013419 00000 n 
-0000013478 00000 n 
-0000013538 00000 n 
-0000013598 00000 n 
-0000013909 00000 n 
-0000084098 00000 n 
-0000013955 00000 n 
-0000014070 00000 n 
-0000084024 00000 n 
-0000014118 00000 n 
-0000014309 00000 n 
-0000083950 00000 n 
-0000014357 00000 n 
-0000014465 00000 n 
-0000015121 00000 n 
-0000015747 00000 n 
-0000016357 00000 n 
-0000016778 00000 n 
-0000031858 00000 n 
-0000032154 00000 n 
-0000050430 00000 n 
-0000050806 00000 n 
-0000061459 00000 n 
-0000061729 00000 n 
-0000075712 00000 n 
-0000075992 00000 n 
-0000077939 00000 n 
-0000079880 00000 n 
-0000081839 00000 n 
-0000083876 00000 n 
-0000084195 00000 n 
-0000084408 00000 n 
-0000084595 00000 n 
-0000084786 00000 n 
-0000084876 00000 n 
-0000084914 00000 n 
-0000085039 00000 n 
+0000010960 00000 n 
+0000011018 00000 n 
+0000011077 00000 n 
+0000082191 00000 n 
+0000011136 00000 n 
+0000080235 00000 n 
+0000011194 00000 n 
+0000078293 00000 n 
+0000084164 00000 n 
+0000011253 00000 n 
+0000011312 00000 n 
+0000011371 00000 n 
+0000011430 00000 n 
+0000011489 00000 n 
+0000011547 00000 n 
+0000011606 00000 n 
+0000011664 00000 n 
+0000084323 00000 n 
+0000013121 00000 n 
+0000013274 00000 n 
+0000013663 00000 n 
+0000012980 00000 n 
+0000011881 00000 n 
+0000013424 00000 n 
+0000013483 00000 n 
+0000013543 00000 n 
+0000013603 00000 n 
+0000013914 00000 n 
+0000084611 00000 n 
+0000013960 00000 n 
+0000014075 00000 n 
+0000084537 00000 n 
+0000014123 00000 n 
+0000014314 00000 n 
+0000084463 00000 n 
+0000014362 00000 n 
+0000014470 00000 n 
+0000015126 00000 n 
+0000015752 00000 n 
+0000016362 00000 n 
+0000016783 00000 n 
+0000032271 00000 n 
+0000032574 00000 n 
+0000050943 00000 n 
+0000051319 00000 n 
+0000061972 00000 n 
+0000062242 00000 n 
+0000076225 00000 n 
+0000076505 00000 n 
+0000078452 00000 n 
+0000080393 00000 n 
+0000082352 00000 n 
+0000084389 00000 n 
+0000084708 00000 n 
+0000084916 00000 n 
+0000085108 00000 n 
+0000085299 00000 n 
+0000085389 00000 n 
+0000085427 00000 n 
+0000085552 00000 n 
 trailer
 << /Size 104
 /Root 102 0 R
 /Info 103 0 R
  >>
 startxref
-85164
+85677
 %%EOF

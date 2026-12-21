@@ -1,0 +1,58 @@
+\input{regression-test.tex}
+\documentclass[italian,ngerman,english,chapterprefix=true]{kaobook}
+\usepackage[T1]{fontenc}
+\usepackage{babel}
+\usepackage[framed,axiombackground=green!10,conjecturebackground=blue!10]{kaotheorems}
+\usepackage{kaorefs}
+\usepackage[noabbrev]{cleveref}
+\newcommand{\statement}[2]{%
+  \begin{#1}\label{#1:#2}#1 body.\end{#1}%
+}
+\newcommand{\sample}[1]{%
+  \chapter{#1}\label{chap:#1}
+  \section{#1}\label{sec:#1}
+  \begin{figure}[ht]\centering\rule{1cm}{2mm}\caption{#1}\label{fig:#1}\end{figure}
+  \begin{table}[ht]\centering 1, 2, 3\caption{#1}\label{tab:#1}\end{table}
+  \Cref{chap:#1}; \Cref{sec:#1}; \Cref{fig:#1}; \Cref{tab:#1}.
+
+  \contentsname; \listfigurename; \listtablename; \appendixname.
+  \clearpage
+  All nine headings and their references below should use the current
+  language. The first five statements share a counter; the remaining
+  four each start at 1. Conjecture should be blue and axiom green.
+  \statement{theorem}{#1}
+  \statement{lemma}{#1}
+  \statement{proposition}{#1}
+  \statement{corollary}{#1}
+  \statement{conjecture}{#1}
+  \statement{definition}{#1}
+  \statement{axiom}{#1}
+  \statement{example}{#1}
+  \statement{remark}{#1}
+  Compare each reference name and number with its heading, and follow
+  the links to the corresponding statement:
+  \Cref{theorem:#1}; \Cref{lemma:#1}; \Cref{proposition:#1};
+  \Cref{corollary:#1}; \Cref{conjecture:#1}; \Cref{definition:#1};
+  \Cref{axiom:#1}; \Cref{example:#1}; \Cref{remark:#1}.
+
+  Known limitation: cleveref currently has no names for conjecture and
+  axiom, so those two references print question marks instead of names.
+  The Italian example reference also starts with a lowercase letter.
+  These are recorded limitations, not the desired reference formatting.
+
+  The kao reference should also use the current language:
+  \kref{theorem:#1}.
+}
+\begin{document}
+\sample{English}
+\selectlanguage{italian}
+\sample{Italiano}
+\selectlanguage{ngerman}
+\sample{Deutsch}
+\selectlanguage{english}
+\begin{theorem}\label{thm:english}
+  This heading should be English again.
+\end{theorem}
+These references should be English, even for the Italian statement:
+\Cref{thm:english}; \kref{thm:english}; \Cref{theorem:Italiano}.
+\end{document}

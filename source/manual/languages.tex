@@ -1,0 +1,49 @@
+\chapter{Setting the language}
+
+\section{Captions and cross-references}
+Give the languages to the document class so that Babel and packages such as
+\texttt{cleveref} see the same options. The last language is the main one.
+For example, this book starts in English and has an Italian passage:
+\begin{verbatim}
+\documentclass[italian,english,
+  chapterprefix=true]{kaobook}
+\usepackage{babel}
+\usepackage{kaotheorems}
+\usepackage[noabbrev]{cleveref}
+\begin{document}
+\chapter{Measurements}\label{ch:data}
+\begin{otherlanguage}{italian}
+  \section{Risultati}
+  \begin{figure}
+    \centering\rule{1cm}{2mm}
+    \caption{Campione}\label{fig:sample}
+  \end{figure}
+  \Cref{fig:sample}; \Cref{ch:data}.
+\end{otherlanguage}
+\Cref{fig:sample}.
+\end{document}
+\end{verbatim}
+Compile twice. The Italian passage prints ``Figura'' and ``Capitolo''.
+After the environment ends, the same figure reference reads ``Figure''.
+Use \verb|\selectlanguage{italian}| for a switch that lasts until the next
+switch or the end of the current group. When adapting this manual, change
+the language options in \texttt{manual.tex}; \texttt{kaoconfig} already
+loads Babel before the fonts.
+
+Babel sets \verb|\figurename| for figure captions and \verb|\tablename|
+for tables. It also sets the titles of lists such as the table of contents.
+With \texttt{chapterprefix=true} the class prints the chapter name.
+Section headings ordinarily print just a number and your title; the word
+``Section'' in a reference comes from the reference package. Language
+coverage for references can therefore differ from coverage for captions.
+
+\section{Theorem headings}
+The \texttt{kaotheorems} package uses the standard \texttt{keytheorems}
+translations for theorem, lemma, proposition, corollary, conjecture,
+definition, axiom, example, and remark. Headings follow language switches
+in Babel or Polyglossia; missing translations fall back to English.
+On older TeX Live distributions the \texttt{thmtools} compatibility
+backend provides English headings only.
+For example, the same \verb|\begin{theorem}| prints ``Theorem'' in English
+and ``Teorema'' in Italian. Reference names are supplied separately by
+the reference package.

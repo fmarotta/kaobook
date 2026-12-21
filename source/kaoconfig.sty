@@ -11,7 +11,7 @@
 % Fonts
 \RequirePackage{mathtools}% Improved maths, automatically loads amsmath and extends it (we could load amsmath instead); should be loaded before unicode-math
 
-\RequirePackage[english]{babel} % if using babel; must be loaded before newpx. If you use polyglossia, see below. polyglossia must be loaded after fontspec, which is loaded by newpx.
+\RequirePackage{babel} % If using babel. Languages come from the document class options. Must be loaded before new px. If you use polyglossia, see below. polyglossia must be loaded after font spec, which is loaded by newpx.
 
 % Three default setups with Palatino font (taken from the newpx package manual)
 
@@ -45,7 +45,6 @@
 	% ]
 
 	% Set up 3: pdfLaTeX, T1 fonts
-	\RequirePackage[english]{babel} % if using babel
 	\RequirePackage[utf8]{inputenc} % utf8 encoding in the input (.tex) file
 	\RequirePackage[T1]{fontenc} % T1 is active encoding for use in math text
 	% \RequirePackage[type1]{sourcesanspro}% used only by \mathsf, optional
