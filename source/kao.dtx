@@ -438,6 +438,7 @@
 }
 
 % Gray bar
+\RequirePackage[dvipsnames,table]{xcolor} % Set colour options before pgf loads xcolor
 \RequirePackage{pgf}%
 \newcommand*\chapterstylebar{%
 	\renewcommand*{\chapterformat}{%
@@ -1179,7 +1180,6 @@
 %    \begin{macrocode}
 \PassOptionsToPackage{newfloat=true}{minted} % loading minted (without newfloat) screws up our captions, and tcolorbox loads minted...
 \RequirePackage[most]{tcolorbox}
-\RequirePackage[dvipsnames,table]{xcolor} % Colours
 
 \newtcolorbox{kaobox}[1][]{
 	breakable,
