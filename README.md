@@ -15,7 +15,7 @@ The goal is to reach feature parity with the old kaobook version, then try to up
   * [x] image
   * [x] lines
   * [x] plain
-  * [ ] make them work for even pages
+  * [x] make them work for even pages
 * [x] header and footer
 * [x] listing style
 * [x] kaobiblio

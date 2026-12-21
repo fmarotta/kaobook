@@ -33,18 +33,45 @@ title on the next line, and a second rule underneath.
 
 \setchapterstyle{bar}
 \chapter{Shaded heading}
-The number and title should sit on a light gray band. There should be
-no rules left over from the previous style.
+The number and title should begin at the left of the text block. The
+gray band should reach both paper edges, including the wide left margin.
 
-\setchapterstyle{plain}
+\setchapterstyle{kao}
+\chapter{Right-hand heading}
+Compare this heading with the one after the image. Here the number and
+vertical rule should be in the right margin, next to the end of the title.
+
+\KOMAoptions{chapterprefix=true}
 \setchapterimage{example-image-a}
 \chapter{Image heading}
-The letter A is the test image. It should span the top of this page,
-with the chapter title on a shaded band.
+The image and shaded band should reach the left and right paper edges
+on this even page. The chapter prefix and title stay in the text block.
 
 \chapter{After the image}
-The image is for one chapter only. This heading should match the plain
-heading on page 4, with neither the letter A nor a shaded band.
+The image and band should be gone. The restored kao style should put
+the prefix and number together in the right margin.
+
+\chapter{Left-hand heading}
+The prefix and number should now be in the left margin, then the
+vertical rule in the gap, then the title starting at the text block.
+
+\setchapterstyle{lines}
+\chapter{Right-hand rules}
+The lower rule should start at the text block and extend into the right
+margin. Compare its ends with the rule on the facing page.
+
+\chapter{Left-hand rules}
+The lower rule should extend into the left margin and stop at the right
+edge of the text block.
+
+\KOMAoptions{chapterprefix=false}
+\setchapterstyle{kao}
+\chapter{Without a prefix}
+The number should sit just to the right of the vertical rule.
+
+\chapter{Mirrored without a prefix}
+The number should sit just to the left of the rule. The title should
+start at the same left edge as this paragraph.
 
 \textbf{Unknown style.} A misspelled style should produce the class error
 below. This test prints the diagnostic instead of stopping.
