@@ -924,7 +924,6 @@
 				\def\expandafter\noexpand\csname the##1\endcsname{\csname the##1\endcsname}%
 			}%
 		\fi
-		\global\advance\csname c@##1\endcsname\m@ne%
 		\xdef\kao@caption@type{##1}%
 		\protected@xdef\kao@caption@entry{##2}%
 		\protected@xdef\kao@caption@content{##3}%
@@ -941,6 +940,9 @@
 	\egroup%
 	\ifkao@captionused%
 		\def\@captype{\kao@caption@type}%
+		% Keep the caption number available to labels inside the box.
+		% Undo the step only when we are ready to replay the caption.
+		\global\advance\csname c@\@captype\endcsname\m@ne
 		\kao@restorecontinued
 		\ifkao@sidecaption%
 			\ifkao@captionabove%
@@ -1012,7 +1014,6 @@
 			subminipage can have only one \noexpand\caption}%
 		\fi%
 		\hyper@makecurrent{##1}%
-		\global\advance\csname c@##1\endcsname\m@ne%
 		\xdef\kao@subcaption@type{##1}%
 		\protected@xdef\kao@subcaption@entry{##2}%
 		\protected@xdef\kao@subcaption@content{##3}%
@@ -1026,6 +1027,7 @@
 	\egroup%
 	\ifkao@subcaptionused%
 		\def\@captype{\kao@subcaption@type}%
+		\global\advance\csname c@\@captype\endcsname\m@ne
 		\ifkao@subcaptionabove%
 			\latexminipage[\kao@subminipage@alignment]{#2}%
 			\vbox{\capstart%
