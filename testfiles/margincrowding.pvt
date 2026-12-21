@@ -1,0 +1,48 @@
+\input{regression-test.tex}
+\documentclass[twoside,open=any]{kaobook}
+\newcommand{\cluster}{%
+  Same source line.\sidepar{A: first queued note.}%
+  \begin{sidepage}B: boxed material.\end{sidepage}%
+  \sidenote{C: last queued note.}}
+\begin{document}
+\pagelayout{margin}
+\section*{Crowded, default gap}
+\cluster
+
+The right margin should read A, B, C from top to bottom without overlap.
+All three items were requested on one line.
+
+\clearpage
+\section*{Crowded, larger gap}
+\setlength{\marginnotegap}{2\baselineskip}
+\cluster
+
+The left margin should show the same order with two extra lines of
+space between items. A should still be beside its callout.
+
+\vspace{12\baselineskip}
+\noindent Fixed and queued at one anchor.\fixednote{FIXED}\sidepar{QUEUED}
+Here the two words intentionally collide: the gap only separates
+items in the queue.
+
+\clearpage
+\section*{Signed offsets}
+\noindent First line.\\
+Second line.\begin{sidepage}[*-1]UP\end{sidepage}\\
+Third line.\sidepar[2\baselineskip]{DOWN}\\
+Fourth line.\\
+Fifth line.
+
+UP should be beside the first line and DOWN beside the fifth.
+
+\clearpage
+\vspace*{.84\textheight}
+\noindent Near the bottom.\sidepar{Beginning of a long note.\\
+  Line two.\\Line three.\\Line four.\\Line five.\\Line six.\\
+  Line seven.\\Line eight.\\Line nine.\\Line ten.\\End of the long note.}
+Read the margin across the page break: the lines should continue in
+order on the next page, without covering one another.
+
+\newpage
+\noindent The end of the long note should be in this margin.
+\end{document}

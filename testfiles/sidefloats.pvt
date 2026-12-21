@@ -12,7 +12,7 @@ The right margin should contain a black bar with its caption below.
 \vspace{8\baselineskip}
 The table should show its caption above the two values. Its optional
 offset should move it down, never appear as text.
-\begin{sidetable}[12pt]
+\begin{sidetable}[1\baselineskip]
   \caption{First pair}
   \begin{tabular}{lr}Red&12\\Blue&34\end{tabular}
 \end{sidetable}
@@ -21,7 +21,7 @@ offset should move it down, never appear as text.
 \section*{Compatibility aliases}
 The legacy names should produce the same layout in the left margin.
 Check that both counters advance to 2.
-\begin{marginfigure}[6pt]
+\begin{marginfigure}[*0.5]
   \rule{.5\linewidth}{8pt}
   \caption{Shorter bar}
 \end{marginfigure}

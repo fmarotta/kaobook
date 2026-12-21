@@ -518,50 +518,78 @@
 \RequirePackage{scrlayer-notecolumn}
 \RequirePackage{localtoc}
 
+% Offsets are measured in the calling text, before changing the margin font.
+\ExplSyntaxOn
+\cs_new:Npn \kao@voffset #1
+  {
+    \tl_if_blank:nTF {#1} { 0pt }
+      { \tl_if_head_eq_charcode:nNTF {#1} *
+          { \tl_tail:n {#1} \baselineskip } {#1} }
+  }
+\ExplSyntaxOff
+\newlength{\marginnotegap}
+% Append the gap to the queued item so the column accounts for it only
+% when the next item would otherwise come too close. Freeze local settings.
+\newcommand{\kao@queue}[2]{%
+	\ifdim\marginnotegap>\z@
+		\expanded{\noexpand\makenote#1{\unexpanded{#2}\noexpand\par
+			\noexpand\vskip\the\marginnotegap\noexpand\relax}}%
+	\else
+		\makenote#1{#2}%
+	\fi
+}
+% Move the position recorded by scrlayer-notecolumn, not the paragraph.
+\newcommand{\kao@shiftanchor}[2]{%
+	\ifdim\dimexpr\kao@voffset{#1}\relax=\z@
+		#2%
+	\else
+		\ifvmode
+			\edef\kao@savedprevdepth{\the\prevdepth}%
+			\nointerlineskip\vbox to\z@{\kern\dimexpr\kao@voffset{#1}\relax\hbox{#2}\vss}%
+			\prevdepth=\kao@savedprevdepth\relax
+		\else
+			\raisebox{-\dimexpr\kao@voffset{#1}\relax}[0pt][0pt]{#2}%
+		\fi
+	\fi
+}
 \NewDocumentCommand{\sidetoc}{}{%
 	\marklocaltoc%
 	\ifvmode%
-		\vbox{\hbox{\raisebox{\baselineskip}{\makenote{\printlocaltoc\thelocaltoc}}}}%
+		\vbox{\hbox{\raisebox{\baselineskip}{\kao@queue{}{\printlocaltoc\thelocaltoc}}}}%
 		\vskip-\dimexpr\baselineskip+\parskip\relax%
 	\else%
 		\@bsphack%
-		\raisebox{\baselineskip}{\makenote{\printlocaltoc\thelocaltoc}}%
+		\raisebox{\baselineskip}{\kao@queue{}{\printlocaltoc\thelocaltoc}}%
 		\@esphack%
 	\fi%
 }
 
 %% If issued in vmode, align the note with the next paragraph
-\NewDocumentCommand{\sidepar}{m}{%
+\NewDocumentCommand{\sidepar}{O{0pt} m}{%
 	\@bsphack%
 	\ifvmode%
-		\vskip\the\parskip\vbox{}\makenote{#1}\vskip-\dimexpr\baselineskip+\parskip\relax%
+		\vskip\the\parskip\vbox{}\kao@shiftanchor{#1}{\kao@queue{}{#2}}\vskip-\dimexpr\baselineskip+\parskip\relax%
 	\else%
-		\makenote{#1}%
+		\kao@shiftanchor{#1}{\kao@queue{}{#2}}%
 	\fi%
 	\@esphack%
 }
 
 \NewDocumentEnvironment{sidefigure}{O{0sp} b}{%
 	\@bsphack%
-	\setlength{\@tempdima}{\dimexpr\baselineskip+\parskip+#1}
-	\vspace{\@tempdima}%
-	\begin{sidepage}%
+	\begin{sidepage}[#1]%
 		\def\@captype{figure}%
 		#2%
 	\end{sidepage}%
-	\vspace{-\@tempdima}%
 	\@esphack%
 }{}
 
 \NewDocumentEnvironment{sidetable}{O{0sp} b}{%
 	\@bsphack%
-	\setlength{\@tempdima}{\dimexpr\baselineskip+\parskip+#1}
-	\vspace{\@tempdima}%
-	\begin{sidepage}%
+	\begin{sidepage}[#1]%
 		\def\@captype{table}%
 		#2%
 	\end{sidepage}%
-	\vspace{-\@tempdima}%
 	\@esphack%
 }{}
 
@@ -590,15 +618,15 @@
 	\end{table}%
 }
 
-\NewDocumentEnvironment{sidelstlisting}{}{%
-	\begin{sidepage}%
+\NewDocumentEnvironment{sidelstlisting}{O{0pt}}{%
+	\begin{sidepage}[#1]%
 	\def\@captype{lstlisting}%
 }{%
 	\end{sidepage}%
 }
 
-\NewDocumentEnvironment{sidelisting}{}{%
-	\begin{sidepage}%
+\NewDocumentEnvironment{sidelisting}{O{0pt}}{%
+	\begin{sidepage}[#1]%
 	\def\@captype{listing}%
 }{%
 	\end{sidepage}%
@@ -619,7 +647,8 @@
 \setcounter{kao@sidepage@in}{0}
 \setcounter{kao@sidepage@out}{0}
 \newsavebox{\@kao@sidebox}
-\NewDocumentEnvironment{sidepage}{}{%
+\NewDocumentEnvironment{sidepage}{O{0pt}}{%
+	\edef\kao@sidepageoffset{\the\dimexpr\kao@voffset{#1}\relax}%
 	\stepcounter{kao@sidepage@in}%
 	\global\expandafter\newsavebox\csname kao@sidepage\thekao@sidepage@in\endcsname%
 	\begin{lrbox}{\@kao@sidebox}%
@@ -629,7 +658,7 @@
 	\end{latexminipage}%
 	\end{lrbox}%
 	\global\expandafter\setbox\csname kao@sidepage\thekao@sidepage@in\endcsname\box\the\@kao@sidebox%
-	\makenote*{\stepcounter{kao@sidepage@out}\usebox{\csname kao@sidepage\thekao@sidepage@out\endcsname}}%
+	\kao@shiftanchor{\kao@sidepageoffset}{\kao@queue{*}{\stepcounter{kao@sidepage@out}\usebox{\csname kao@sidepage\thekao@sidepage@out\endcsname}}}%
 }
 
 \newcounter{sidenote}[chapter]
@@ -1030,17 +1059,9 @@
 			\setlength{\kao@fixednote@hoffset}{\dimexpr-\zposx{kao@fixednote@\thekao@fixednote@counter}sp+1in+\hoffset+\evensidemargin-\marginparsep-\marginparwidth\relax}%
 		}%
 	\fi%
-	\makebox[0pt][l]{\raisebox{-\kao@voffset{#1}}[0pt][0pt]{\hspace*{\kao@fixednote@hoffset}\parbox[#2]{\marginparwidth}{#3}}}%
+	\makebox[0pt][l]{\raisebox{-\dimexpr\kao@voffset{#1}\relax}[0pt][0pt]{\hspace*{\kao@fixednote@hoffset}\parbox[#2]{\marginparwidth}{#3}}}%
 	\zrefused{kao@fixednote@\thekao@fixednote@counter}%
 	\stepcounter{kao@fixednote@counter}%
-}
-% Inspired by snotez's \sidenote
-\def\kao@voffset#1{%
-	\expandafter\ifx\@car#1\@nil*%
-		\@cdr#1\@nil\baselineskip%
-	\else%
-		#1%
-	\fi%
 }
 
 %% minted: KOMAScript is only compatible with newfloat=true, according to minted documentation. We pass this option before loading tcolorbox, since tcolorbox loads minted.
