@@ -11,9 +11,11 @@
 % Fonts
 \RequirePackage{mathtools}% Improved maths, automatically loads amsmath and extends it (we could load amsmath instead); should be loaded before unicode-math
 
-\RequirePackage{babel} % If using babel. Languages come from the document class options. Must be loaded before new px. If you use polyglossia, see below. polyglossia must be loaded after font spec, which is loaded by newpx.
-
-% Three default setups with Palatino font (taken from the newpx package manual)
+\RequirePackage{babel} % Both engines use the languages specified in manual.tex.
+\RequirePackage{iftex}
+\ifLuaTeX
+	% Alternative Palatino setups from the newpx package manual.
+	% Use one of these in place of the active LuaLaTeX setup below.
 
 	% % Set up 1: LuaLaTeX, T1 math fonts, mathalpha
 	% \RequirePackage[T1]{fontenc} % T1 is active encoding for use in math text
@@ -44,24 +46,32 @@
 	% 	StylisticSet=01
 	% ]
 
-	% Set up 3: pdfLaTeX, T1 fonts
+	\RequirePackage{unicode-math}
+	\setmainfont{TeX Gyre Pagella}
+	\setmathfont{texgyrepagella-math.otf}
+	\RequirePackage{classico}
+	\setmonofont{DejaVu Sans Mono}[Scale=.85]
+\else
 	\RequirePackage[utf8]{inputenc} % utf8 encoding in the input (.tex) file
 	\RequirePackage[T1]{fontenc} % T1 is active encoding for use in math text
 	% \RequirePackage[type1]{sourcesanspro}% used only by \mathsf, optional
 	\RequirePackage{amssymb} % additional maths symbols (alternative to unicode-math), must be loaded before newpx
-	\RequirePackage[no-math,amsthm,helvratio=.93,theoremfont,trueslanted,largesc,p]{newpx}
-	% Fontspec will be loaded so that Opentype text fonts may be loaded
-	\linespread{1.07}
+	\IfFileExists{newpx.sty}{%
+		\RequirePackage[no-math,amsthm,helvratio=.93,theoremfont,trueslanted,largesc,p]{newpx}
+	}{% Earlier TeX Live releases have separate text and math packages.
+		\RequirePackage{amsthm}
+		\RequirePackage{newpxtext}
+		\RequirePackage{newpxmath}
+	}
 	\RequirePackage{bm} % use \bm (alternative to unicode-math)
 	\let\mathbf\bm%
 	\let\symbf\bm%
 	\RequirePackage{classico} % sans-serif font: URW classico
 	\RequirePackage[scaled=0.85]{DejaVuSansMono} % Monospace font
 	\RequirePackage[cal=stixplain,scr=stixtwofancy,bb=px]{mathalpha} % Mathscr from STIX
-	\RequirePackage{morewrites}% because we are not using lualatex
-
-% \RequirePackage{polyglossia}% must load after fontspec, if using polyglossia
-% \setmainlanguage{english}
+	\RequirePackage{morewrites}
+\fi
+\linespread{1.07}
 
 \addtokomafont{disposition}{\rmfamily}
 \addtokomafont{part}{\normalfont\scshape\bfseries}
