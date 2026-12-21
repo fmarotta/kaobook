@@ -6,6 +6,8 @@ on:
   pull_request:
     branches: [ctan]
   workflow_dispatch:
+  schedule:
+    - cron: '17 4 1 * *' # First day of each month, UTC
 
 permissions:
   contents: read
@@ -20,20 +22,21 @@ defaults:
 
 jobs:
   regression:
-    name: Regression tests (TeX Live 2026)
+    name: Regression tests (TeX Live latest)
     runs-on: ubuntu-latest
     timeout-minutes: 30
-    # PDF expectations depend on the exact engine, packages and fonts.
-    container: &tl2026 ghcr.io/xu-cheng/texlive-debian@sha256:78ac2204b8df113aca0561e8f173ad5b89ee51e90795173d2fe9bcf0fbce162e
+    container: ghcr.io/xu-cheng/texlive-debian:latest
     steps:
-      - &checkout
-        uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
         with:
           persist-credentials: false
+          # Scheduled workflows start on the default branch.
+          ref: ${{ github.event_name == 'schedule' && 'ctan' || github.sha }}
+      - run: pdflatex --version
       - run: l3build check -q
       - name: Save regression diagnostics
         if: failure()
-        uses: &upload actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
           name: regression-diagnostics
           path: |
@@ -43,84 +46,94 @@ jobs:
             !build/test/*.pdftex.pdf
           retention-days: 7
 
-  install:
-    name: Install and typeset (TeX Live ${{ matrix.year }})
+  compatibility:
+    if: github.event_name != 'schedule'
+    name: Install and build docs (TL ${{ matrix.year }}, ${{ matrix.engine }})
     runs-on: ubuntu-latest
-    timeout-minutes: 20
+    timeout-minutes: 35
     strategy:
       fail-fast: false
       matrix:
+        engine: [pdflatex, lualatex]
+        year: [2022, 2023, 2024, 2025, 2026]
         include:
           - year: 2026
-            image: *tl2026
+            image: ghcr.io/xu-cheng/texlive-debian@sha256:78ac2204b8df113aca0561e8f173ad5b89ee51e90795173d2fe9bcf0fbce162e
           - year: 2025
-            image: texlive/texlive:TL2025-historic@sha256:3d914d7a71f700f1f77a6f4a4b357f05254218befd0e2c3fed14e872475f63c5
+            image: ghcr.io/xu-cheng/texlive-historic-debian:2025@sha256:d3e42adc0c8d84bc913bfc33571feaf7037616260a771bb6f027504661568bf6
           - year: 2024
-            image: texlive/texlive:TL2024-historic@sha256:01213ad4d19f38646e6d82dc680075f2bf0892af26cd96d950a9b15c0e43ec00
+            image: ghcr.io/xu-cheng/texlive-historic-debian:2024@sha256:608a158f476de2fc7f49969298f194afe634ed0eae51d8fd1f8cc41cb94c7a12
           - year: 2023
             image: texlive/texlive:TL2023-historic@sha256:2cfb95b6389a7a7c7912f8b9f834950fe9389437d2f24eb899fe48ecbe0b51a9
           - year: 2022
             image: texlive/texlive:TL2022-historic@sha256:f8890035b91886f7f1e4db113a51e2253af9cc8ed7ff5d586961f7ce69be1d38
     container: ${{ matrix.image }}
+    env:
+      KAO_DOC_ENGINE: ${{ matrix.engine }}
     steps:
-      - *checkout
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
       - name: Test the installed bundle outside the source tree
         run: |
           export TEXMFHOME="$RUNNER_TEMP/texmf"
           l3build install --texmfhome "$TEXMFHOME"
           mkdir -p build/smoke
           cd build/smoke
-          for file in kaobook.cls localtoc.sty kaobiblio.sty kaorefs.sty kaotheorems.sty; do
+          for file in kaobook.cls kaohandt.cls kaoreprt.cls localtoc.sty kaobiblio.sty kaorefs.sty kaotheorems.sty; do
             test "$(kpsewhich "$file")" = "$TEXMFHOME/tex/latex/kao/$file"
           done
           for example in pagelayout captions footnotes kaotheorems kaotheorems-framed; do
             for pass in 1 2; do
-              pdflatex -halt-on-error -file-line-error -interaction=batchmode \
+              "$KAO_DOC_ENGINE" -halt-on-error -file-line-error -interaction=batchmode \
                 "$GITHUB_WORKSPACE/testfiles/$example.pvt" || { tail -80 "$example.log"; exit 1; }
             done
             test -s "$example.pdf"
           done
           backend=keytheorems
-          if (( ${{ matrix.year }} < 2024 )); then backend=thmtools; fi
+          # kaotheorems needs the June 2025 format for keytheorems.
+          if (( ${{ matrix.year }} < 2025 )); then backend=thmtools; fi
           for example in kaotheorems kaotheorems-framed; do
             grep -q "^Package: $backend " "$example.log"
           done
-      - name: Save installation diagnostics
-        if: failure()
-        uses: *upload
-        with:
-          name: install-diagnostics-${{ matrix.year }}
-          path: |
-            build/smoke/*.log
-            build/unpacked/*.log
-          retention-days: 7
-
-  docs:
-    name: Manual and package documentation (TeX Live 2026)
-    runs-on: ubuntu-latest
-    timeout-minutes: 30
-    container: *tl2026
-    steps:
-      - *checkout
       - name: Install the manual's Classico font
-        run: tlmgr --repository https://mirror.ctan.org/systems/texlive/tlcontrib install classico
+        # Historic tlmgr releases cannot install from a newer repository.
+        run: |
+          export TEXMFHOME="$RUNNER_TEMP/fonts"
+          mkdir -p "$TEXMFHOME"
+          cd "$RUNNER_TEMP"
+          curl -fsSL --retry 3 -o classico.tar.xz \
+            https://mirror.ctan.org/systems/texlive/tlcontrib/archive/classico.tar.xz
+          echo '3a8b5710ccd730ff0cf5708d3a2b176d4ac6fed8957a7c176a5445832518ba9b  classico.tar.xz' | sha256sum -c -
+          python3 -m tarfile -e classico.tar.xz "$TEXMFHOME"
+          updmap-user --enable Map=classico.map
+          echo "TEXMFHOME=$TEXMFHOME" >> "$GITHUB_ENV"
       - name: Typeset the manual and all documented sources
         run: |
           l3build doc
           for source in source/*.dtx source/manual.tex; do
             name=$(basename "$source")
             test -s "build/doc/${name%.*}.pdf"
+            grep -q "This is ${{ matrix.engine == 'lualatex' && 'LuaHBTeX' || 'pdfTeX' }}" "build/doc/${name%.*}.log"
+            if grep -F 'There were undefined references' "build/doc/${name%.*}.log"; then
+              echo "Unresolved references in $source"
+              exit 1
+            fi
           done
       - name: Save documentation
-        uses: *upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: documentation
+          name: documentation-${{ matrix.year }}-${{ matrix.engine }}
           path: build/doc/*.pdf
           if-no-files-found: error
       - name: Save typesetting logs
         if: failure()
-        uses: *upload
+        uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
         with:
-          name: documentation-diagnostics
-          path: build/doc/*.log
+          name: diagnostics-${{ matrix.year }}-${{ matrix.engine }}
+          path: |
+            build/smoke/*.log
+            build/unpacked/*.log
+            build/doc/*.log
+            build/doc/*.blg
           retention-days: 7

@@ -37,7 +37,7 @@ The goal is to reach feature parity with the old kaobook version, then try to up
   * [ ] Add exercise
 * [x] pdf bookmarks
 * [x] kaorefs
-* [ ] special environments
+* [x] special environments
   * [x] subcaption
     * kaominipages less than fullwidth are ugly, one needs to manually center them (e.g. `\hspace*{.25\linewidth}\begin{kaominipage}[b]{.5\linewidth}`)... however it's easy enough to wrap the kaominipage in a latexminipage and use `\centering`
     * see testfiles for recipies about top/bottom/mixed alignment
@@ -51,10 +51,10 @@ The goal is to reach feature parity with the old kaobook version, then try to up
 * [x] `kaohandt` — handouts based on `scrartcl`
 * [x] `kaoreprt` — lightweight reports based on `scrreprt`
 * [x] non-english languages
-* [ ] CI improvements
-  * [ ] run regression tests for texlive latest
-  * [ ] check package installation and manual compilation in the past 5 texlives
-  * [ ] build with pdflatex AND lualatex
+* [x] CI improvements
+  * [x] run regression tests for texlive latest
+  * [x] check package installation and manual compilation in the past 5 texlives
+  * [x] build with pdflatex AND lualatex
 
 * [ ] we have redefined the `\@float` environment to provide our own caption style; in the original kaobook we used the floatrow package. Explore the tradeoffs of the approaches.
   * [ ] the manual should make it clear that you can achieve almost everything that floatrow offers with raw KOMAScript.
