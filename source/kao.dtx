@@ -167,6 +167,9 @@
 \setlist[description]{noitemsep}
 
 %% Footnotes setup
+% Older zref-abspage defines abspage unconditionally; perpage reuses it
+% if it already exists. Load in this order even when kaorefs comes later.
+\RequirePackage{zref-abspage}
 \RequirePackage{perpage}
 \counterwithout{footnote}{chapter}%% Prevent first footnote to start from 2 together with makeperpage
 \MakePerPage{footnote}

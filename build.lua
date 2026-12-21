@@ -14,8 +14,10 @@ sourcefiledir = "./source"
 sourcefiles = {"*.dtx", "*.ins", "*.tex", "*.sty", "manual"}
 -- files that should be typeset as pdf
 typesetfiles = {"*.dtx", "*.tex"}
-typesetopts = "-shell-escape"
--- typesetexe = "lualatex"
+typesetopts = "-shell-escape -halt-on-error -interaction=nonstopmode"
+typesetexe = os.getenv("KAO_DOC_ENGINE") or "pdflatex"
+assert(typesetexe == "pdflatex" or typesetexe == "lualatex",
+  "KAO_DOC_ENGINE must be pdflatex or lualatex")
 -- number of runs for typesetting (we need 3 to get the labels and notecolumns right)
 typesetruns = 3
 

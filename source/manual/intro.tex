@@ -183,6 +183,9 @@ pdflatex -shell-escape manual # Compile template again
 \end{mintedplain}
 
 For the masterpiece above, \texttt{pdflatex} alone will do.
+If you prefer Lua\LaTeX, substitute \texttt{lualatex} for
+\texttt{pdflatex} throughout. Have a look at \kaoconfig\ to see
+how I managed to change the fonts without translating the book.
 The extra commands are for the lists and the bibliography, and shell
 escape is for the code examples. Enable it only for sources you trust.
 You may need to compile the template some more times in order for some

@@ -241,7 +241,12 @@ sub makenlo2nls {
 \end{mintedplain}
 
 To compile this very book from the repository, run
-\verb|l3build doc manual| in the top directory. This also extracts
+the following in the top directory, choosing one of the two lines:
+\begin{mintedplain}{bash}
+l3build doc manual                         # pdfLaTeX
+KAO_DOC_ENGINE=lualatex l3build doc manual # LuaLaTeX
+\end{mintedplain}
+This also extracts
 the classes and packages from the documented sources. You will need
 the Classico font (available from TLContrib), as well as the usual
 assortment of \TeX\ Live packages.

@@ -106,7 +106,7 @@
 % \item[abbrev] \kref[abbrev]{intro}
 % \item[no link] \kref*{intro}
 % \item[range] \kref{intro,impl}
-% \item[mixed] \kreff{intro,lisa,impl,conclusion}
+% \item[mixed] \kref{intro,lisa,impl,conclusion}
 % \item[just title] \kref[noname,ref=title]{intro}
 % \item[plain zvref] \zvref[abbrev]{lisa}
 % \end{description}
@@ -118,6 +118,12 @@
 \RequirePackage{zref-vario} % Loads varioref, which should be loaded before hyperref (but it seems to work fine even if I load it after)
 \RequirePackage{zref-titleref} % similar to \nameref (which is part of hyperref), but integrates better with zref-clever
 \RequirePackage{zref-clever}
+% Before the June 2023 LaTeX label hook, zref-clever needed an explicit
+% \zlabel. Use nameref's hook for ordinary labels on these formats.
+\IfFormatAtLeastTF{2023-06-01}{}{%
+	\RequirePackage{nameref}%
+	\g@addto@macro\label@hook{\expandafter\zlabel\expandafter{\label@name}}%
+}
 %    \end{macrocode}
 % \end{macro}
 

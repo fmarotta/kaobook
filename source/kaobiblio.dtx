@@ -26,7 +26,7 @@
 %</kaobiblio>
 %<*driver>
 \documentclass{ltxdoc}
-\usepackage[citestyle=numeric-comp,addspace=false]{kaobiblio}
+\usepackage[citestyle=numeric-comp,addspace=false,citecounter=false]{kaobiblio}
 \addbibresource{../../testfiles/test.bib}
 \kaobibliocleanup
 \usepackage[italian]{babel}
@@ -350,7 +350,7 @@
 
 
 % \begin{macro}{linkeverything}
-% In biblatex, when citing with the style authoryear or using \textcite, only the year is linked to the reference in the bibliography.
+% In biblatex, when citing with the style authoryear or using |\textcite|, only the year is linked to the reference in the bibliography.
 % Despite the arguments of one of the mantainers of the biblatex package (https://github.com/plk/biblatex/issues/428), some users think that in the author* style the author name should be a link as well.
 % The `linkeverything' option provides an easy way to activate this behaviour.
 %    \begin{macrocode}

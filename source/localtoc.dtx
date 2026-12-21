@@ -267,6 +267,8 @@
 	\edef\oldtocdepth{\value{tocdepth}}%
 	\setcounter{tocdepth}{\thelocaltocdepth}%
 	\renewcommand\@starttoc[1]{%
+		% Older tocbasic uses \addvspace even for the first entry.
+		\IfPackageAtLeastTF{tocbasic}{2025/01/01}{}{\par}%
 		\@input{\jobname.##1}%
 		\@nobreakfalse%
 	}%
