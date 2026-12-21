@@ -34,6 +34,7 @@ The files created by ‘unpacking’ the package sources. This typically include
 
 * kaobook.cls 
 * kaohandt.cls 
+* kaoreprt.cls
 
 
 ## TDS manifest

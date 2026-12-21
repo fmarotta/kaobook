@@ -29,28 +29,32 @@ The goal is to reach feature parity with the old kaobook version, then try to up
   * [x] sidelisting
   * [x] sidepage
   * [x] sidecite
-* [x] sidecaption
+* [ ] sidecaption
   * [x] `\captionabove`, `\captionbelow`, and `\captionbeside` override the kao default
+  * [ ] assess caption and subcaption packages compatibility
 * [x] boxes
-* [x] theorem environments
+* [ ] theorem environments
+  * [ ] Add exercise
 * [x] pdf bookmarks
 * [x] kaorefs
 * [ ] special environments
   * [x] subcaption
     * kaominipages less than fullwidth are ugly, one needs to manually center them (e.g. `\hspace*{.25\linewidth}\begin{kaominipage}[b]{.5\linewidth}`)... however it's easy enough to wrap the kaominipage in a latexminipage and use `\centering`
-    * alignment "t" aligns everything (includnig the sidecaption) to the baseline of the graphics, alignment "b" aligns everything to the bottom of the captions. to align everything to the very top, is an unsolved problem.
+    * see testfiles for recipies about top/bottom/mixed alignment
   * [x] wrapfig
   * [x] longtable
   * [x] rotating
   * [x] minted
     * wrap the minted environment in a vbox to align the caption to bottom, otherwise it's stuck at the baseline of the first line. caption above (the default in kaobook) works seamlessly.
   * [x] lstlisting
-  * [ ] condinuedfloat (this is from subfig or subcaption package, we should consider reimplementing it)
-* [ ] kaohandt
-* [ ] kaoreprt
-* [ ] non-english languages
-
-### Ideas
+  * [x] condinuedfloat (this is from subfig or subcaption package, we should consider reimplementing it)
+* [x] `kaohandt` — handouts based on `scrartcl`
+* [x] `kaoreprt` — lightweight reports based on `scrreprt`
+* [x] non-english languages
+* [ ] CI improvements
+  * [ ] run regression tests for texlive latest
+  * [ ] check package installation and manual compilation in the past 5 texlives
+  * [ ] build with pdflatex AND lualatex
 
 * [ ] we have redefined the `\@float` environment to provide our own caption style; in the original kaobook we used the floatrow package. Explore the tradeoffs of the approaches.
   * [ ] the manual should make it clear that you can achieve almost everything that floatrow offers with raw KOMAScript.

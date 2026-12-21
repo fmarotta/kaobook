@@ -9,7 +9,7 @@ Edit the sources, not the generated files. The class lives in [`source/kao.dtx`]
 Run commands from the repository root. If you don't have a local TeX Live distribution, use its docker image:
 
 ```sh
-docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
+docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e TEXMFHOME=/tmp/texmf \
   -v "$PWD:/work" -w /work \
   texlive/texlive:latest \
   l3build
@@ -24,6 +24,11 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp \
 | `l3build install` | Installs into the current TeX environment's local tree. This is optional; the tests do not need an installed copy. |
 
 For release tagging, [`build.lua`](build.lua) expects a three-part version and a `YYYY/MM/DD` date (for example, `l3build tag --date 2025/10/05 v1.2.3`). CTAN release preparation is still in progress.
+
+The `minted` fixture runs the highlighter. The pinned image includes
+`latexminted` and Pygments and uses TeX Live's restricted shell escape.
+For a standalone check on TeX Live 2022 or 2023, minted 2 needs
+`pygmentize` and `pdflatex -shell-escape`.
 
 ## Write a regression test
 

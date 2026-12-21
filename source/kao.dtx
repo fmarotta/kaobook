@@ -18,12 +18,14 @@
 %<*driver>
 \ProvidesFile{kao.dtx}
 %</driver>
-%<kaobook>\NeedsTeXFormat{LaTeX2e}[2018/01/01]
+%<kaobook|kaohandt|kaoreprt>\NeedsTeXFormat{LaTeX2e}[2018/01/01]
 %<kaobook>\ProvidesClass{kaobook}
-%<*kaobook>
+%<kaohandt>\ProvidesClass{kaohandt}
+%<kaoreprt>\ProvidesClass{kaoreprt}
+%<*kaobook|kaohandt|kaoreprt>
     [2025/12/18 v0.1.0 kaotex]
 
-%</kaobook>
+%</kaobook|kaohandt|kaoreprt>
 %<*driver>
 \documentclass{ltxdoc}
 \usepackage{blindtext}
@@ -92,8 +94,21 @@
 %
 % kaobook loads scrbook with some default options.
 % Options passed to kaobook are automatically passed to scrbook and override the defaults.
+% For a handout use |\documentclass{kaohandt}| (scrartcl); for a report
+% with chapters use |\documentclass{kaoreprt}| (scrreprt). Both start
+% with the kao margin layout and running heads. Use |\marginpar| for
+% margin material, or |\pagelayout{default}| for a wider text block.
 %
 % \iffalse
+%<kaohandt>\def\kao@baseclass{scrartcl}
+%<kaoreprt>\def\kao@baseclass{scrreprt}
+%<*kaohandt|kaoreprt>
+\PassOptionsToClass{DIV=9,fontsize=10pt,numbers=noenddot,parskip=half}{\kao@baseclass}
+\DeclareOption*{\PassOptionsToClass{\CurrentOption}{\kao@baseclass}}
+\ProcessOptions\relax
+\LoadClass{\kao@baseclass}
+%</kaohandt|kaoreprt>
+%<*kaobook>
 %% Set the default options concerning page geometry and layout
 \PassOptionsToClass{DIV=9}{scrbook}
 \PassOptionsToClass{captions=nooneline}{scrbook}
@@ -183,6 +198,8 @@
 
 % \begin{macro}{\pagelayout}
 %    \begin{macrocode}
+%</kaobook>
+\edef\kao@classname{\@currname}
 \ExplSyntaxOn
 \NewDocumentCommand{\pagelayout}{m}{
 	\str_case_e:nnF {#1}
@@ -190,7 +207,7 @@
 			{default}{\defaultlayout}
 			{margin}{\marginlayout}
 		}
-		{\ClassError{kaobook}{Unknown~page~layout~`#1'}{Use~default~or~margin.}}
+		{\ClassError{\kao@classname}{Unknown~page~layout~`#1'}{Use~default~or~margin.}}
 }
 \ExplSyntaxOff
 
@@ -207,7 +224,7 @@
 	\addtolength{\textheight}{\footskip}%
 	\activateareas%
 %% Side effects of default layout
-	\kaosidecaptionfalse%
+%<kaobook>	\kaosidecaptionfalse%
 }
 %    \end{macrocode}
 % Some considerations about the |\marginlayout| macro.
@@ -238,11 +255,13 @@
 	\addtolength{\marginparsep}{.01\textwidth}%
 	\addtolength{\evensidemargin}{.20\textwidth}%
 	\addtolength{\textwidth}{-.20\textwidth}%
+%<*kaobook>
 	\renewcommand{\coverpageleftmargin}{\dimexpr\hoffset+2in+\oddsidemargin\relax}%
 	\renewcommand{\coverpagerightmargin}{\dimexpr\paperwidth-1in-\hoffset-\oddsidemargin-\textwidth\relax}%
+%</kaobook>
 	\activateareas%
 %% Now the side effects
-	\kaosidecaptiontrue%
+%<kaobook>	\kaosidecaptiontrue%
 }
 %    \end{macrocode}
 % \end{macro}
@@ -282,6 +301,13 @@
 }
 %%
 % \pagestyle{kaoheadings}
+%<*kaohandt|kaoreprt>
+\pagelayout{margin}
+%<kaohandt>\automark{section}
+%<kaoreprt>\automark{chapter}
+\pagestyle{kaoheadings}
+%</kaohandt|kaoreprt>
+%<*kaobook>
 \renewcommand*\chapterpagestyle{plain.kaoheadings}
 \renewcommand*\partpagestyle{plain.kaoheadings}
 \renewcommand*\indexpagestyle{plain.kaoheadings}
@@ -1526,6 +1552,7 @@
 \newcommand{\monthyear}{\ifcase\month\or January\or February\or March\or 
 April\or May\or June\or July\or August\or September\or October\or 
 November\or December\fi\space\number\year}
+%</kaobook>
 % \fi
 
 % \section{Stopping eventually}
