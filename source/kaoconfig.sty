@@ -103,6 +103,9 @@
 % Load the bibliography package
 \usepackage{kaobiblio}
 \addbibresource{../../testfiles/test.bib} % Bibliography file
+\RenewDocumentCommand{\kaobibliomarginwrapper}{s o m}{%
+	\IfValueTF{#2}{\sidepar[#2]{#3}}{\sidepar{#3}}%
+}
 
 \graphicspath{{../../testfiles/}} % Paths in which to look for images
 
