@@ -1,87 +1,163 @@
 # kaobook
 
-For build instructions and code conventions, see [Contributing to kaobook](CONTRIBUTING.md).
+`kaobook` is a LaTeX class for typesetting books with a wide outer margin.
+The idea is to put a note, a reference or a small illustration right next
+to the passage it belongs to. Should you happen to have a figure which is
+too large for the text, you can borrow the margin back.
 
-## Roadmap
+Here is a short book. In fact, most of it is in the margin.
 
-The goal is to reach feature parity with the old kaobook version, then try to upload the package to CTAN.
+```latex
+\documentclass[english]{kaobook}
+\usepackage{babel}
 
-* [x] page layout with typearea
-  * [x] widepar
-  * [x] widefigure
-  * [x] widetable
-* [x] chapterformat
-  * [x] kao signature
-  * [x] image
-  * [x] lines
-  * [x] plain
-  * [x] make them work for even pages
-* [x] header and footer
-* [x] listing style
-* [x] kaobiblio
-* [x] localtoc
-* [x] margin stuff
-  * [x] sidepar
-  * [x] sidenote
-  * [x] sidetoc
-  * [x] sidefigure
-  * [x] sidetable
-  * [x] sidelisting
-  * [x] sidepage
-  * [x] sidecite
-* [ ] sidecaption
-  * [x] `\captionabove`, `\captionbelow`, and `\captionbeside` override the kao default
-  * [ ] assess caption and subcaption packages compatibility
-* [x] boxes
-* [ ] theorem environments
-  * [ ] Add exercise
-* [x] pdf bookmarks
-* [x] kaorefs
-* [x] special environments
-  * [x] subcaption
-    * kaominipages less than fullwidth are ugly, one needs to manually center them (e.g. `\hspace*{.25\linewidth}\begin{kaominipage}[b]{.5\linewidth}`)... however it's easy enough to wrap the kaominipage in a latexminipage and use `\centering`
-    * see testfiles for recipies about top/bottom/mixed alignment
-  * [x] wrapfig
-  * [x] longtable
-  * [x] rotating
-  * [x] minted
-    * wrap the minted environment in a vbox to align the caption to bottom, otherwise it's stuck at the baseline of the first line. caption above (the default in kaobook) works seamlessly.
-  * [x] lstlisting
-  * [x] condinuedfloat (this is from subfig or subcaption package, we should consider reimplementing it)
-* [x] `kaohandt` — handouts based on `scrartcl`
-* [x] `kaoreprt` — lightweight reports based on `scrreprt`
-* [x] non-english languages
-* [x] CI improvements
-  * [x] run regression tests for texlive latest
-  * [x] check package installation and manual compilation in the past 5 texlives
-  * [x] build with pdflatex AND lualatex
+\begin{document}
+\mainmatter
+\chapter{My Masterpiece}
+\sidetoc
 
-* [ ] we have redefined the `\@float` environment to provide our own caption style; in the original kaobook we used the floatrow package. Explore the tradeoffs of the approaches.
-  * [ ] the manual should make it clear that you can achieve almost everything that floatrow offers with raw KOMAScript.
-  * [ ] because we use a minipage, we can put footnotes inside floats (normally a floatrow feature I guess)
-  * [ ] I thought the only thing we lack is the H option, but actually we have figure- and table-!!! I redefined minipage to customize their caption.
-  * [ ] Maybe the only missing feature is the float row, where you have many floats in a row.
-* [ ] separate package for margin material with the following interface
-  * `\sidepar{<text>}` uses notecolumn: it floats and it breaks across pages
-  * `\sidepar*{<text>}` uses marginpar: it floats but does not break (consider also the marginfit package)
-  * `\sidepar[<offset>]{<text>}` uses marginnote: its position is fixed
-* [ ] prevent side citations to break (https://github.com/fmarotta/kaobook/pull/306#issuecomment-3689017924)
-* [ ] consider extending the marginpar layer beyond textheight, to emulate marginpar
-* [ ] the footmisc documentation discusses the limitations of marginpar, compare with makenote.
-* [ ] automatic detection of floating environments (through `\if@minipage`, see ltfloat.dtx in standard LaTeX) and use of the fixed version of `\sidenote`. Old kaobook had this, now I'm not sure we need it since `\makenote` is not floating like `\marginpar`.
-* [ ] make space for sidecaptions with notecolumn
-  * using makenote for captions is tricky because of floating. the figure may end up just after a very long note, which would push the caption down. is it possible to put a barrier or reserve some space so that the sidecaption has priority over other notes? We can use `\syncwithnotecolumn` before and after the sidecaption's content, but it's a big tradeoff since the figure will shift down.
-* [ ] ability to refer to the same citation multiple times (similar to `\footref` in KOMA-Script)
-* [ ] check out biblatex-ext to modify bibliography styles
-* [ ] special environments, such as ContinuedFloat (see latex wikibook), longtable, and widelisting (from the minted package)
-* [ ] kaomarginskip above and below
-* [ ] https://tony-zorman.com/posts/phd-typesetting.html
-* [ ] debloat: kaobook is fully-featured (algorithms, glossary, index...) while kaoreport is more bare-bones.
+\section{The main idea}
+I had a very good idea.\sidenote{I forget what it was.}
 
-### Mindblowns
+\section{Conclusions}
+I really ought to write these things down.
+\end{document}
+```
 
-* Saw in the `placeins` package: set ``\catcode`V`` to 14 so that all lines that start with V are treated as comments; when "verbose" option is active, set the catcode to 9 so the V's are ignored
-* When it encounters an if statement, TeX looks ahead without expanding, until it finds a matching `\fi`; the matching must be literal, so using `\csname if<something>\endcsname` in a nested conditional can screw things up.
-* (maybe not accurate) In a similar spirit, the .dtx parser may do something similar; using `\newif\if<something>` apparently messes everything up, so people use `\expandafter\newif\csname if<something>\endcsname` or wrap the code in `\begin{macrocode}-\end{macrocode}`.
-* tricks to deal with dependency order: re-load the package in the main.tex (e.g. load varioref, hyperref, and cleveref in this order, even if hyperref was already loaded in the class). all packages that should be loaded after hyperref are wrapped in \afteratendofpackage, so they should be reloaded again.
-* precompiling the preamble: https://web.archive.org/web/20160912114941/http://www.howtotex.com:80/tips-tricks/faster-latex-part-iv-use-a-precompiled-preamble/
+Save it as `main.tex` and, once you have [installed the class](#installation),
+run `pdflatex main.tex` or `lualatex main.tex` a few times. The little table
+of contents and the notes need several passes to settle into place.
+Try leaving out `\mainmatter` and you will see why I put it there:
+it is at this point that the class makes room for the notes.
+
+**Already using kaobook?** This branch contains version 2, a rewrite of
+the class. Before changing an existing book, make a copy and read the
+[migration guide](source/manual/v2changes.tex). You can still find
+[version 1 and its examples on `master`](https://github.com/fmarotta/kaobook/tree/master).
+
+## Installation
+
+### On your computer
+
+With a full installation of TeX Live, [download the source](https://github.com/fmarotta/kaobook/archive/refs/heads/ctan.zip)
+and unzip it, or clone the `ctan` branch. In the directory containing
+`build.lua`, run:
+
+```sh
+l3build install
+```
+
+This installs the classes and packages in your personal TeX tree. You can
+now keep your book wherever you please. If LaTeX seems to have ideas of
+its own about which version to use, run `kpsewhich kaobook.cls` from the
+directory containing your book. An old copy sitting next to `main.tex`
+will take precedence over the one you just installed.
+
+### For a single project or Overleaf
+
+Run `l3build unpack` on your computer. Copy the following files from
+`build/unpacked/` into the directory containing `main.tex`, or upload
+them to the root of your Overleaf project:
+
+```text
+kaobook.cls    kaohandt.cls    kaoreprt.cls
+localtoc.sty   kaobiblio.sty   kaorefs.sty   kaotheorems.sty
+```
+
+Choose **pdfLaTeX** or **LuaLaTeX** as the compiler. We test both with
+TeX Live 2022 through 2026.
+
+## A somewhat longer book
+
+The [manual](source/manual.tex) is itself a book written with `kaobook`.
+If you see something you like, you can look up exactly how it was done:
+
+- [Text and notes](source/manual/textnotes.tex) — sidenotes, unnumbered
+  remarks, listings and a little table of contents in the margin.
+- [Figures and tables](source/manual/figsntabs.tex) — how to fit the Mona
+  Lisa in the margin, give her the whole page, or put her next to her twin.
+- [References](source/manual/references.tex) — how to put a citation in
+  the margin and still have a bibliography at the end of the book.
+- [Page layout](source/manual/layout.tex) — chapter headings, running
+  heads, paper sizes and the occasional page without a margin.
+- [Mathematics](source/manual/mathematics.tex) — theorems, proofs and boxes.
+- [Languages](source/manual/languages.tex) — translating captions and
+  cross-references.
+
+To typeset the manual, install the Classico font from
+[TLContrib](https://www.tug.org/texlive/tlcontrib.html) and run **one**
+of the following commands in the repository root:
+
+```sh
+l3build doc manual                          # pdfLaTeX
+KAO_DOC_ENGINE=lualatex l3build doc manual  # LuaLaTeX
+```
+
+Open `build/doc/manual.pdf`. The build enables shell escape for the
+code examples, so use a copy of the sources you trust.
+
+If you would like to start with the manual and delete everything I have
+written, take [manual.tex](source/manual.tex), [kaoconfig.sty](source/kaoconfig.sty)
+and the [manual directory](source/manual/) together. `kaoconfig.sty` is
+where I have hidden the preamble, including my choice of fonts. You can
+dispense with it altogether, as the short book above does.
+
+## What comes with the class?
+
+There are three classes, all based on [KOMA-Script](https://ctan.org/pkg/koma-script):
+
+| For a… | Use | Based on |
+|---|---|---|
+| Book | `kaobook` | `scrbook` |
+| Report | `kaoreprt` | `scrreprt` |
+| Handout or article | `kaohandt` | `scrartcl` |
+
+`kaobook` loads `localtoc` for you. The other packages are optional:
+load `kaobiblio` for margin citations with `biblatex`, `kaorefs` for
+cross-references, and `kaotheorems` for theorem environments, with or
+without coloured frames.
+
+## Showcase
+
+Here are some of the books and theses people have typeset with earlier
+versions of `kaobook`. If you would like to add yours, please open a
+pull request or [send me an email](mailto:federicomarotta@mail.com)!
+
+- [Growing Open Source Projects with a Stable Foundation](https://www.cyrius.com/foss-foundations/growing-open-source-projects.pdf)
+- [Cours de physique – Mécanique classique](https://femto-physique.fr/mecanique/pdf/book_meca.pdf)
+- [Introduction to Causal Inference](https://www.bradyneal.com/Introduction_to_Causal_Inference-Dec17_2020-Neal.pdf)
+- [Formalisation and Meta-Theory of Type Theory](https://github.com/TheoWinterhalter/phd-thesis/releases/latest)
+- [Computational Modelling of Terrains](https://github.com/tudelft3d/terrainbook/releases/latest)
+- [Meta-analysis of Type Theories with an Application to the Design of Formal Proofs](https://anjapetkovic.com/img/doctoralThesis.pdf)
+- [Deep Inference for Graphical Theorem Proving](https://github.com/Champitoad/thesis/releases/tag/v1.0.0)
+- [Psychedelic Therapy in Practice](https://www.researchgate.net/publication/389998402)
+- [Ayahuasca Revisited](https://www.researchgate.net/publication/389998045)
+- [From Underactuation to Quasi-Full Actuation: A Unifying Control Framework for Rigid and Elastic Joint Robots](https://mediatum.ub.tum.de/1662418)
+
+## Help and contributions
+
+If something goes wrong, please [open an issue](https://github.com/fmarotta/kaobook/issues)
+and include the shortest document you can devise that reproduces the
+problem, along with your compiler and TeX Live version. Suggestions,
+corrections to the manual and pull requests are welcome. See the
+[contributing guide](CONTRIBUTING.md) for details.
+
+## Acknowledgements
+
+The class owes both its name and its layout to **Ken Arroyo Ohori**, who
+kindly allowed me to base it on his doctoral thesis. His post on
+[a 1.5-column layout in LaTeX](https://3d.bk.tudelft.nl/ken/en/2016/04/17/a-1.5-column-layout-in-latex.html)
+explains the idea beautifully. The [Tufte-LaTeX classes](https://github.com/Tufte-LaTeX/tufte-latex)
+were another source of inspiration.
+
+My thanks also go to [Vel](https://www.vel.nz/) for his patience and
+invaluable suggestions about the design, and to everyone who has
+[contributed on GitHub](https://github.com/fmarotta/kaobook/graphs/contributors)
+or sent me an email.
+
+## License
+
+The classes and packages are distributed under the
+[LaTeX Project Public License](LICENSE). You needn't add a copyright
+notice to your book for using `kaobook`. If you would like to acknowledge
+it, “This book was typeset with the kaobook class” will do nicely.
