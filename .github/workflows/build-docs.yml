@@ -81,7 +81,7 @@ jobs:
           mkdir -p build/smoke
           cd build/smoke
           for file in kaobook.cls kaohandt.cls kaoreprt.cls localtoc.sty kaobiblio.sty kaorefs.sty kaotheorems.sty; do
-            test "$(kpsewhich "$file")" = "$TEXMFHOME/tex/latex/kao/$file"
+            test "$(kpsewhich "$file")" = "$TEXMFHOME/tex/latex/kaobook/$file"
           done
           for example in pagelayout captions footnotes kaotheorems kaotheorems-framed; do
             for pass in 1 2; do

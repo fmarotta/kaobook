@@ -4,7 +4,7 @@ Bug reports, feature requests, fixes and improvements to the manual are welcome.
 
 ## Build and inspect a change
 
-Edit the sources, not the generated files. The class lives in [`source/kao.dtx`](source/kao.dtx); [`source/kao.ins`](source/kao.ins) specifies which classes and packages to extract. The manual starts at [`source/manual.tex`](source/manual.tex). It loads `kaoconfig` for its fonts and other settings, so a bare `kaobook` test will look different from the manual.
+Edit the sources, not the generated files. The class lives in [`source/kaobook.dtx`](source/kaobook.dtx); [`source/kaobook.ins`](source/kaobook.ins) specifies which classes and packages to extract. The manual starts at [`source/manual.tex`](source/manual.tex). It loads `kaoconfig` for its fonts and other settings, so a bare `kaobook` test will look different from the manual.
 
 Run commands from the repository root. If you don't have a local TeX Live distribution, use its docker image:
 
@@ -71,7 +71,7 @@ Further reading on l3build:
 
 ## `.dtx` file quick reference
 
-The same `.dtx` serves two purposes. During `unpack`, DocStrip follows the guards selected by the `.ins` file to extract the implementation. During `doc`, LaTeX runs the driver, whose `\DocInput{kao.dtx}` typesets the documented source. Commented `\iffalse`–`\fi` blocks hide material from the typeset documentation without suppressing its extraction.
+The same `.dtx` serves two purposes. During `unpack`, DocStrip follows the guards selected by the `.ins` file to extract the implementation. During `doc`, LaTeX runs the driver, whose `\DocInput{kaobook.dtx}` typesets the documented source. Commented `\iffalse`–`\fi` blocks hide material from the typeset documentation without suppressing its extraction.
 
 Traditionally, the .dtx file is supposed to be divided in two parts.
 The initial part describes the usage of a package's macros for users.

@@ -16,14 +16,14 @@
 %
 % \iffalse
 %<*driver>
-\ProvidesFile{kao.dtx}
+\ProvidesFile{kaobook.dtx}
 %</driver>
 %<kaobook|kaohandt|kaoreprt>\NeedsTeXFormat{LaTeX2e}[2018/01/01]
 %<kaobook>\ProvidesClass{kaobook}
 %<kaohandt>\ProvidesClass{kaohandt}
 %<kaoreprt>\ProvidesClass{kaoreprt}
 %<*kaobook|kaohandt|kaoreprt>
-    [2025/12/18 v0.1.0 kaotex]
+    [2026/12/22 v2.0.0 kaobook]
 
 %</kaobook|kaohandt|kaoreprt>
 %<*driver>
@@ -47,7 +47,7 @@
 	idxgroup = Configs,
 ]{Config}{config}
 \begin{document}
-	\DocInput{kao.dtx}
+	\DocInput{kaobook.dtx}
 \end{document}
 %</driver>
 % \fi
@@ -73,7 +73,7 @@
 %
 % \changes{v1.0.0}{2025/10/04}{Initial version of kaobook}
 %
-% \GetFileInfo{kao.dtx}
+% \GetFileInfo{kaobook.dtx}
 %
 % \DoNotIndex{\#,\$,\%,\&,\@,\\,\{,\},\^,\_,\~,\ }
 % \DoNotIndex{\@ne}
@@ -81,14 +81,14 @@
 % \DoNotIndex{\closeout,\day,\def,\edef,\else,\empty,\endgroup,\the,\let}
 % \DoNotIndex{\if,\else,\fi}
 %
-% \title{\textsf{kao} internals (\fileversion)}
+% \title{\textsf{kaobook} internals (\fileversion)}
 % \author{Federico Marotta}
 % \date{\filedate}
 % \maketitle
 %
 % \section{Introduction}
 %
-% You are reading the technical documentation for the \textsf{kao} bundle.
+% You are reading the technical documentation for the \textsf{kaobook} bundle.
 %
 % \section{Class options}
 %
@@ -96,7 +96,7 @@
 % Options passed to kaobook are automatically passed to scrbook and override the defaults.
 % For a handout use |\documentclass{kaohandt}| (scrartcl); for a report
 % with chapters use |\documentclass{kaoreprt}| (scrreprt). Both start
-% with the kao margin layout and running heads. Use |\marginpar| for
+% with the kaobook margin layout and running heads. Use |\marginpar| for
 % margin material, or |\pagelayout{default}| for a wider text block.
 %
 % \iffalse
@@ -947,7 +947,7 @@
 	\stepcounter{minipage}%
 	\long\def\@caption##1[##2]##3{%
 		\ifkao@captionused%
-			\ClassError{kao}{Multiple captions in kaominipage or kaofloat.}{%
+			\ClassError{kaobook}{Multiple captions in kaominipage or kaofloat.}{%
 			kaominipages and kaofloats can have only one \noexpand\caption.\MessageBreak%
 			Please set \noexpand\kaofloatfalse before this float}%
 		\fi%
@@ -1046,7 +1046,7 @@
 	\def\@captype{subminipage}% default value; use \captionof{sub...} to override (although it's better not to change it... this ensures that the entries will be ordered a b c d. otherwise you could have two a's and three b's.)
 	\long\def\@caption##1[##2]##3{%
 		\ifkao@subcaptionused%
-			\ClassError{kao}{Multiple captions in subminipage.}{%
+			\ClassError{kaobook}{Multiple captions in subminipage.}{%
 			subminipage can have only one \noexpand\caption}%
 		\fi%
 		\hyper@makecurrent{##1}%
