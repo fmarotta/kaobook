@@ -115,9 +115,11 @@ Indeed, every book may have sidenotes, margin figures and so on, but
 each book will have its own fonts, toc style, special environments and
 so on. For this reason, in addition to the class, we provide only
 sensible defaults, but if these features are not needed, they can be
-left out. To see what I mean, open \kaoconfig. This is the
-preamble of the present book, which for decency's sake I have hidden in
-a separate file. Here are some of the accomplices:
+left out. To borrow my fonts, heading styles and line spacing, put
+\verb|\usepackage{kaomanual}| in your preamble. This gives you
+Linux Biolinum for the sans serif and a Palatino look for the text.
+For the rest, peek at the preamble of \Path{manual.tex}.
+Here are some of the accomplices:
 
 \begin{description}
     \item[kaobook.cls] The class itself, based on \Class{scrbook}.
@@ -135,14 +137,14 @@ a separate file. Here are some of the accomplices:
     environment, like in this document, or not.
     \end{description}
 
-\sidepar[2mm]{The audacious users might feel tempted to edit \kaoconfig. I'd be immensely happy if they sent me examples of what
+\sidepar[2mm]{The audacious might borrow a few lines from \kaomanual\ and change them. I'd be immensely happy if they sent me examples of what
 they have been able to do!}
 
 In the rest of the book, I shall assume that the reader is not a novice
 in the use of \LaTeX, and refer to the documentation of the packages
 used in this class for things that are already explained there.
 Moreover, I assume that the reader is willing to make minor edits to the
-settings in \kaoconfig, if he or she
+settings in the preamble, if he or she
 does not like the default settings.
 
 \section{How to Use This Class}
@@ -151,7 +153,7 @@ There are infinite ways to use the \Class{kaobook} class in practice,
 but we will discuss only two of them. The first is to find the
 \Path{manual.tex} file which I used to write this book, and edit it;
 this will probably involve a lot of text-deleting, copying-and-pasting,
-and rewriting. Take \kaoconfig\ and the \Path{manual} directory with
+and rewriting. Take the \Path{manual} directory with
 you. The second way is to start almost from scratch:
 
 \begin{mintedplain}{latex}
@@ -184,7 +186,7 @@ pdflatex -shell-escape manual # Compile template again
 
 For the masterpiece above, \texttt{pdflatex} alone will do.
 If you prefer Lua\LaTeX, substitute \texttt{lualatex} for
-\texttt{pdflatex} throughout. Have a look at \kaoconfig\ to see
+\texttt{pdflatex} throughout. Have a look at \kaomanual\ to see
 how I managed to change the fonts without translating the book.
 The extra commands are for the lists and the bibliography, and shell
 escape is for the code examples. Enable it only for sources you trust.

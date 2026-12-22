@@ -80,9 +80,11 @@ jobs:
           l3build install --texmfhome "$TEXMFHOME"
           mkdir -p build/smoke
           cd build/smoke
-          for file in kaobook.cls kaohandt.cls kaoreprt.cls localtoc.sty kaobiblio.sty kaorefs.sty kaotheorems.sty; do
+          for file in kaobook.cls kaohandt.cls kaoreprt.cls kaomanual.sty localtoc.sty kaobiblio.sty kaorefs.sty kaotheorems.sty; do
             test "$(kpsewhich "$file")" = "$TEXMFHOME/tex/latex/kaobook/$file"
           done
+          "$KAO_DOC_ENGINE" -halt-on-error -interaction=nonstopmode \
+            '\documentclass[english]{kaobook}\usepackage{kaomanual}\begin{document}\chapter{Example}\textsf{Hello}\end{document}'
           for example in pagelayout captions footnotes kaotheorems kaotheorems-framed; do
             for pass in 1 2; do
               "$KAO_DOC_ENGINE" -halt-on-error -file-line-error -interaction=batchmode \
@@ -96,26 +98,6 @@ jobs:
           for example in kaotheorems kaotheorems-framed; do
             grep -q "^Package: $backend " "$example.log"
           done
-      - name: Install the manual's Classico font
-        # Historic tlmgr releases cannot install from a newer repository.
-        run: |
-          export TEXMFHOME="$RUNNER_TEMP/fonts"
-          mkdir -p "$TEXMFHOME"
-          cd "$RUNNER_TEMP"
-          curl -fsSL --retry 3 -o classico.tar.xz \
-            https://mirror.ctan.org/systems/texlive/tlcontrib/archive/classico.tar.xz
-          echo '3a8b5710ccd730ff0cf5708d3a2b176d4ac6fed8957a7c176a5445832518ba9b  classico.tar.xz' | sha256sum -c -
-          python3 -m tarfile -e classico.tar.xz "$TEXMFHOME"
-          # Older updmap resets HOME to /root while Actions runs TeX with
-          # HOME=/github/home. Give both steps the same map directories.
-          export TEXMFCONFIG="$RUNNER_TEMP/texmf-config"
-          export TEXMFVAR="$RUNNER_TEMP/texmf-var"
-          updmap-user --enable Map=classico.map
-          {
-            echo "TEXMFHOME=$TEXMFHOME"
-            echo "TEXMFCONFIG=$TEXMFCONFIG"
-            echo "TEXMFVAR=$TEXMFVAR"
-          } >> "$GITHUB_ENV"
       - name: Typeset the manual and all documented sources
         run: |
           l3build doc

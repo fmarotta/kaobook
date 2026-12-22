@@ -38,7 +38,34 @@
 \usepackage{longtable}
 
 \csname endofdump\endcsname
-\usepackage{kaoconfig}
+\usepackage{kaomanual}
+\usepackage[chapter]{minted}
+\usepackage[english=british]{csquotes}
+\usepackage{booktabs}
+\usepackage{ccicons}
+\usepackage[framed=true]{kaotheorems}
+\usepackage{kaorefs}
+\usepackage{kaobiblio}
+\addbibresource{manual/main.bib}
+\RenewDocumentCommand{\kaobibliomarginwrapper}{s o m}{%
+	\IfValueTF{#2}{\sidepar[#2]{#3}}{\sidepar{#3}}%
+}
+\graphicspath{{manual/images/}}
+\ifdraft{}{
+	\makeindex[columns=3, title=Alphabetical Index, intoc]
+	\makeglossaries
+	\makenomenclature
+}
+\input{manual/glossary.tex}
+
+\newcommand{\kaobook}{\texttt{kaobook}}
+\newcommand{\kaomanual}{\texttt{kaomanual.sty}}
+\newcommand{\Class}[1]{\texttt{#1}}
+\newcommand{\Package}[1]{\texttt{#1}}
+\newcommand{\Option}[1]{\texttt{#1}}
+\newcommand{\Command}[1]{\texttt{\textbackslash#1}}
+\newcommand{\Environment}[1]{\texttt{#1}}
+\newcommand{\Path}[1]{\texttt{#1}}
 
 \raggedbottom
 \setlength{\emergencystretch}{2em}

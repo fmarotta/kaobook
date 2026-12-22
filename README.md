@@ -61,6 +61,7 @@ them to the root of your Overleaf project:
 
 ```text
 kaobook.cls    kaohandt.cls    kaoreprt.cls
+kaomanual.sty
 localtoc.sty   kaobiblio.sty   kaorefs.sty   kaotheorems.sty
 ```
 
@@ -84,9 +85,7 @@ If you see something you like, you can look up exactly how it was done:
 - [Languages](source/manual/languages.tex) — translating captions and
   cross-references.
 
-To typeset the manual, install the Classico font from
-[TLContrib](https://www.tug.org/texlive/tlcontrib.html) and run **one**
-of the following commands in the repository root:
+To typeset the manual, run **one** of these commands in the repository root:
 
 ```sh
 l3build doc manual                          # pdfLaTeX
@@ -96,11 +95,13 @@ KAO_DOC_ENGINE=lualatex l3build doc manual  # LuaLaTeX
 Open `build/doc/manual.pdf`. The build enables shell escape for the
 code examples, so use a copy of the sources you trust.
 
-If you would like to start with the manual and delete everything I have
-written, take [manual.tex](source/manual.tex), [kaoconfig.sty](source/kaoconfig.sty)
-and the [manual directory](source/manual/) together. `kaoconfig.sty` is
-where I have hidden the preamble, including my choice of fonts. You can
-dispense with it altogether, as the short book above does.
+To give the short book above the manual's fonts, headings and line spacing,
+replace `\usepackage{babel}` with `\usepackage{kaomanual}`. The
+[style package](source/kaomanual.sty) loads Babel, pairs a Palatino-style
+text face with Linux Biolinum and uses DejaVu Sans Mono for code.
+It needs no files from the example book. To borrow the bibliography,
+framed theorems or index too, see the preamble of
+[manual.tex](source/manual.tex) and the [manual directory](source/manual/).
 
 ## What comes with the class?
 

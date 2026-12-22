@@ -4,7 +4,7 @@ Bug reports, feature requests, fixes and improvements to the manual are welcome.
 
 ## Build and inspect a change
 
-Edit the sources, not the generated files. The class lives in [`source/kaobook.dtx`](source/kaobook.dtx); [`source/kaobook.ins`](source/kaobook.ins) specifies which classes and packages to extract. The manual starts at [`source/manual.tex`](source/manual.tex). It loads `kaoconfig` for its fonts and other settings, so a bare `kaobook` test will look different from the manual.
+Edit the sources, not the generated files. The class lives in [`source/kaobook.dtx`](source/kaobook.dtx); [`source/kaobook.ins`](source/kaobook.ins) specifies which classes and packages to extract. The manual starts at [`source/manual.tex`](source/manual.tex). It loads [`kaomanual`](source/kaomanual.sty) for its fonts and other settings, so a bare `kaobook` test will look different from the manual.
 
 Run commands from the repository root. If you don't have a local TeX Live distribution, use its docker image:
 
@@ -20,7 +20,7 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e TEXMFHOME=/tmp/texmf 
 | `l3build check captions` | Runs one test using the current sources. Open `build/test/captions.pdf` in a PDF viewer. |
 | `l3build check` | Runs the suite. On a mismatch, inspect `build/test/*.diff` and the corresponding log. |
 | `l3build unpack` | Extracts `.cls` and `.sty` files under `build/unpacked/`. |
-| `l3build doc` | Builds the manual and package documentation with pdfLaTeX. Open `build/doc/manual.pdf`. The manual needs the Classico font; see the [documentation workflow](.github/workflows/build-docs.yml) for its installation. |
+| `l3build doc` | Builds the manual and package documentation with pdfLaTeX. Open `build/doc/manual.pdf`. |
 | `KAO_DOC_ENGINE=lualatex l3build doc` | Builds the same documents with LuaLaTeX, replacing the PDFs from the previous build. |
 | `l3build install` | Installs into the current TeX environment's local tree. This is optional; the tests do not need an installed copy. |
 

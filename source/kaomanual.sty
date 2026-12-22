@@ -1,4 +1,6 @@
-\ProvidesPackage{kaoconfig}[2025/12/28 v1.0 my custom macros]
+% Copyright (C) 2025-2026 Federico Marotta
+% LPPL 1.3 or later; maintained by Federico Marotta. See MANIFEST.md.
+\ProvidesPackage{kaomanual}[2026/12/22 v2.0.0 kaobook]
 
 %----------------------------------------------------------------------------------------
 %	USEFUL PACKAGES AND OTHER DOCUMENT CONFIGURATIONS
@@ -11,7 +13,7 @@
 % Fonts
 \RequirePackage{mathtools}% Improved maths, automatically loads amsmath and extends it (we could load amsmath instead); should be loaded before unicode-math
 
-\RequirePackage{babel} % Both engines use the languages specified in manual.tex.
+\RequirePackage{babel} % Pass the language as a class option.
 \RequirePackage{iftex}
 \ifLuaTeX
 	% Alternative Palatino setups from the newpx package manual.
@@ -49,7 +51,7 @@
 	\RequirePackage{unicode-math}
 	\setmainfont{TeX Gyre Pagella}
 	\setmathfont{texgyrepagella-math.otf}
-	\RequirePackage{classico}
+	\setsansfont{Linux Biolinum O}
 	\setmonofont{DejaVu Sans Mono}[Scale=.85]
 \else
 	\RequirePackage[utf8]{inputenc} % utf8 encoding in the input (.tex) file
@@ -66,7 +68,7 @@
 	\RequirePackage{bm} % use \bm (alternative to unicode-math)
 	\let\mathbf\bm%
 	\let\symbf\bm%
-	\RequirePackage{classico} % sans-serif font: URW classico
+	\RequirePackage{biolinum}
 	\RequirePackage[scaled=0.85]{DejaVuSansMono} % Monospace font
 	\RequirePackage[cal=stixplain,scr=stixtwofancy,bb=px]{mathalpha} % Mathscr from STIX
 	\RequirePackage{morewrites}
@@ -90,48 +92,4 @@
 %\addtokomafont{captionlabel}{\color{Blue}}
 %\addtokomafont{pagenumber}{\color{Maroon}}
 
-\usepackage[chapter]{minted}
-
-\usepackage[english=british]{csquotes} % English quotes (should be loaded after lineno, which is loaded by minted)
-
-% Productivity
-% \RequirePackage{pdfpages} % Insert PDF pages
-% \RequirePackage{subfiles} % Adopt a modular structure
-% \RequirePackage{todonotes} % Add useful notes in the margins
-
-\usepackage{booktabs} % Improved tables
-
-% Special gliphs
-\RequirePackage{ccicons} % Creative Commons icons
-
-% Load mathematical packages for theorems and related environments
-\usepackage[framed=true]{kaotheorems}
-
-\usepackage{kaorefs} % kao-style references
-
-% Load the bibliography package
-\usepackage{kaobiblio}
-\addbibresource{manual/main.bib} % Bibliography file
-\RenewDocumentCommand{\kaobibliomarginwrapper}{s o m}{%
-	\IfValueTF{#2}{\sidepar[#2]{#3}}{\sidepar{#3}}%
-}
-
-\graphicspath{{manual/images/}} % Paths in which to look for images
-
-\ifdraft{}{
-	\makeindex[columns=3, title=Alphabetical Index, intoc] % Make LaTeX produce the files required to compile the index
-	\makeglossaries % Make LaTeX produce the files required to compile the glossary
-	\makenomenclature % Make LaTeX produce the files required to compile the nomenclature
-}
-\input{manual/glossary.tex} % The text also uses these entries in draft mode
-
-% Commands to print specific words always in the same way
-% TODO: in \Command, automatically escape braces {} and replace backslashes with \textbackslash
-\newcommand{\kaobook}{\texttt{kaobook}}
-\newcommand{\kaoconfig}{\texttt{kaoconfig.sty}}
-\newcommand{\Class}[1]{\texttt{#1}}
-\newcommand{\Package}[1]{\texttt{#1}}
-\newcommand{\Option}[1]{\texttt{#1}}
-\newcommand{\Command}[1]{\texttt{\textbackslash#1}}
-\newcommand{\Environment}[1]{\texttt{#1}}
-\newcommand{\Path}[1]{\texttt{#1}}
+\endinput

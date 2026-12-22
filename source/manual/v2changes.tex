@@ -25,10 +25,10 @@ for articles and reports respectively. For notes in these two classes
 use \Command{marginpar}; the examples below are for books.
 
 Remove \Option{fontmethod}. Choose your own fonts and language
-packages. If you like the appearance of this book, borrow the relevant
-lines from \kaoconfig. The little commands \Command{Class},
+packages. Or load \Package{kaomanual} for this book's fonts,
+headings and spacing. The little commands \Command{Class},
 \Command{Package}, \Command{Option}, \Command{Command},
-\Command{Environment} and \Command{Path} live there too.
+\Command{Environment} and \Command{Path} live in \Path{manual.tex}.
 Load packages you used to get for free, for instance
 \Package{booktabs}, \Package{multirow}, \Package{longtable} or
 \Package{todonotes}, if you use them. The Latin abbreviations no
@@ -184,7 +184,7 @@ The star and the first optional argument of \Command{sidecite},
 In particular, \Command{sideparencite*} no longer calls
 \Command{parencite*}. The default wrapper uses \Command{marginpar}
 and ignores both arguments. To recover offsets, here is what I put
-in \kaoconfig:
+in \Path{manual.tex}:
 
 \begin{mintedplain}{latex}
 \RenewDocumentCommand{\kaobibliomarginwrapper}{s o m}{%

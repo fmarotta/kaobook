@@ -30,7 +30,7 @@ For instance,
 \verb|\sidecite[][42]{James2013}| sends you to page 42,
 and \verb|\sidecite[*1][see][42]{James2013}| also says
 \enquote{see} and asks for the note one line lower.
-Look in \kaoconfig\ to see how I persuaded
+Look in \Path{manual.tex} to see how I persuaded
 \Command{kaobibliomarginwrapper} to use \Command{sidepar}.
 Left to itself it uses \Command{marginpar} and ignores the offset.
 
@@ -161,7 +161,7 @@ $ pdflatex main
 \end{mintedplain}
 
 In case you wish to imitate me, look for \Command{makeglossaries},
-\Command{makeindex} and \Command{makenomenclature} in \kaoconfig,
+\Command{makeindex} and \Command{makenomenclature} in \Path{manual.tex},
 and for their counterparts beginning with \enquote{print} at the end
 of \Path{manual.tex}.
 
@@ -248,9 +248,8 @@ l3build doc manual                         # pdfLaTeX
 KAO_DOC_ENGINE=lualatex l3build doc manual # LuaLaTeX
 \end{mintedplain}
 This also extracts
-the classes and packages from the documented sources. You will need
-the Classico font (available from TLContrib), as well as the usual
-assortment of \TeX\ Live packages.
+the classes and packages from the documented sources. A full
+installation of \TeX\ Live supplies the fonts, too.
 
 A note of warning: sometimes \LaTeX\ needs more than one run to get the
 correct position of each element; this is true in particular for the
