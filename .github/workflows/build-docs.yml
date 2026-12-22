@@ -106,8 +106,16 @@ jobs:
             https://mirror.ctan.org/systems/texlive/tlcontrib/archive/classico.tar.xz
           echo '3a8b5710ccd730ff0cf5708d3a2b176d4ac6fed8957a7c176a5445832518ba9b  classico.tar.xz' | sha256sum -c -
           python3 -m tarfile -e classico.tar.xz "$TEXMFHOME"
+          # Older updmap resets HOME to /root while Actions runs TeX with
+          # HOME=/github/home. Give both steps the same map directories.
+          export TEXMFCONFIG="$RUNNER_TEMP/texmf-config"
+          export TEXMFVAR="$RUNNER_TEMP/texmf-var"
           updmap-user --enable Map=classico.map
-          echo "TEXMFHOME=$TEXMFHOME" >> "$GITHUB_ENV"
+          {
+            echo "TEXMFHOME=$TEXMFHOME"
+            echo "TEXMFCONFIG=$TEXMFCONFIG"
+            echo "TEXMFVAR=$TEXMFVAR"
+          } >> "$GITHUB_ENV"
       - name: Typeset the manual and all documented sources
         run: |
           l3build doc
