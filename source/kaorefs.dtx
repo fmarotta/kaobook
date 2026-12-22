@@ -75,9 +75,10 @@
 %
 % \section{User Manual}
 % \label{intro}
-% This package provides aliases for cleveref-zref and zref-vario to support different styles of referencing.
+% This package provides commands based on zref-clever and zref-vario.
+% A star suppresses links throughout the reference, including its title and page.
 %
-% Here are references to this section:
+% Here are references to the conclusion and to this section:
 % \begin{description}
 % \item[kref] \kref{conclusion}
 % \item[krefv] \krefv{conclusion}
@@ -115,7 +116,11 @@
 % \label{impl}
 % \begin{macro}{dependencies}
 %    \begin{macrocode}
-\RequirePackage{zref-vario} % Loads varioref, which should be loaded before hyperref (but it seems to work fine even if I load it after)
+% Without a language package, varioref 1.6i appends the default English
+% strings to a self-referential |\extrasenglish|. KOMA-Script executes
+% it at the start of the document. Preserve any existing language hook.
+\providecommand*\extrasenglish{}
+\RequirePackage{zref-vario}
 \RequirePackage{zref-titleref} % similar to \nameref (which is part of hyperref), but integrates better with zref-clever
 \RequirePackage{zref-clever}
 % Before the June 2023 LaTeX label hook, zref-clever needed an explicit
@@ -135,11 +140,11 @@
 \NewDocumentCommand{\krefv}{s O{} m}{% name, number, page (only if ref is not on same page as label)
 	\IfBooleanTF{#1}{\zvref*}{\zvref}[cap=false,capfirst,#2]{#3}%
 }
-\NewDocumentCommand{\kreft}{s O{} m}{% name, title
-	\IfBooleanTF{#1}{\zcref*}{\zcref}[#2]{#3} (\zcref[noname,ref=title]{#3})%
+\NewDocumentCommand{\kreft}{s O{} m}{% name, number, title
+	\IfBooleanTF{#1}{\zcref*}{\zcref}[#2]{#3} (\IfBooleanTF{#1}{\zcref*}{\zcref}[noname,ref=title]{#3})%
 }
-\NewDocumentCommand{\kreff}{s O{} m}{% name, title, page
-	\IfBooleanTF{#1}{\zcref*}{\zcref}[#2]{#3} (\zcref[noname,ref=title]{#3}) \zvpageref[nocap]{#3}%
+\NewDocumentCommand{\kreff}{s O{} m}{% name, number, title, relative page
+	\IfBooleanTF{#1}{\kreft*}{\kreft}[#2]{#3} \IfBooleanTF{#1}{\zvpageref*}{\zvpageref}[nocap]{#3}%
 }
 %    \end{macrocode}
 % \end{macro}

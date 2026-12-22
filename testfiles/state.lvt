@@ -1,0 +1,59 @@
+\input{regression-test.tex}
+\newsavebox\tempboxa
+\newsavebox\tempboxb
+\newcommand\oldmainmatter{untouched}
+\documentclass[open=any,titlepage=false]{kaobook}
+\usepackage{minted}
+\setmintedplain{linenos=false}
+\title{Book}
+\author{Author}
+\date{}
+\begin{document}
+\maketitle
+\mainmatter
+\setcounter{tocdepth}{0}
+\setcounter{localtocdepth}{2}
+\chapter{One}
+\localtoc
+\section{A}
+\subsection{B}
+\edef\saveddepth{\arabic{tocdepth}}
+\begin{marginfigure}[*1]First paragraph.\par Second paragraph.\end{marginfigure}
+\begin{margintable}Table.\end{margintable}
+\begin{kaofloat}{figure}
+  \kaominipagefalse
+  \begin{minipage}{.5\linewidth}
+    \makeatletter
+    \xdef\nestedstate{\ifkao@inminipage wrapped\else ordinary\fi}
+    \makeatother
+    Text.
+  \end{minipage}
+\end{kaofloat}
+\makeatletter
+\begin{listing}[ht]
+  \xdef\savedplacement{\@fps}
+  Code.
+\end{listing}
+\makeatother
+\setchapterimage[2cm]{example-image-a}
+\chapter{Two}
+\setchapterimage[2cm]{example-image-b}
+\chapter{Three}
+\chapter{Four}
+\makeatletter
+\edef\restoredstyle{\kao@curr@chapterstyle}
+\setchapterimage[2cm]{example-image-a}
+\chapter{Five}
+\setchapterstyle{lines}
+\chapter{Six}
+\clearpage
+\START
+\TYPE{User command: \oldmainmatter}
+\TYPE{Metadata: \@plaintitle, \@plainauthor}
+\TYPE{Main contents depth: \saveddepth}
+\TYPE{Side boxes: \arabic{kao@sidepage@in}}
+\TYPE{Nested minipage: \nestedstate}
+\TYPE{Listing placement: \savedplacement}
+\TYPE{Restored style: \restoredstyle}
+\TYPE{Explicit style: \kao@curr@chapterstyle}
+\END

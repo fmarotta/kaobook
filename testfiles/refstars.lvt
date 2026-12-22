@@ -1,0 +1,21 @@
+\input{regression-test.tex}
+\documentclass{scrbook}
+\usepackage{etoolbox}
+\usepackage{kaorefs}
+\usepackage{hyperref}
+\begin{document}
+\chapter{A title}\label{chapter}
+\clearpage
+\makeatletter
+\newcount\links
+\pretocmd{\hyper@linkstart}{\global\advance\links by 1}{}{\ERROR}
+\pretocmd{\hyper@link}{\global\advance\links by 1}{}{\ERROR}
+\kreft*{chapter} and \kreff*{chapter}.
+\edef\starredlinks{\the\links}
+\kreft{chapter} and \kreff{chapter}.
+\edef\unstarredlinks{\ifnum\links>0 yes\else no\fi}
+\clearpage
+\START
+\TYPE{Starred links: \starredlinks}
+\TYPE{Ordinary references linked: \unstarredlinks}
+\END

@@ -56,14 +56,13 @@ We provide optional arguments to the \Command{title} and
 \Command{author} commands so that you can insert short, plain text
 versions of these fields, which can be used, typically in the half-title
 or somewhere else in the front matter, through the commands
-\Command{@plaintitle} and \Command{@plainauthor}, respectively. The PDF
+\Command{@plaintitle} and \Command{@plainauthor}, respectively.
+In a \Path{.tex} file put \Command{makeatletter} before using these
+two commands and \Command{makeatother} afterwards. The PDF
 properties \Option{pdftitle} and \Option{pdfauthor} are automatically
 set by hyperref to the plain values if present, otherwise to the normal
-values.\sidenote{We think that this is an important point so
-we remark it here. If you compile the document with pdflatex, the PDF
-metadata will be altered so that they match the plain title and author
-you have specified; if you did not specify them, the metadata will be
-set to the normal title and author.}
+values.\sidenote{Try putting a line break in the title of your book.
+You probably don't want one in the PDF properties.}
 
 There are two page layouts, \Option{margin} and \Option{default},
 and we use two page styles, \Option{kaoheadings} and

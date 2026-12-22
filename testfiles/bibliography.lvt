@@ -1,0 +1,26 @@
+\input{regression-test.tex}
+\documentclass{article}
+\usepackage[style=authoryear,linkeverything,citecounter=false]{kaobiblio}
+\usepackage{hyperref}
+\begin{filecontents*}{months.bib}
+@book{a, title={First}, author={Doe, Jane}, year={2001}, month={jan}}
+@book{b, title={Second}, author={Doe, Jane}, year={2002}, month={October}}
+@book{c, title={Third}, author={Doe, Jane}, year={2003}, month=mar}
+\end{filecontents*}
+\addbibresource{months.bib}
+\newcount\citationlinks
+\DeclareFieldFormat{bibhyperref}{\global\advance\citationlinks by 1\bibhyperref{#1}}
+\AtEveryBibitem{%
+  \expandafter\xdef\csname month@\thefield{entrykey}\endcsname{\thefield{month}}}
+\begin{document}
+\textcite{a} and \parencite{b,c}.
+\printbibliography
+\clearpage
+\makeatletter
+\AddToHookNext{enddocument/end}{%
+  \START
+  \TYPE{Author and year links: \the\citationlinks}
+  \TYPE{January: \csname month@a\endcsname}
+  \TYPE{October: \csname month@b\endcsname}
+  \TYPE{March: \csname month@c\endcsname}}
+\end{document}

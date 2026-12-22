@@ -325,23 +325,25 @@
 	}
 }
 %    \end{macrocode}
-% In any case, we map months to integers so that biblatex can properly parse them.
+% Biber already handles bare BibTeX month macros. Convert literal English
+% names too. Match the entire field and use literal numbers: dollar signs
+% in replacements refer to regular expression capture groups.
 %    \begin{macrocode}
 \DeclareSourcemap{
 	\maps[datatype=bibtex]{
 		\map[overwrite]{
-			\step[fieldsource=month, match={jan}, replace=${1}]
-			\step[fieldsource=month, match={feb}, replace=${2}]
-			\step[fieldsource=month, match={mar}, replace=${3}]
-			\step[fieldsource=month, match={apr}, replace=${4}]
-			\step[fieldsource=month, match={may}, replace=${5}]
-			\step[fieldsource=month, match={jun}, replace=${6}]
-			\step[fieldsource=month, match={jul}, replace=${7}]
-			\step[fieldsource=month, match={aug}, replace=${8}]
-			\step[fieldsource=month, match={sep}, replace=${9}]
-			\step[fieldsource=month, match={oct}, replace=${10}]
-			\step[fieldsource=month, match={nov}, replace=${11}]
-			\step[fieldsource=month, match={dec}, replace=${12}]
+			\step[fieldsource=month, matchi=\regexp{^jan(uary)?$}, replace={1}]
+			\step[fieldsource=month, matchi=\regexp{^feb(ruary)?$}, replace={2}]
+			\step[fieldsource=month, matchi=\regexp{^mar(ch)?$}, replace={3}]
+			\step[fieldsource=month, matchi=\regexp{^apr(il)?$}, replace={4}]
+			\step[fieldsource=month, matchi=\regexp{^may$}, replace={5}]
+			\step[fieldsource=month, matchi=\regexp{^jun(e)?$}, replace={6}]
+			\step[fieldsource=month, matchi=\regexp{^jul(y)?$}, replace={7}]
+			\step[fieldsource=month, matchi=\regexp{^aug(ust)?$}, replace={8}]
+			\step[fieldsource=month, matchi=\regexp{^sep(t|tember)?$}, replace={9}]
+			\step[fieldsource=month, matchi=\regexp{^oct(ober)?$}, replace={10}]
+			\step[fieldsource=month, matchi=\regexp{^nov(ember)?$}, replace={11}]
+			\step[fieldsource=month, matchi=\regexp{^dec(ember)?$}, replace={12}]
 		}
 	}
 }
@@ -350,95 +352,21 @@
 
 
 % \begin{macro}{linkeverything}
-% In biblatex, when citing with the style authoryear or using |\textcite|, only the year is linked to the reference in the bibliography.
-% Despite the arguments of one of the mantainers of the biblatex package (https://github.com/plk/biblatex/issues/428), some users think that in the author* style the author name should be a link as well.
-% The `linkeverything' option provides an easy way to activate this behaviour.
+% With the standard |authoryear| style, |linkeverything| links the author
+% as well as the year. Leave punctuation, notes and the existing year and
+% title links to biblatex. Other styles may print names in different macros.
 %    \begin{macrocode}
 \ifkaobiblio@linkeverything
-	\RequirePackage{etoolbox} % Easy programming to modify TeX stuff
-	\xpatchbibmacro{cite}
-		{\usebibmacro{cite:label}%
-		 \setunit{\printdelim{nonameyeardelim}}%
-		 \usebibmacro{cite:labeldate+extradate}}
-		{\printtext[bibhyperref]{%
-			\DeclareFieldAlias{bibhyperref}{default}%
-			\usebibmacro{cite:label}%
-			\setunit{\printdelim{nonameyeardelim}}%
-			\usebibmacro{cite:labeldate+extradate}}}
-		{}
-		{\PackageWarning{biblatex-patch}
-			{Failed to patch cite bibmacro}}
-
-	% Include labelname in labelyear link
-	\xpatchbibmacro{cite}
-		{\printnames{labelname}%
-		 \setunit{\printdelim{nameyeardelim}}%
-		 \usebibmacro{cite:labeldate+extradate}}
-		{\printtext[bibhyperref]{%
-			\DeclareFieldAlias{bibhyperref}{default}%
-			\printnames{labelname}%
-			\setunit{\printdelim{nameyeardelim}}%
-			\usebibmacro{cite:labeldate+extradate}}}
-		{}
-		{\PackageWarning{biblatex-patch}
-			{Failed to patch cite bibmacro}}
-
-	% Access hyperref's citation link start/end commands
-	\makeatletter
-	\protected\def\blx@imc@biblinkstart{%
-		\@ifnextchar[%]
-			{\blx@biblinkstart}
-			{\blx@biblinkstart[\abx@field@entrykey]}}
-	\def\blx@biblinkstart[#1]{%
-		\blx@sfsave\hyper@natlinkstart{\the\c@refsection @#1}\blx@sfrest}
-	\protected\def\blx@imc@biblinkend{%
-		\blx@sfsave\hyper@natlinkend\blx@sfrest}
-	\blx@regimcs{\biblinkstart \biblinkend}
-	\makeatother
-
-	\newbool{cbx:link}
-
-	% Include parentheses around labelyear in \textcite only in
-	% single citations without pre- and postnotes
-	\def\iflinkparens{%
-		\ifboolexpr{ test {\ifnumequal{\value{multicitetotal}}{0}} and
-					 test {\ifnumequal{\value{citetotal}}{1}} and
-					 test {\iffieldundef{prenote}} and
-					 test {\iffieldundef{postnote}} }}
-
-	\xpatchbibmacro{textcite}
-		{\printnames{labelname}}
-		{\iflinkparens
-			{\DeclareFieldAlias{bibhyperref}{default}%
-				\global\booltrue{cbx:link}\biblinkstart%
-				\printnames{labelname}}
-			{\printtext[bibhyperref]{\printnames{labelname}}}}
-		{}
-		{\PackageWarning{biblatex-patch}
-			{Failed to patch textcite bibmacro}}
-
-	\xpatchbibmacro{textcite}
-		{\usebibmacro{cite:label}}
-		{\iflinkparens
-			{\DeclareFieldAlias{bibhyperref}{default}%
-				\global\booltrue{cbx:link}\biblinkstart%
-				\usebibmacro{cite:label}}
-			{\usebibmacro{cite:label}}}
-		{}
-		{\PackageWarning{biblatex-patch}
-			{Failed to patch textcite bibmacro}}
-
-	\xpretobibmacro{textcite:postnote}
-		{\ifbool{cbx:link}
-			{\ifbool{cbx:parens}
-					{\bibcloseparen\global\boolfalse{cbx:parens}}
-					{}%
-				\biblinkend\global\boolfalse{cbx:link}}
-			{}}
-		{}
-		{\PackageWarning{biblatex-patch}
-			{Failed to patch textcite:postnote bibmacro}}
-\else
+	\RequirePackage{xpatch}
+	\newcommand*\kaobiblio@linknames[1]{%
+		\xpatchbibmacro{#1}
+			{\printnames{labelname}}
+			{\printtext[bibhyperref]{\printnames{labelname}}}
+			{}
+			{\PackageWarning{kaobiblio}{Cannot link author names in `#1' with this citation style}}%
+	}
+	\kaobiblio@linknames{cite}
+	\kaobiblio@linknames{textcite}
 \fi
 %    \end{macrocode}
 % \end{macro}

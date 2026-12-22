@@ -117,7 +117,7 @@
 }{}
 \ifdefined\kaotheorems@modern
 	\RequirePackage{keytheorems}[2025/06/20]
-	\let\kaotheorems@newstyle\newkeytheoremstyle
+	\NewCommandCopy\kaotheorems@newstyle\newkeytheoremstyle
 	\newcommand{\kaotheorems@newtheorem}[2]{%
 		\newkeytheorem{#1}[name=\protect\GetTranslation{keythms_#1}, #2]%
 	}

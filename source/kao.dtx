@@ -175,10 +175,10 @@
 \MakePerPage{footnote}
 %%
 \RequirePackage[symbol*,bottom,stable]{footmisc}
-\newcounter{bhfn@abs@cnt}
-\deffootnote[1em]{1em}{1em}{\hyperlink{BHFN:\thebhfn@abs@cnt}{\textsuperscript{\thefootnotemark}}\stepcounter{bhfn@abs@cnt}}
+\newcounter{kao@footnoteid}
+\deffootnote[1em]{1em}{1em}{\hyperlink{BHFN:\thekao@footnoteid}{\textsuperscript{\thefootnotemark}}\stepcounter{kao@footnoteid}}
 \deffootnotemark{%
-	\MakeLinkTarget*{BHFN:\thebhfn@abs@cnt}\textsuperscript{\thefootnotemark}%
+	\MakeLinkTarget*{BHFN:\thekao@footnoteid}\textsuperscript{\thefootnotemark}%
 }
 
 %% \flushbottom (this is already the default in books and reports (but it's ragged in articles)
@@ -272,7 +272,8 @@
 % The headings in kaobook are also peculiar.
 % We achieve that by defining new pagestyles using the package |scrlayer-scrpage|.
 % It's actually a pair of pagestyles, |kaoheadings| and |plain.kaoheadings|.
-% We activate the kaoheadings style by default and redefine the partpagestyle, chapterpagestyle, and indexpagestyle macro so that the plain.kaoheadings is used on those pages.
+% Books start in |plain.kaoheadings| and switch to |kaoheadings| at
+% |\mainmatter|. Part, chapter and index openings use |plain.kaoheadings|.
 % If you want to revert to the default KOMA-Script headings or use your own, please set |\pagestyle| to something else and redefine the other three macros as appropriate.
 
 % \begin{macro}{\pagestyle}
@@ -399,7 +400,11 @@
 \NewDocumentCommand{\setchapterstyle}{m}{%
 	\@ifundefined{chapterstyle#1}{%
 		\ClassError{kaobook}{Unknown chapter style `#1'}{Built-in styles: plain, kao, lines, bar.}%
-	}{\csname chapterstyle#1\endcsname}%
+	}{%
+		% An explicit selection supersedes a pending image-style reset.
+		\let\kao@restorechapterstyle\relax
+		\csname chapterstyle#1\endcsname
+	}%
 }
 
 % The default definition in KOMA script
@@ -415,8 +420,8 @@
 	\def\kao@curr@chapterstyle{plain}
 }
 
-\newsavebox\tempboxa%
-\newsavebox\tempboxb%
+\newsavebox\kao@chapterbox
+\newsavebox\kao@numberbox
 % Chapter headings are typeset after the chapter page break. In one-sided
 % books the outer margin stays on the right, even on even-numbered pages.
 \newcommand*\kao@ifleftchapter[2]{%
@@ -445,11 +450,11 @@
 			{\smash{\parbox[b]{\marginparwidth}{\kao@ifleftchapter{\raggedleft}{}##2\unskip}}}%
 	}%
 	\renewcommand*\chapterlineswithprefixformat[3]{%
-		\savebox\tempboxa{\chapappifchapterprefix{}}%
-		\savebox\tempboxb{\scalebox{\kaochapterformatscale}{\thechapter\autodot}}%
+		\savebox\kao@chapterbox{\chapappifchapterprefix{}}%
+		\savebox\kao@numberbox{\scalebox{\kaochapterformatscale}{\thechapter\autodot}}%
 		\kao@chapterheading{##3}%
-			{\makebox[\marginparsep]{\smash{\rule[.5\dimexpr-\ht\tempboxa-\dp\tempboxa-\ht\tempboxb-\dp\tempboxb-\scr@chapter@innerskip]{1pt}{\maxdimen}}}}%
-			{\smash{\parbox[c]{\ifdim\wd\tempboxa>\wd\tempboxb \wd\tempboxa \else \wd\tempboxb\fi}{##2\unskip}}}%
+			{\makebox[\marginparsep]{\smash{\rule[.5\dimexpr-\ht\kao@chapterbox-\dp\kao@chapterbox-\ht\kao@numberbox-\dp\kao@numberbox-\scr@chapter@innerskip]{1pt}{\maxdimen}}}}%
+			{\smash{\parbox[c]{\ifdim\wd\kao@chapterbox>\wd\kao@numberbox \wd\kao@chapterbox \else \wd\kao@numberbox\fi}{##2\unskip}}}%
 	}%
 	\RedeclareSectionCommand[beforeskip=-.5\baselineskip plus .25\baselineskip minus .25\baselineskip,afterskip=3\baselineskip plus .5\baselineskip minus .5\baselineskip]{chapter}%
 	\def\kao@curr@chapterstyle{kao}
@@ -457,24 +462,24 @@
 
 % Lines
 % https://tex.stackexchange.com/a/65734/198249
-\renewcommand*{\hrulefill}[1][0.4pt]{%
+\newcommand*{\kao@hrulefill}[1]{%
 	\leavevmode\leaders\hrule height #1\hfill\kern\z@%
 }
 \newcommand*\kao@chapterbottomrule{%
 	\kao@ifleftchapter{\hspace*{-\dimexpr\marginparsep+\marginparwidth\relax}}{}%
-	\makebox[\dimexpr\textwidth+\marginparsep+\marginparwidth][l]{\hrulefill[1.1pt]}%
+	\makebox[\dimexpr\textwidth+\marginparsep+\marginparwidth][l]{\kao@hrulefill{1.1pt}}%
 }
 \newcommand*\chapterstylelines{%
 	\renewcommand*{\chapterformat}{%
 		\IfUsePrefixLine{\chapapp\enskip}{}\scalebox{3}{\thechapter\autodot}%
 	}%
 	\renewcommand*\chapterlinesformat[3]{%
-		\hrulefill[1pt]##2\\
+		\kao@hrulefill{1pt}##2\\
 		\def\@@par{\relax}##3\\
 		\kao@chapterbottomrule
 	}%
 	\renewcommand*\chapterlineswithprefixformat[3]{%
-		\def\chapterheadmidvskip{\relax}\hrulefill[1pt]##2\\%
+		\def\chapterheadmidvskip{\relax}\kao@hrulefill{1pt}##2\\%
 		\def\@@par{\relax}##3\\
 		\kao@chapterbottomrule
 	}%
@@ -492,26 +497,26 @@
 	}
 	\renewcommand*{\chapterlinesformat}[3]{%
 		\hspace*{-\kao@chapterleftoffset}%
-		\savebox{\tempboxa}{\parbox{\linewidth}{\strut\def\@@par{\strut}\@hangfrom{##2}{##3}}}% ##3 normally ends with \@@par, which we replace with \strut
+		\savebox{\kao@chapterbox}{\parbox{\linewidth}{\strut\def\@@par{\strut}\@hangfrom{##2}{##3}}}% ##3 normally ends with \@@par, which we replace with \strut
 		\raisebox{\totalheight}[\dimexpr\height-1pt]{% why -1pt? no idea
 			\makebox[\kao@chapterleftoffset][l]{%
 				\pgfsetfillopacity{0.8}% from package pgf
-				\colorbox{lightgray!50}{\makebox[\paperwidth]{\rule[-\dp\tempboxa]{0sp}{\dimexpr\dp\tempboxa+\ht\tempboxa}}}%
+				\colorbox{lightgray!50}{\makebox[\paperwidth]{\rule[-\dp\kao@chapterbox]{0sp}{\dimexpr\dp\kao@chapterbox+\ht\kao@chapterbox}}}%
 				\pgfsetfillopacity{1}% from package pgf
 			}%
-			\usebox{\tempboxa}%
+			\usebox{\kao@chapterbox}%
 		}%
 	}
 	\renewcommand*{\chapterlineswithprefixformat}[3]{%
 		\hspace*{-\kao@chapterleftoffset}%
-		\savebox{\tempboxa}{\parbox{\linewidth}{\strut\def\@@par{\strut}##2##3}}% ##3 normally ends with \@@par, which we replace with \strut
+		\savebox{\kao@chapterbox}{\parbox{\linewidth}{\strut\def\@@par{\strut}##2##3}}% ##3 normally ends with \@@par, which we replace with \strut
 		\raisebox{\totalheight}[\dimexpr\height-1pt]{% why -1pt? no idea
 			\makebox[\kao@chapterleftoffset][l]{%
 				\pgfsetfillopacity{0.8}% from package pgf
-				\colorbox{lightgray!50}{\makebox[\paperwidth]{\rule[-\dp\tempboxa]{0sp}{\dimexpr\dp\tempboxa+\ht\tempboxa}}}%
+				\colorbox{lightgray!50}{\makebox[\paperwidth]{\rule[-\dp\kao@chapterbox]{0sp}{\dimexpr\dp\kao@chapterbox+\ht\kao@chapterbox}}}%
 				\pgfsetfillopacity{1}% from package pgf
 			}%
-			\usebox{\tempboxa}%
+			\usebox{\kao@chapterbox}%
 		}%
 	}
 	\RedeclareSectionCommand[beforeskip=\dimexpr\kao@orig@beforeskip,afterskip=\kao@orig@afterskip]{chapter}%
@@ -519,12 +524,12 @@
 }
 
 \NewDocumentCommand{\setchapterimage}{O{\dimexpr\headheight+\headsep+\topmargin+3in+\voffset\relax} m}{%
-	% Revert to previous style after next chapter
-	\edef\kao@temp{\kao@curr@chapterstyle}%
 	\AddtoOneTimeDoHook{heading/postinit/chapter}{%
-		\AddtoOneTimeDoHook{heading/preinit/chapter}{\csname chapterstyle\kao@temp\endcsname}%
+		\AddtoOneTimeDoHook{heading/preinit/chapter}{\kao@restorechapterstyle}%
 	}%
 	\AddtoOneTimeDoHook{heading/preinit/chapter}{%
+		% Save after any preceding image chapter has restored its style.
+		\edef\kao@restorechapterstyle{\noexpand\csname chapterstyle\kao@curr@chapterstyle\noexpand\endcsname}%
 		\chapterstylebar%
 		\setchapterpreamble[o]{%
 			\vspace*{-\dimexpr\headheight+\headsep+\topmargin+1in+\voffset}%
@@ -604,7 +609,7 @@
 	\@esphack%
 }
 
-\NewDocumentEnvironment{sidefigure}{O{0sp} b}{%
+\NewDocumentEnvironment{sidefigure}{O{0sp} +b}{%
 	\@bsphack%
 	\begin{sidepage}[#1]%
 		\def\@captype{figure}%
@@ -613,7 +618,7 @@
 	\@esphack%
 }{}
 
-\NewDocumentEnvironment{sidetable}{O{0sp} b}{%
+\NewDocumentEnvironment{sidetable}{O{0sp} +b}{%
 	\@bsphack%
 	\begin{sidepage}[#1]%
 		\def\@captype{table}%
@@ -678,9 +683,13 @@
 	\end{sidepage}%
 }
 
-% Aliases for marginfigure and margintable for backwards-compatibility
-\let\marginfigure\sidefigure \let\endmarginfigure\endsidefigure
-\let\margintable\sidetable \let\endmargintable\endsidetable
+% Forward the body so each environment scans for its own end marker.
+\NewDocumentEnvironment{marginfigure}{O{0sp} +b}{%
+	\begin{sidefigure}[#1]#2\end{sidefigure}%
+}{}
+\NewDocumentEnvironment{margintable}{O{0sp} +b}{%
+	\begin{sidetable}[#1]#2\end{sidetable}%
+}{}
 
 %% The problem with verbatim environment is they are difficult to tame.
 %% Putting them directly in a \makenote{} is not possible because they are intrinsically fragile and cannot be used as arguments to macro.
@@ -692,18 +701,18 @@
 \newcounter{kao@sidepage@out}
 \setcounter{kao@sidepage@in}{0}
 \setcounter{kao@sidepage@out}{0}
-\newsavebox{\@kao@sidebox}
+\newsavebox{\kao@sidebox}
 \NewDocumentEnvironment{sidepage}{O{0pt}}{%
 	\edef\kao@sidepageoffset{\the\dimexpr\kao@voffset{#1}\relax}%
 	\stepcounter{kao@sidepage@in}%
 	\global\expandafter\newsavebox\csname kao@sidepage\thekao@sidepage@in\endcsname%
-	\begin{lrbox}{\@kao@sidebox}%
+	\begin{lrbox}{\kao@sidebox}%
 	\begin{latexminipage}{\marginparwidth}%
 	\usekomafont{notecolumn.marginpar}%
 }{
 	\end{latexminipage}%
 	\end{lrbox}%
-	\global\expandafter\setbox\csname kao@sidepage\thekao@sidepage@in\endcsname\box\the\@kao@sidebox%
+	\global\expandafter\setbox\csname kao@sidepage\thekao@sidepage@in\endcsname\box\the\kao@sidebox%
 	\kao@shiftanchor{\kao@sidepageoffset}{\kao@queue{*}{\kao@placesidepage}}%
 }
 % The preceding run may have placed the note on an earlier page, before
@@ -735,16 +744,16 @@
 	\stepcounter{kao@sidenoteid}%
 	\IfNoValueTF{#1}{%
 		\stepcounter{sidenote}%
-		\protected@xdef\@thesnmark{\thesidenote}%
-	}{\protected@xdef\@thesnmark{#1}}%
+		\protected@xdef\kao@snmark{\thesidenote}%
+	}{\protected@xdef\kao@snmark{#1}}%
 }
 \NewDocumentCommand{\sidenotemark}{o}{%
 	\@bsphack%
 	\kao@newsnmark{#1}%
 	\global\let\kao@ifpendingmark\@firstoftwo
 	\hypertarget{sidenotemark.\thekao@sidenoteid}{}%
-	\hyperlink{sidenote.\thekao@sidenoteid}{{\usekomafont{sidenotemark}\sidenotemarkformat{\@thesnmark}}}%
-	\kao@snref{\thekao@sidenoteid}{\@thesnmark}%
+	\hyperlink{sidenote.\thekao@sidenoteid}{{\usekomafont{sidenotemark}\sidenotemarkformat{\kao@snmark}}}%
+	\kao@snref{\thekao@sidenoteid}{\kao@snmark}%
 	\@esphack%
 }
 
@@ -771,7 +780,7 @@
 \NewDocumentCommand{\sidenotetext}{s O{} o m}{%
 	\@bsphack
 	\kao@ifpendingmark{%
-		\IfValueT{#3}{\protected@xdef\@thesnmark{#3}}%
+		\IfValueT{#3}{\protected@xdef\kao@snmark{#3}}%
 	}{%
 		\kao@newsnmark{#3}%
 	}%
@@ -790,8 +799,8 @@
 		\let\label\relax
 		\protected@edef\kao@next{\endgroup
 			\noexpand\kao@placetext{\noexpand\kao@snbody
-				{\thekao@sidenoteid}{\@thesnmark}{\kao@ifpendingmark{1}{0}}{\kao@expandbody{#4}}}%
-			\noexpand\kao@snref{\thekao@sidenoteid}{\@thesnmark}}%
+				{\thekao@sidenoteid}{\kao@snmark}{\kao@ifpendingmark{1}{0}}{\kao@expandbody{#4}}}%
+			\noexpand\kao@snref{\thekao@sidenoteid}{\kao@snmark}}%
 	\global\let\kao@ifpendingmark\@secondoftwo
 	\kao@next
 	\@esphack%
@@ -809,17 +818,16 @@
 %    \begin{macrocode}
 %% Modifies every float environment so that captions are placed in the margin.
 %% It respects \captionabove, \captionof, and \captionaboveof (as well as the corresponding below's).
-%% XXX: currently not compatible with the caption package. KOMAScript claims to be compatible, so we need to do something heh.
 %% NOTE: calling \kaosidecaptionfalse makes it use almost the "regular" captions, either above or below. the difference is that the captions are as wide as the float (we need this for widefigure and widetable environments).
-%% NOTE: calling \kaominipagefalse is the escape hatch: floats will be the regular LaTeX floats, instead of the redefined ones.
+%% Use \kaofloatfalse for regular floats and \kaominipagefalse for regular minipages.
 %% Our redefinition places the captions either above or below depending on the configuration, regardless of where the user writes the caption.
 \setcapindent{0pt}
 \renewcommand*{\captionformat}{:\enskip} % this is only what follows the label; the label itself is handled by \figureformat, \tableformat, and so on, which in turn uses \thefigure, \thetable, and so on.
 \setkomafont{captionlabel}{\bfseries}
 
 \newif\ifkaofloat\kaofloattrue
-\let\latex@float\@float
-\let\endlatex@float\end@float
+\NewCommandCopy\kao@orig@float\@float
+\NewCommandCopy\kao@orig@endfloat\end@float
 \RenewDocumentEnvironment{@float}{m o O{t}}{%
 	\ifkaofloat%
 		\IfNoValueTF{#2}{%
@@ -829,56 +837,46 @@
 		}%
 	\else%
 		\IfNoValueTF{#2}{%
-			\latex@float{#1}%
+			\kao@orig@float{#1}%
 		}{%
-			\latex@float{#1}[#2]
+			\kao@orig@float{#1}[#2]%
 		}%
 	\fi%
 }{%
 	\ifkaofloat%
 		\endkaofloat%
 	\else%
-		\endlatex@float%
+		\kao@orig@endfloat%
 	\fi%
 }
 
-\NewDocumentEnvironment{kaofloat}{m o o}{%
-	\latex@float{#1}[#2]%
+\NewDocumentEnvironment{kaofloat}{m o O{t}}{%
+	\IfNoValueTF{#2}{\kao@orig@float{#1}}{\kao@orig@float{#1}[#2]}%
 	\begin{kaominipage}[#3]{\linewidth}%
 }{%
 	\end{kaominipage}%
-	\endlatex@float%
+	\kao@orig@endfloat%
 }
 
 \newif\ifkaominipage\kaominipagetrue
-\let\latexminipage\minipage
+\NewCommandCopy\latexminipage\minipage
+% The kernel end macro starts with \par, which breaks command-copy
+% inspection in TeX Live 2022. It is a plain \def with no dispatcher.
 \let\endlatexminipage\endminipage
 \RenewDocumentEnvironment{minipage}{O{c} m}{%
-	% Logic for nested minipages: they are all kaominipages until \caption is used; then they become plain latexminipages.
-	% User can also use kaominipage, subminipage, or latexminipage directly.
-	% Alignments:
-	% - t: everything (including side captions) aligns with the bottom of the graphics (default)
-	% - b: everything aligns with the bottom of the captions
-	% - to align everything with the very top: put \hbox{} at the beginning of the subminipages
-	% XXX: should we use begin/end or just the plain macros? https://tex.stackexchange.com/questions/14683/defining-environments-based-on-other-ones-whats-the-right-way
-	\if@kaominipage% we are in a nested minipage environment
+	% Nested minipages must not capture the enclosing box's caption.
+	\ifkao@inminipage
 		\let\@caption\kao@orig@@caption%
-		\ifkao@captionused% this may be useless: if the \caption is used after the nested minipage, the switch will always be false
-			\begin{latexminipage}[#1]{#2}%
-			\kaominipagefalse% from now on, use only regular latexminipages
-			\@kaominipagefalse% close the correct one
-		\else%
-			\begin{kaominipage}[#1]{#2}%
-		\fi%
+		\ifkao@captionused\kaominipagefalse\fi
+	\fi
+	\ifkaominipage
+		\begin{kaominipage}[#1]{#2}%
 	\else%
-		\ifkaominipage%
-			\begin{kaominipage}[#1]{#2}%
-		\else%
-			\begin{latexminipage}[#1]{#2}%
-		\fi%
+		\kao@inminipagefalse
+		\begin{latexminipage}[#1]{#2}%
 	\fi%
 }{%
-	\if@kaominipage%
+	\ifkao@inminipage%
 		\end{kaominipage}%
 		\ifkao@captionused%
 			\global\kao@captionusedfalse%
@@ -903,7 +901,7 @@
 \newif\ifkao@captionused
 \newif\ifkao@captionabove
 \newif\ifkao@sidecaption
-\newif\if@kaominipage
+\newif\ifkao@inminipage
 % captionbeside measures and places its own caption; do not capture it
 % for a second placement when the enclosing float or minipage closes.
 \AddToHook{env/captionbeside/begin}{%
@@ -936,10 +934,11 @@
 \ExplSyntaxOff
 \NewDocumentEnvironment{kaominipage}{O{t} m}{%
 	\ifdefined\kao@orig@@caption\else
+		% Save the internal delimited macro, not the public \caption dispatcher.
 		\let\kao@orig@@caption\@caption
 	\fi
 	\def\kao@minipage@alignment{#1}%
-	\@kaominipagetrue%
+	\kao@inminipagetrue%
 	\kao@captionusedfalse%
 	\kao@captionabovefalse%
 	\kao@sidecaptionfalse%
@@ -1021,7 +1020,6 @@
 \newsavebox{\kao@subminipage@box}
 \newif\ifkao@subcaptionused
 \newif\ifkao@subcaptionabove
-\newif\if@subminipage
 \NewDocumentEnvironment{subminipage}{o m}{%
 	% Panel letters restart in every minipage. Use the parent-qualified
 	% hyperref destination rather than the printed letter alone.
@@ -1030,7 +1028,7 @@
 	\ifdefined\kao@orig@@caption%
 		\let\@caption\kao@orig@@caption%
 	\else%
-		\let\kao@orig@@caption\@caption%
+		\let\kao@orig@@caption\@caption
 	\fi%
 	\edef\kao@subminipage@alignment{%
 		\IfValueTF{#1}{#1}{%
@@ -1041,7 +1039,6 @@
 			\fi%
 		}%
 	}%
-	\@subminipagetrue%
 	\kao@subcaptionusedfalse%
 	\kao@subcaptionabovefalse%
 	\setbox\kao@subminipage@box=\hbox\bgroup% this must be hbox, whereas in kaominipage it must be a vbox. don't ask me why.
@@ -1136,10 +1133,13 @@
 %% minted: KOMAScript is only compatible with newfloat=true, according to minted documentation. We pass this option before loading tcolorbox, since tcolorbox loads minted.
 %% Good resource: https://resources.latex-cloud-studio.com/learn/latex/formatting/code-listings-minted
 \def\newfloat@dont@patch@chapter{}
+\newcommand*\kao@mintedplainoptions{linenos=false,breaklines=true,frame=none}
+\newcommand*\setmintedplain[1]{\renewcommand*\kao@mintedplainoptions{#1}}
 \AtEndPreamble{
 	\@ifpackageloaded{minted}{%
 		\removefromtoclist[float]{lol}
-		\AtBeginDocument{\edef\listing{\listing\noexpand\@captionabovetrue}}%
+		% Appending tokens to \listing hides its optional float placement.
+		\AddToHook{env/listing/begin}{\@captionabovetrue}%
 		% \usemintedstyle{perldoc}
 		\usemintedstyle{tango}
 		\setminted{
@@ -1150,16 +1150,8 @@
 			frame=leftline,
 			% framesep=.4em
 		}
-		\newcommand*\setmintedplain[1]{%
-			\renewcommand*\@setmintedplain{#1}%
-		}
-		\newcommand*\@setmintedplain{
-			linenos=false,
-			breaklines=true,
-			frame=none,
-		}
 		\newenvironment{mintedplain}[2][]{% the environment is already enclosed in a group, so the \setminted will not affect subsequent minted envs
-			\expandafter\setminted\expandafter{\@setmintedplain}%
+			\expandafter\setminted\expandafter{\kao@mintedplainoptions}%
 			\minted[#1]{#2}%
 		}{%
 			\endminted%
@@ -1433,11 +1425,11 @@
 \RenewDocumentCommand{\title}{o m}{%
 	\gdef\@title{#2} % Store the full title in @title
 	\IfNoValueTF{#1}{%
-		\def\@plaintitle{\@title} % Use full title
+		\gdef\kao@plaintitle{#2}%
 	}{ % If there is a plain title
-		\def\@plaintitle{#1} % Use provided plain-text title
+		\gdef\kao@plaintitle{#1}%
 	}%
-	\hypersetup{pdftitle={\@plaintitle}} % Set the PDF metadata title
+	\hypersetup{pdftitle={\kao@plaintitle}}%
 }
 
 % Provide an optional argument to the \author command in which to store a plain text author, without any formatting
@@ -1445,12 +1437,15 @@
 \RenewDocumentCommand{\author}{o m}{%
 	\gdef\@author{#2} % Store the full author in @author
 	\IfNoValueTF{#1}{ % If there is no plain author
-		\def\@plainauthor{\@author}% Use full author
+		\gdef\kao@plainauthor{#2}%
 	}{ % If there is a plain author
-		\def\@plainauthor{#1}% Use provided plain-text author
+		\gdef\kao@plainauthor{#1}%
 	}%
-	\hypersetup{pdfauthor={\@plainauthor}} % Set the PDF metadata author
+	\hypersetup{pdfauthor={\kao@plainauthor}}%
 }
+% Keep the documented accessors, even after \maketitle clears \@title.
+\newcommand*\@plaintitle{\kao@plaintitle}
+\newcommand*\@plainauthor{\kao@plainauthor}
 
 % Make a bookmark to the title page
 \pretocmd{\maketitle}{\pdfbookmark[0]{\@plaintitle}{title}}{}{}%
@@ -1498,9 +1493,9 @@
 \setchapterstyle{plain}
 
 % Front matter
-\let\oldfrontmatter\frontmatter % Store the old command
+\NewCommandCopy\kao@orig@frontmatter\frontmatter
 \renewcommand{\frontmatter}{%
-	\oldfrontmatter% First of all, call the old command
+	\kao@orig@frontmatter
 	\pagestyle{plain.kaoheadings}% Use a plain style for the header and the footer
 	\pagelayout{default}% Use a wide page layout
 	\setchapterstyle{plain} % Choose the default chapter heading style
@@ -1508,18 +1503,18 @@
 }
 
 % Main matter
-\let\oldmainmatter\mainmatter % Store the old command
+\NewCommandCopy\kao@orig@mainmatter\mainmatter
 \renewcommand{\mainmatter}{%
-	\oldmainmatter% Call the old command
+	\kao@orig@mainmatter
 	\pagestyle{kaoheadings}% Use a fancy style for the header and the footer
 	\pagelayout{margin}% Use a 1.5 column layout
 	\setchapterstyle{kao} % Choose the default chapter heading style
 }
 
 % Appendix
-\let\oldappendix\appendix% Store the old command
+\NewCommandCopy\kao@orig@appendix\appendix
 \renewcommand{\appendix}{%
-	\oldappendix% Call the old command
+	\kao@orig@appendix
 	\if@twoside%
 		\cleardoublepage%
 	\else%
@@ -1530,16 +1525,16 @@
 }
 
 % Back matter
-\let\oldbackmatter\backmatter% Store the old command
+\NewCommandCopy\kao@orig@backmatter\backmatter
 \renewcommand{\backmatter}{%
-	\oldbackmatter% Call the old command
+	\kao@orig@backmatter
 	\bookmarksetup{startatroot}% Reset the bookmark depth
 	\pagestyle{plain.kaoheadings}% Use a plain style for the header and the footer
 	\pagelayout{default}% Use a wide page layout
 	\setchapterstyle{plain} % Choose the default chapter heading style
 }
 
-% Print latin words in italics (The xspace package is required but we already loaded it in the class)
+% Print Latin words in italics. Use braces before a following space.
 \newcommand{\hairsp}{\kern1pt} % Command to print a very short space
 \newcommand{\invitro}{\textit{in vitro}}
 \newcommand{\invivo}{\textit{in vivo}}

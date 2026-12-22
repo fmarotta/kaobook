@@ -42,9 +42,9 @@ both of which are boolean options, meaning that they can take
 either \enquote{true} or \enquote{false} as a value. If you
 pass \Option{addspace=true} when loading \Package{kaobiblio},
 a space will be automatically added before the citation marks.
-If you pass \Option{linkeverything=true}, the author's name in
-the authoryear-* and authortitle-* styles will be a hyperlink
-like the year.\sidenote[*-4]{The fact that the author name is not
+With \Option{style=authoryear,linkeverything=true} you can click
+on the author's name as well as on the year.%
+\sidenote[*-4]{The fact that the author name is not
 a hyperlink bothers more than one biblatex user. There are
 \href{https://github.com/plk/biblatex/issues/428}{strong arguments}
 \emph{against} hyperlinking the author name, but in my personal opinion,
@@ -198,7 +198,8 @@ gives \kref[abbrev]{fig:normalmonalisa}. Or, if you cannot make up
 your mind, have both: \kref{ch:references,fig:normalmonalisa}.
 You will find the options in the documentation of
 \Package{zref-clever}; for the relative references to pages we have
-\Package{zref-vario} to thank.
+\Package{zref-vario} to thank. Add a star to any of the four commands
+to omit the hyperlinks, as in \verb|\kreff*{ch:references}|.
 
 \section{A Final Note on Compilation}
 \label{sec:compiling}

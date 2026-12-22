@@ -78,24 +78,24 @@
 % It makes extensive use of the features of \KOMAScript, hence it is only compatible with KOMA classes and not with standard \LaTeX.
 % \iffalse
 %% Make sure we are using KOMAScript
+\def\lt@name{localtoc}
 \@ifundefined{KOMAClassName}{%
 	\PackageError{\lt@name}{%
 		Package localtoc is only compatible with KOMA-Script classes.%
 	}{%
 		You are loading a class which is incompatible with localtoc.\MessageBreak
 		This package only works with one of the KOMA-Script classes, such as\MessageBreak
-		scrbook, scrartcl, or scrreport. Please use one of those or remove\MessageBreak
+		scrbook, scrartcl, or scrreprt. Please use one of those or remove\MessageBreak
 		localtoc from your dependencies.%
 	}%
-}
+}{}
 \RequirePackage{tocbasic}
 % \fi
 
 % \begin{macro}{\lt@ext}
-% These two macros store the name of the package and the extension of the auxiliary file it creates.
+% This macro stores the extension of the auxiliary file.
 % If a conflict with another package arises, try to redefine the extension to something else.
 %    \begin{macrocode}
-\def\lt@name{localtoc}
 \def\lt@ext{klt}
 %    \end{macrocode}
 % \end{macro}
@@ -119,14 +119,13 @@
 
 % \iffalse
 %% Add optional argument localtoc to heading commands
-\providecommand*\@currentlocaltocentry{\relax}
-\FamilyStringKey[.section]{KOMAarg}{localtoc}{\@currentlocaltocentry}
-\FamilyStringKey[.dsc]{KOMAarg}{localtoc}{\@currentlocaltocentry}
+\newcommand*\lt@entry{\relax}
+\FamilyStringKey[.section]{KOMAarg}{localtoc}{\lt@entry}
+\FamilyStringKey[.dsc]{KOMAarg}{localtoc}{\lt@entry}
 \newcommand*\lt@preinit[1]{%
-	\def\@currentlocaltocentry{\@currenttocentry}%
+	\def\lt@entry{\@currenttocentry}%
 }
 \AddtoDoHook{heading/preinit}{\lt@preinit}
-%% \AddtoDoHook{heading/begingroup}{\@currenttocentry\@currentlocaltocentry} % For debugging
 % \fi
 
 % \begin{macro}{starred sections}
@@ -144,17 +143,17 @@
 % Well, it's because we need to use the |\IfUseNumber| macro, which is not available yet when that hook is called (it is only available between the |heading/begingroup| and |heading/endgroup| hooks).
 %    \begin{macrocode}
 \newcommand*\lt@headingstar[1]{%
-	\@skiplocaltocentrytrue%
+	\lt@skipentrytrue%
 	\addxcontentsline{\lt@ext}{#1localstar}{}%
 }
 \AddtoDoHook{heading/branch/star}{\lt@headingstar}
-\AddtoDoHook{heading/branch/nostar}{\@skiplocaltocentryfalse\@gobble}
+\AddtoDoHook{heading/branch/nostar}{\lt@skipentryfalse\@gobble}
 %    \end{macrocode}
 % Explanation for the |\@gobble|: the hook code expects a command that takes one argument; if we don't gobble it, |#1| will occur in the document.
 % Instead of |\@gobble| we could also define a command (outside of the hook) that takes one argument and just pass it to the hook.
 % \end{macro}
 
-% \begin{macro}{\if@skiplocaltocentry}
+% \begin{macro}{\iflt@skipentry}
 % The previous macros rely on an if macro, which I define now.
 % Here apparently I made a classic rookie mistake and I wanted to highlight it.
 % DocStrip tries to keep track of the conditionals, i.e. it pairs every |fi| with the corresponding |if|.
@@ -163,7 +162,7 @@
 % To prevent this, one could use |expandafter| and |csname|.
 % Or, as I just did, wrap the |newif| in a macro environment.
 %    \begin{macrocode}
-\newif\if@skiplocaltocentry
+\newif\iflt@skipentry
 %    \end{macrocode}
 % \end{macro}
 
@@ -171,13 +170,13 @@
 % This macro wraps |\addxcontentsline| to produce entries for the local table of contents in the auxiliary file.
 %    \begin{macrocode}
 \newcommand*{\addlocalcontentsline}[1]{%
-	\if@skiplocaltocentry%
-		% An entry for #1localstar will be appended by lt@headginstar
+	\iflt@skipentry%
+		% The starred heading was recorded by \lt@headingstar.
 	\else%
 		\IfUseNumber{%
-			\addxcontentsline{\lt@ext}{#1local}[\csname the#1\endcsname]{\@currentlocaltocentry}%
+			\addxcontentsline{\lt@ext}{#1local}[\csname the#1\endcsname]{\lt@entry}%
 		}{%
-			\addxcontentsline{\lt@ext}{#1local}{\@currentlocaltocentry}%
+			\addxcontentsline{\lt@ext}{#1local}{\lt@entry}%
 		}%
 	\fi%
 }
@@ -217,11 +216,12 @@
 % The basic idea is as follows.
 % The auxiliary file stores the same information as the normal aux file for the regular table of contents.
 % This means that for every sectioning command we add a line to our aux file with the command |\contentsline| and its arguments (the current level, number, and title).
-% In addition, whenever we want to start a localtoc, we add the string |\startlocaltoc<id>| to our aux file.
+% In addition, whenever we want to start a localtoc, we add the string |\startlocaltoc{<id>}| to our aux file.
 % Here, |<id>| is the sequential number of the localtoc.
-% When we print the table of contents, we simply redefine the |\contentline| macro so that outside of the local table of contents it prints nothing, while inside the local table of contents it prints the contentline.
-% Each localtoc is delimited by the |\startlocaltoc<id>| command on the one hand, and on the other hand by a |\contentline| of a level equal to or lower than the level where the localtoc was called.
-% The level where the localtoc was called is identified by the entry in the aux file immediately before |\startlocaltoc<id>|; this means that we need to write starred headings as well.
+% We redefine |\contentsline| to print only the entries after the requested
+% |\startlocaltoc{<id>}| and before the next heading at the same or a higher
+% level. The entry immediately before the marker gives us the starting
+% level, so we record starred headings as well.
 % One advantage of this design is that |localtoc|s can be nested arbitrarily, and still produce the expected result.
 % One disadvantage is that aux file is re-read every time a |\localtoc| is printed.
 %
@@ -246,26 +246,27 @@
 %% TODO: allow a title (i.e. don't hard-code listof* with the star)
 \DeclareRobustCommand*\printlocaltoc[1]{%
 	\begingroup% avoid polluting env with startlocaltoc<n> macros
-	\let\oldcontentsline\contentsline%
-	\renewcommand\contentsline[4]{\def\@currentlocallevel{##1}}%
+	\NewCommandCopy\lt@contentsline\contentsline
+	\let\lt@level\relax
+	\renewcommand\contentsline[4]{\def\lt@level{##1}}%
 %    \end{macrocode}
 % \changes{v0.1.0}{2025/12/30}{Previously, \texttt{\textbackslash contentsline} was redefined to be empty and the \texttt{\textbackslash @currentlocallevel} was set in the heading/preinit Hook. However, this led to a nice bug when using \texttt{\textbackslash printlocaltoc} inside \texttt{\textbackslash makenote}: since the note may be typeset after starting a new heading, the \texttt{\textbackslash @currentlocallevel} was sometimes wrong, leading to empty localtocs. Now, the \texttt{\textbackslash @currentlocallevel} is taken from the entry right before \texttt{\textbackslash startlocaltoc} in the aux file.}
 %    \begin{macrocode}
 	\expandafter\def\csname startlocaltoc#1\endcsname{%
-		\ifx\@currentlocallevel\relax%
+		\ifx\lt@level\relax%
 			\PackageWarning{\lt@name}{Cannot create a `localtoc' before adding headings.}%
 		\else%
 			\renewcommand\contentsline[4]{%
-				\ifnum\csname toclevel@####1\endcsname>\csname toclevel@\@currentlocallevel\endcsname%
-					\oldcontentsline{####1}{####2}{####3}{####4}%
+				\ifnum\csname toclevel@####1\endcsname>\csname toclevel@\lt@level\endcsname\relax
+					\lt@contentsline{####1}{####2}{####3}{####4}%
 				\else%
 					\renewcommand\contentsline[4]{}%
 				\fi%
 			}%
 		\fi%
 	}%
-	\edef\oldtocdepth{\value{tocdepth}}%
-	\setcounter{tocdepth}{\thelocaltocdepth}%
+	% \setcounter is global. Limit the depth change to this group.
+	\c@tocdepth=\c@localtocdepth
 	\renewcommand\@starttoc[1]{%
 		% Older tocbasic uses \addvspace even for the first entry.
 		\IfPackageAtLeastTF{tocbasic}{2025/01/01}{}{\par}%
@@ -274,13 +275,11 @@
 	}%
 	\makeatletter% this is for the tocbasic@end@toc@file which would otherwise be printed in the document text
 	\listoftoc*{\lt@ext}%
-	\makeatother%
-	\setcounter{tocdepth}{\oldtocdepth}%
 	\endgroup%
 }
 %    \end{macrocode}
 %
-% For convenience, we still provide the |\localtoc| macro, which simply calls |\startlocaltoc| followed by |\printlocaltoc| with the current |<id>|.
+% For convenience, |\localtoc| calls |\marklocaltoc| followed by |\printlocaltoc| with the current |<id>|.
 %    \begin{macrocode}
 \DeclareRobustCommand*\localtoc{%
 	\marklocaltoc%
@@ -308,7 +307,10 @@
 \CloneTOCEntryStyle{tocline}{localtocline}
 % A new part also ends a chapter's local table of contents.
 \DeclareTOCStyleEntries[level:=part]{gobble}{partlocal,partlocalstar}
-\DeclareTOCStyleEntries[level:=chapter,numwidth:=chapter,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{chapterlocal}
+\ifdefined\chapter
+	\DeclareTOCStyleEntries[level:=chapter,numwidth:=chapter,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{chapterlocal}
+	\DeclareTOCStyleEntries[level:=chapter]{gobble}{chapterlocalstar}
+\fi
 \DeclareTOCStyleEntries[level:=section,numwidth:=section,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{sectionlocal}
 \DeclareTOCStyleEntries[level:=subsection,numwidth:=subsection,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{subsectionlocal}
 \DeclareTOCStyleEntries[level:=subsubsection,numwidth:=subsubsection,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{subsubsectionlocal}
@@ -316,7 +318,6 @@
 \DeclareTOCStyleEntries[level:=subparagraph,numwidth:=subparagraph,dynnumwidth=true,indent=0pt,numsep=.5em,raggedentrytext=true,entryformat=\bfseries,pagenumberformat=\bfseries,pagenumberbox=\pagenumberbox]{localtocline}{subparagraphlocal}
 
 % We need to give a level to the *localstar entries so that we know when the localtoc should run its course
-\DeclareTOCStyleEntries[level:=chapter]{gobble}{chapterlocalstar}
 \DeclareTOCStyleEntries[level:=section]{gobble}{sectionlocalstar}
 \DeclareTOCStyleEntries[level:=subsection]{gobble}{subsectionlocalstar}
 \DeclareTOCStyleEntries[level:=subsubsection]{gobble}{subsubsectionlocalstar}

@@ -183,6 +183,8 @@ contributions from \href{https://github.com/fmarotta/kaobook/pull/225}{Kazuhiko 
 kaobook supports both \Package{listings} and \Package{minted}. Load
 your favourite in the preamble. I used \Package{minted} here;
 \Environment{mintedplain} spares us the line numbers and the rule.
+If you miss the rule, try
+\verb|\setmintedplain{linenos=false,frame=leftline}| in the preamble.
 With \Package{listings}, put a \Environment{lstlisting} inside a
 \Environment{sidelstlisting} instead.
 
