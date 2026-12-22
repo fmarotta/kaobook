@@ -24,7 +24,24 @@ docker run --rm --user "$(id -u):$(id -g)" -e HOME=/tmp -e TEXMFHOME=/tmp/texmf 
 | `KAO_DOC_ENGINE=lualatex l3build doc` | Builds the same documents with LuaLaTeX, replacing the PDFs from the previous build. |
 | `l3build install` | Installs into the current TeX environment's local tree. This is optional; the tests do not need an installed copy. |
 
-For release tagging, [`build.lua`](build.lua) expects a three-part version and a `YYYY/MM/DD` date (for example, `l3build tag --date 2025/10/05 v1.2.3`). CTAN release preparation is still in progress.
+### Preparing a CTAN release
+
+Review the changes under `Unreleased` in `CHANGELOG.md`. From a clean
+checkout, set the intended version and date, e.g.
+`l3build tag --date 2027/01/15 v2.0.1`. Review the diff before committing.
+This updates the sources, both READMEs and the changelog. Keep `MANIFEST.md`
+and the archive checks in sync when changing the file list.
+
+Run `l3build ctan` on the CI version of TeX Live, then
+`python3 .github/check-ctan.py`. The second command extracts the ZIP and
+builds the examples and documentation with shell escape enabled for the
+documentation. Only run it on a trusted archive. `CTAN.md` becomes
+`README.md` in the archive. The CTAN workflow saves `kaobook-ctan.zip`
+as an artifact. Submission is manual.
+
+Before submitting, review the code, documentation and redistribution
+rights, including third-party material, and test the package yourself.
+See the [TeX Live policy on AI assistance](https://tug.org/texlive/aipolicy.html).
 
 On pushes and pull requests to `ctan`, CI tests installation and builds
 the documentation with both engines on TeX Live 2022–2026. Each combination

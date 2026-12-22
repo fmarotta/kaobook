@@ -1,0 +1,30 @@
+name: Check CTAN archive
+
+on:
+  workflow_dispatch:
+  push:
+    branches: [ctan]
+  pull_request:
+    branches: [ctan]
+
+permissions:
+  contents: read
+
+jobs:
+  archive:
+    runs-on: ubuntu-latest
+    timeout-minutes: 35
+    container: ghcr.io/xu-cheng/texlive-debian@sha256:78ac2204b8df113aca0561e8f173ad5b89ee51e90795173d2fe9bcf0fbce162e
+    steps:
+      - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
+        with:
+          persist-credentials: false
+      - name: Run regression tests and build the distribution
+        run: l3build ctan
+      - name: Check contents and rebuild from the ZIP alone
+        run: python3 .github/check-ctan.py
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: kaobook-ctan
+          path: kaobook-ctan.zip
+          if-no-files-found: error
