@@ -1,5 +1,7 @@
 # generated files
 build
+/kaobook-ctan.zip
+/doc/*.pdf
 
 ## Core latex/pdflatex auxiliary files:
 *.aux

@@ -7,7 +7,12 @@ function docinit_hook()
   return mkdir(docfiledir)
 end
 -- directory with source files
-sourcefiledir = "./source"
+-- CTAN places the sources beside build.lua.
+sourcefiledir = fileexists("kaobook.ins") and "." or "./source"
+ctanreadme = "CTAN.md"
+textfiles = {ctanreadme, "LICENSE", "MANIFEST.md", "CHANGELOG.md", "build.lua"}
+excludefiles = {"*~", "config-*.lua"}
+binaryfiles = {"*.pdf", "*.jpg", "*.jpeg", "*.zip"}
 -- source files that should be either unpacked or typeset
 sourcefiles = {"*.dtx", "*.ins", "manual.tex", "kaomanual.sty", "manual"}
 -- kaomanual is distributed directly; DocStrip generates the other seven.
@@ -42,7 +47,7 @@ specialtypesetting = {
 }
 
 -- files whose version must be incremented
-tagfiles = {"*.dtx", "kaomanual.sty", "manual.tex"}
+tagfiles = {"*.dtx", "kaomanual.sty", "manual.tex", "README.md", "CTAN.md", "CHANGELOG.md"}
 -- function to do the actual increment
 function update_tag(file, content, tagname, tagdate)
   -- Normalize and validate inputs
@@ -65,18 +70,18 @@ function update_tag(file, content, tagname, tagdate)
       string.format("[%s %s kaobook]", tagdate, version)
     )
 
-  elseif file:match("%.tex$") then
-    -- Example matches:
-    -- \date{2025/10/04}
-    -- \title{Example v0.1.0}
-    content = content:gsub(
-      "\\date{%d%d%d%d%/%d%d%/%d%d}",
-      string.format("\\date{%s}", tagdate)
-    )
-    content = content:gsub(
-      "\\title{(.-)v[%d%.]+(.-)}",
-      string.format("\\title{%s%s%s}", "%1", version, "%2")
-    )
+  elseif file:match("CHANGELOG%.md$") then
+    local heading = "## " .. version .. ", " .. tagdate
+    local latest = content:match("## (v[%d%.]+), ")
+    if latest == version then
+      content = content:gsub("## v[%d%.]+, [%d/]+", heading, 1)
+    elseif content:find("## " .. version .. ", ", 1, true) then
+      error("Version already released: " .. version)
+    else
+      content = content:gsub("## Unreleased", "## Unreleased\n\n" .. heading, 1)
+    end
+  else
+    content = content:gsub("v[%d%.]+, %d%d%d%d/%d%d/%d%d", version .. ", " .. tagdate, 1)
   end
 
   return content

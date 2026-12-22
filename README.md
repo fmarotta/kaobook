@@ -1,5 +1,7 @@
 # kaobook
 
+v2.0.0, 2026/12/22 · Maintained by [Federico Marotta](mailto:federicomarotta@mail.com)
+
 `kaobook` is a LaTeX class for typesetting books with a wide outer margin.
 The idea is to put a note, a reference or a small illustration right next
 to the passage it belongs to. Should you happen to have a figure which is
@@ -52,6 +54,8 @@ now keep your book wherever you please. If LaTeX seems to have ideas of
 its own about which version to use, run `kpsewhich kaobook.cls` from the
 directory containing your book. An old copy sitting next to `main.tex`
 will take precedence over the one you just installed.
+If you installed an earlier development build, check for stale files in
+`tex/latex/kao/` in your personal tree. This version uses `tex/latex/kaobook/`.
 
 ### For a single project or Overleaf
 
@@ -156,9 +160,14 @@ invaluable suggestions about the design, and to everyone who has
 [contributed on GitHub](https://github.com/fmarotta/kaobook/graphs/contributors)
 or sent me an email.
 
+AI assistance was used in developing version 2, including code review,
+bug fixes, tests, documentation and release tooling.
+
 ## License
 
 The classes and packages are distributed under the
 [LaTeX Project Public License](LICENSE). You needn't add a copyright
 notice to your book for using `kaobook`. If you would like to acknowledge
 it, “This book was typeset with the kaobook class” will do nicely.
+The example book is available under CC0 1.0, with separate terms for
+the illustrations. See the [manifest](MANIFEST.md) for credits and licences.
